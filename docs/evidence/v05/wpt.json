@@ -1,0 +1,221 @@
+{
+  "source": "https://github.com/web-platform-tests/wpt/tree/37b588fb31b8e45d54a605518d7bc2db83b45b8d/webvtt/parsing/file-parsing/tests/support/",
+  "scope": "strict editable subset; includes invalid, empty and recovery fixtures, no conformance score",
+  "cues": 11,
+  "samples": 42,
+  "accepted": 4,
+  "identicalNoOp": 4,
+  "rejected": 38,
+  "results": [
+    {
+      "name": "arrows.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · WebVTT 时间码无效，应为 00:01.000 --> 00:02.000"
+    },
+    {
+      "name": "comment-in-cue-text.vtt",
+      "accepted": true,
+      "cues": 2
+    },
+    {
+      "name": "header-garbage.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 标头仅支持 Kind 和 Language，暂不支持分段流标头"
+    },
+    {
+      "name": "header-regions.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · REGION 需要唯一的 id"
+    },
+    {
+      "name": "header-space.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 需以 WEBVTT 标头及空行开始，暂不支持分段流标头"
+    },
+    {
+      "name": "header-tab.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 需以 WEBVTT 标头及空行开始，暂不支持分段流标头"
+    },
+    {
+      "name": "header-timings.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 标头仅支持 Kind 和 Language，暂不支持分段流标头"
+    },
+    {
+      "name": "ids-across-region-block.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · WebVTT 时间码无效，应为 00:01.000 --> 00:02.000"
+    },
+    {
+      "name": "ids-across-style-block.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · WebVTT 时间码无效，应为 00:01.000 --> 00:02.000"
+    },
+    {
+      "name": "ids.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 5 条附近 · WebVTT 编号为空或重复"
+    },
+    {
+      "name": "newlines.vtt",
+      "accepted": true,
+      "cues": 4
+    },
+    {
+      "name": "nulls.vtt",
+      "accepted": false,
+      "reason": "字幕 文件含无效字符，请另存为 UTF-8"
+    },
+    {
+      "name": "regions-edge-case.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · WebVTT 时间码无效，应为 00:01.000 --> 00:02.000"
+    },
+    {
+      "name": "regions-id.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · REGION 缺少取值或有重复字段"
+    },
+    {
+      "name": "regions-lines.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · 不支持的 REGION 字段 lines:0"
+    },
+    {
+      "name": "regions-old.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 标头仅支持 Kind 和 Language，暂不支持分段流标头"
+    },
+    {
+      "name": "regions-regionanchor.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · 不支持的 REGION 字段 regionanchor:0,0"
+    },
+    {
+      "name": "regions-scroll.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · REGION 缺少取值或有重复字段"
+    },
+    {
+      "name": "regions-viewportanchor.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · 不支持的 REGION 字段 viewportanchor:0,0"
+    },
+    {
+      "name": "settings-align.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 7 条附近 · 定位参数重复或没有取值"
+    },
+    {
+      "name": "settings-line.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 11 条附近 · 定位参数无效 line:1.5"
+    },
+    {
+      "name": "settings-multiple.vtt",
+      "accepted": true,
+      "cues": 2
+    },
+    {
+      "name": "settings-position.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 3 条附近 · 定位参数重复或没有取值"
+    },
+    {
+      "name": "settings-region.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · REGION 需要唯一的 id"
+    },
+    {
+      "name": "settings-size.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 2 条附近 · 定位参数无效 size:1xx"
+    },
+    {
+      "name": "settings-vertical.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 4 条附近 · 定位参数重复或没有取值"
+    },
+    {
+      "name": "signature-bom.vtt",
+      "accepted": false,
+      "reason": "字幕 没有可用的 WebVTT 字幕"
+    },
+    {
+      "name": "signature-no-newline.vtt",
+      "accepted": false,
+      "reason": "字幕 没有可用的 WebVTT 字幕"
+    },
+    {
+      "name": "signature-space-no-newline.vtt",
+      "accepted": false,
+      "reason": "字幕 没有可用的 WebVTT 字幕"
+    },
+    {
+      "name": "signature-space.vtt",
+      "accepted": false,
+      "reason": "字幕 没有可用的 WebVTT 字幕"
+    },
+    {
+      "name": "signature-tab-no-newline.vtt",
+      "accepted": false,
+      "reason": "字幕 没有可用的 WebVTT 字幕"
+    },
+    {
+      "name": "signature-tab.vtt",
+      "accepted": false,
+      "reason": "字幕 没有可用的 WebVTT 字幕"
+    },
+    {
+      "name": "signature-timings.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 需以 WEBVTT 标头及空行开始，暂不支持分段流标头"
+    },
+    {
+      "name": "stylesheets.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · WebVTT 时间码无效，应为 00:01.000 --> 00:02.000"
+    },
+    {
+      "name": "timings-60.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · WebVTT 时间码无效，应为 00:01.000 --> 00:02.000"
+    },
+    {
+      "name": "timings-eof.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · WebVTT 时间码无效，应为 00:01.000 --> 00:02.000"
+    },
+    {
+      "name": "timings-garbage.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · WebVTT 时间码无效，应为 00:01.000 --> 00:02.000"
+    },
+    {
+      "name": "timings-negative.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · 时间码倒置或没有按开始时间排序"
+    },
+    {
+      "name": "timings-omitted-hours.vtt",
+      "accepted": true,
+      "cues": 3
+    },
+    {
+      "name": "timings-too-long.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 2 条附近 · WebVTT 时间码无效，应为 00:01.000 --> 00:02.000"
+    },
+    {
+      "name": "timings-too-short.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · WebVTT 时间码无效，应为 00:01.000 --> 00:02.000"
+    },
+    {
+      "name": "whitespace-chars.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 1 条附近 · WebVTT 时间码无效，应为 00:01.000 --> 00:02.000"
+    }
+  ]
+}

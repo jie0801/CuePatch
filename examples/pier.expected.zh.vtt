@@ -1,0 +1,48 @@
+WEBVTT North Pier · cut 2
+
+NOTE Timings approved by the editor
+Keep the positional settings.
+
+STYLE
+::cue(.warn) { color: yellow; }
+
+REGION
+id:pier
+width:64%
+lines:3
+regionanchor:0%,100%
+viewportanchor:12%,90%
+scroll:up
+
+launch
+00:01.420 --> 00:03.670 position:30% line:90% align:start
+<v Mira>看看潮位。</v>
+
+tide-clock
+00:04.000 --> 00:06.980 align:center size:72%
+<c.warn>八点关闸。</c>
+
+NOTE Two people in frame.
+
+radio
+00:00:07.084 --> 00:00:09.370 line:-1
+<v Leo>灯亮了吗？</v>
+<v Mira>好了。</v>
+
+lamp
+00:10.010 --> 00:12.250
+把<i>两盏</i>灯都打开。
+
+shore
+00:13.100 --> 00:15.012 region:pier
+<v Leo>在楼梯边等。</v>
+
+return
+00:16.025 --> 00:18.800
+<v Mira>可以<00:17.250>出发了。</v>
+
+dock
+00:19.006 --> 00:21.540
+西码头畅通。
+
+NOTE End of scene.

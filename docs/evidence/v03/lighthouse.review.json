@@ -1,0 +1,441 @@
+{
+  "format": "cuepatch-review/1",
+  "inputs": [
+    "v1.en.srt",
+    "v1.zh.srt",
+    "v2.en.srt"
+  ],
+  "options": {
+    "line": "both"
+  },
+  "reviewAll": false,
+  "summary": {
+    "pending": 0,
+    "auto": 11,
+    "approved": 7
+  },
+  "rows": [
+    {
+      "number": 1,
+      "startMs": 2080,
+      "endMs": 5580,
+      "source": "Before sunrise, the island is quiet.",
+      "kind": "exact",
+      "references": [
+        {
+          "number": 1,
+          "from": 670,
+          "to": 4170,
+          "text": "Before sunrise, the island is quiet.",
+          "translation": "日出前，岛上一片寂静。",
+          "originalTranslationNumber": 1
+        }
+      ],
+      "decision": {
+        "text": "日出前，岛上一片寂静。",
+        "status": "auto"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 2,
+      "startMs": 6030,
+      "endMs": 9430,
+      "source": "Only the lighthouse is still awake.",
+      "kind": "exact",
+      "references": [
+        {
+          "number": 2,
+          "from": 4620,
+          "to": 8020,
+          "text": "Only the lighthouse is still awake.",
+          "translation": "只有灯塔还醒着。",
+          "originalTranslationNumber": 2
+        }
+      ],
+      "decision": {
+        "text": "只有灯塔还醒着。",
+        "status": "auto"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 3,
+      "startMs": 10160,
+      "endMs": 13860,
+      "source": "The light flashes every twelve seconds.",
+      "kind": "edited",
+      "references": [
+        {
+          "number": 3,
+          "from": 8750,
+          "to": 12350,
+          "text": "The light flashes every eight seconds.",
+          "translation": "灯光每八秒闪一次。",
+          "originalTranslationNumber": 3
+        }
+      ],
+      "decision": {
+        "text": "灯光每十二秒闪一次。",
+        "status": "approved"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 4,
+      "startMs": 14230,
+      "endMs": 18030,
+      "source": "My father taught me to count the flashes.",
+      "kind": "exact",
+      "references": [
+        {
+          "number": 4,
+          "from": 12720,
+          "to": 16520,
+          "text": "My father taught me to count the flashes.",
+          "translation": "父亲教我数闪光。",
+          "originalTranslationNumber": 4
+        }
+      ],
+      "decision": {
+        "text": "父亲教我数闪光。",
+        "status": "auto"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 5,
+      "startMs": 18940,
+      "endMs": 22740,
+      "source": "We used to race each other up the stairs.",
+      "kind": "added",
+      "references": [],
+      "decision": {
+        "text": "我们过去常比赛爬楼梯。",
+        "status": "approved"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 6,
+      "startMs": 23190,
+      "endMs": 26290,
+      "source": "There are 132 steps to the top.",
+      "kind": "exact",
+      "references": [
+        {
+          "number": 6,
+          "from": 20880,
+          "to": 23980,
+          "text": "There are 132 steps to the top.",
+          "translation": "到塔顶要爬 132 级台阶。",
+          "originalTranslationNumber": 6
+        }
+      ],
+      "decision": {
+        "text": "到塔顶要爬 132 级台阶。",
+        "status": "auto"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 7,
+      "startMs": 27020,
+      "endMs": 31220,
+      "source": "I turn the key. The brass gears start to move.",
+      "kind": "merge",
+      "references": [
+        {
+          "number": 7,
+          "from": 24710,
+          "to": 26710,
+          "text": "I turn the key.",
+          "translation": "我转动钥匙。",
+          "originalTranslationNumber": 7
+        },
+        {
+          "number": 8,
+          "from": 27080,
+          "to": 30180,
+          "text": "The brass gears start to move.",
+          "translation": "黄铜齿轮开始转动。",
+          "originalTranslationNumber": 8
+        }
+      ],
+      "decision": {
+        "text": "我转动钥匙，黄铜齿轮开始转动。",
+        "status": "approved"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 8,
+      "startMs": 31590,
+      "endMs": 33090,
+      "source": "Listen.",
+      "kind": "repeat",
+      "references": [
+        {
+          "number": 9,
+          "from": 31090,
+          "to": 32590,
+          "text": "Listen.",
+          "translation": "仔细听。",
+          "originalTranslationNumber": 9
+        }
+      ],
+      "decision": {
+        "text": "仔细听。",
+        "status": "approved",
+        "picked": 9
+      },
+      "manualReferences": [
+        {
+          "number": 9,
+          "from": 31090,
+          "to": 32590,
+          "text": "Listen.",
+          "translation": "仔细听。",
+          "originalTranslationNumber": 9
+        }
+      ],
+      "manualReference": {
+        "number": 9,
+        "from": 31090,
+        "to": 32590,
+        "text": "Listen.",
+        "translation": "仔细听。",
+        "originalTranslationNumber": 9
+      }
+    },
+    {
+      "number": 9,
+      "startMs": 34000,
+      "endMs": 37400,
+      "source": "That sound travels down the stairs.",
+      "kind": "exact",
+      "references": [
+        {
+          "number": 10,
+          "from": 33040,
+          "to": 36440,
+          "text": "That sound travels down the stairs.",
+          "translation": "那声音顺着楼梯传了下去。",
+          "originalTranslationNumber": 10
+        }
+      ],
+      "decision": {
+        "text": "那声音顺着楼梯传了下去。",
+        "status": "auto"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 10,
+      "startMs": 37850,
+      "endMs": 39950,
+      "source": "On clear nights,",
+      "kind": "split",
+      "references": [
+        {
+          "number": 11,
+          "from": 37170,
+          "to": 40770,
+          "text": "On clear nights, we can see the coast.",
+          "translation": "晴朗的夜里，我们能看见海岸。",
+          "originalTranslationNumber": 11
+        }
+      ],
+      "decision": {
+        "text": "在晴朗的夜里，",
+        "status": "approved"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 11,
+      "startMs": 40680,
+      "endMs": 43080,
+      "source": "we can see the coast.",
+      "kind": "split",
+      "references": [
+        {
+          "number": 11,
+          "from": 37170,
+          "to": 40770,
+          "text": "On clear nights, we can see the coast.",
+          "translation": "晴朗的夜里，我们能看见海岸。",
+          "originalTranslationNumber": 11
+        }
+      ],
+      "decision": {
+        "text": "我们能看见海岸。",
+        "status": "approved"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 12,
+      "startMs": 43450,
+      "endMs": 46550,
+      "source": "Tonight the fog is rolling in.",
+      "kind": "exact",
+      "references": [
+        {
+          "number": 12,
+          "from": 41140,
+          "to": 44240,
+          "text": "Tonight the fog is rolling in.",
+          "translation": "今晚起雾了。",
+          "originalTranslationNumber": 12
+        }
+      ],
+      "decision": {
+        "text": "今晚起雾了。",
+        "status": "auto"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 13,
+      "startMs": 47460,
+      "endMs": 50960,
+      "source": "Ships will follow the sound instead.",
+      "kind": "exact",
+      "references": [
+        {
+          "number": 13,
+          "from": 45150,
+          "to": 48650,
+          "text": "Ships will follow the sound instead.",
+          "translation": "船只会循声而行。",
+          "originalTranslationNumber": 13
+        }
+      ],
+      "decision": {
+        "text": "船只会循声而行。",
+        "status": "auto"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 14,
+      "startMs": 51410,
+      "endMs": 52910,
+      "source": "Listen.",
+      "kind": "repeat",
+      "references": [
+        {
+          "number": 14,
+          "from": 49100,
+          "to": 50600,
+          "text": "Listen.",
+          "translation": "你听。",
+          "originalTranslationNumber": 14
+        }
+      ],
+      "decision": {
+        "text": "你听。",
+        "status": "approved"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 15,
+      "startMs": 53640,
+      "endMs": 56740,
+      "source": "Two short blasts, then silence.",
+      "kind": "exact",
+      "references": [
+        {
+          "number": 15,
+          "from": 51330,
+          "to": 54430,
+          "text": "Two short blasts, then silence.",
+          "translation": "两声短鸣，随后归于寂静。",
+          "originalTranslationNumber": 15
+        }
+      ],
+      "decision": {
+        "text": "两声短鸣，随后归于寂静。",
+        "status": "auto"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 16,
+      "startMs": 57110,
+      "endMs": 59510,
+      "source": "The sun is almost up.",
+      "kind": "exact",
+      "references": [
+        {
+          "number": 16,
+          "from": 54800,
+          "to": 57200,
+          "text": "The sun is almost up.",
+          "translation": "太阳快升起来了。",
+          "originalTranslationNumber": 16
+        }
+      ],
+      "decision": {
+        "text": "太阳快升起来了。",
+        "status": "auto"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 17,
+      "startMs": 60420,
+      "endMs": 62920,
+      "source": "I switch off the lamp.",
+      "kind": "exact",
+      "references": [
+        {
+          "number": 17,
+          "from": 58110,
+          "to": 60610,
+          "text": "I switch off the lamp.",
+          "translation": "我关上灯。",
+          "originalTranslationNumber": 17
+        }
+      ],
+      "decision": {
+        "text": "我关上灯。",
+        "status": "auto"
+      },
+      "manualReferences": []
+    },
+    {
+      "number": 18,
+      "startMs": 63370,
+      "endMs": 65770,
+      "source": "The island wakes up.",
+      "kind": "exact",
+      "references": [
+        {
+          "number": 18,
+          "from": 61060,
+          "to": 63460,
+          "text": "The island wakes up.",
+          "translation": "小岛醒了。",
+          "originalTranslationNumber": 18
+        }
+      ],
+      "decision": {
+        "text": "小岛醒了。",
+        "status": "auto"
+      },
+      "manualReferences": []
+    }
+  ],
+  "unreferenced": [
+    {
+      "number": 5,
+      "from": 17430,
+      "to": 20430,
+      "text": "Back then, we took the ferry.",
+      "translation": "那时候，我们坐渡轮。"
+    }
+  ]
+}

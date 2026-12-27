@@ -1,0 +1,21 @@
+{
+  "channel": "chrome",
+  "scope": "Actual divergent subtitle versions, replayed as approved snapshots. Counts omit file selection, preview, apply and downloads. Manual choices supplied by recorded resolution. No human time.",
+  "runs": [
+    {
+      "shared": false,
+      "individual": 39,
+      "bulk": 0,
+      "signoffs": 14,
+      "matched": 65
+    },
+    {
+      "shared": true,
+      "individual": 14,
+      "bulk": 1,
+      "signoffs": 14,
+      "matched": 65
+    }
+  ],
+  "byteIdenticalDownloads": true
+}

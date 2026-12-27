@@ -1,0 +1,57 @@
+{
+  "name": "cuepatch",
+  "version": "0.6.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Offline three-way subtitle revision and review",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/pack.mjs",
+    "workflow": "node scripts/workflow.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test --test-isolation=none tests/*.test.ts",
+    "bench": "node scripts/benchmark.ts",
+    "field": "node scripts/field.ts",
+    "history": "node scripts/history.ts",
+    "recut": "node scripts/recut.ts",
+    "bench:find": "node scripts/find-benchmark.ts",
+    "test:find": "node tests/suggestions-browser.mjs",
+    "quality": "node scripts/quality-replay.ts",
+    "bench:quality": "node scripts/quality-benchmark.ts",
+    "test:quality": "node tests/quality-browser.mjs",
+    "test:vtt": "node tests/vtt-browser.mjs",
+    "test:merge": "node tests/merge-browser.mjs",
+    "bench:merge": "node scripts/merge-benchmark.ts",
+    "history:merge": "node scripts/review-history.ts",
+    "history:merge:browser": "node tests/review-history-browser.mjs",
+    "wpt": "node scripts/wpt.ts",
+    "wai": "node scripts/wpt.ts --wai",
+    "wai:replay": "node scripts/wai-replay.ts",
+    "wai:browser": "node tests/wai-browser.mjs",
+    "study": "node tests/study-browser.mjs",
+    "test:repair": "node tests/repair-browser.mjs",
+    "format": "prettier --write src scripts tests tsconfig.json package.json",
+    "format:check": "prettier --check src scripts tests tsconfig.json package.json",
+    "e2e": "npm run build && node tests/browser.mjs",
+    "verify": "npm run format:check && npm run check && npm test && npm run bench && npm run bench:find && npm run bench:merge && npm run e2e && npm run test:repair && npm run test:find && npm run test:quality && npm run test:vtt && npm run test:merge && npm run study"
+  },
+  "dependencies": {
+    "@plussub/srt-vtt-parser": "2.0.5",
+    "diff": "10.0.1",
+    "fflate": "0.8.2",
+    "lucide-preact": "1.96.0",
+    "preact": "10.29.8",
+    "webvtt-parser": "2.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3"
+  }
+}

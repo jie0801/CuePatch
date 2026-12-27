@@ -1,0 +1,47 @@
+{
+  "source": "https://github.com/huggingface/course/commit/9254fb601e07a5124f91129b6f388213254e1b78",
+  "ancestry": "https://github.com/huggingface/course/compare/722dd7eff1ff75fae72c3eb74e6c9a4c9574ea5e...af00e348a2363ec342d9de6ec6d3ee8d86a87bd1",
+  "file": "21_preprocessing-sentence-pairs-(pytorch).srt",
+  "scope": "First line of bilingual Chinese tracks, identical English blob and identical clocks verified. Review states synthesized as approved for all snapshots. Published resolution consulted only after classification. No human time, effort or translation quality measured.",
+  "rows": 65,
+  "extraLineDifferencesAgainstEnglish": [
+    34,
+    35,
+    37,
+    38
+  ],
+  "kind": {
+    "same": 26,
+    "bothIdentical": 0,
+    "localOnly": 12,
+    "peerOnly": 13,
+    "diverged": 14
+  },
+  "withoutBaseManualRows": 39,
+  "bulkEligible": 13,
+  "divergentRows": [
+    5,
+    25,
+    34,
+    36,
+    37,
+    42,
+    44,
+    45,
+    50,
+    51,
+    53,
+    54,
+    59,
+    63
+  ],
+  "recordedChoicesForConflicts": {
+    "local": 13,
+    "peer": 1,
+    "manual": 0
+  },
+  "differentOnUncontestedRows": [],
+  "pendingAfterResolution": 14,
+  "matchingPublishedTextAfterRecordedChoices": 65,
+  "matchingTimes": 65
+}

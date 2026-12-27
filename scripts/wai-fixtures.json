@@ -1,0 +1,785 @@
+{
+  "revision": "5832e3e36066f3113916b26747d4b63f0561eb4b",
+  "files": [
+    {
+      "name": "content-images/about/wai-tools/video1.vtt",
+      "blob": "bdc8e78e3da1bc7b88b0265f00a9e35b941ac813"
+    },
+    {
+      "name": "content-images/about/wai-tools/video2.vtt",
+      "blob": "237b84878bd42feffa4515d06b279e2c57e61dbe"
+    },
+    {
+      "name": "content-images/about/wai-tools/video3.vtt",
+      "blob": "ae5b1ea7b812b6370ad2a04e21b98468d0353516"
+    },
+    {
+      "name": "content-images/about/wai-tools/video4.vtt",
+      "blob": "758d614df97e4f0f4288640927ac7ed41f18a30d"
+    },
+    {
+      "name": "content-images/about/wai-tools/video5.vtt",
+      "blob": "7690ee7b72d7924e031ce4815f0f515ee8cd5070"
+    },
+    {
+      "name": "wai-videos/conformance-evaluation/conformance-evaluation.fr.vtt",
+      "blob": "3c8df3dac51bf6d61e6bc254ec625b57d0de86d9"
+    },
+    {
+      "name": "wai-videos/evaluating/conformance-evaluation.en.vtt",
+      "blob": "9d504cbb7618c5b45b92c1c6bd2824eafcc5840c"
+    },
+    {
+      "name": "wai-videos/evaluating/conformance-evaluation.fr.vtt",
+      "blob": "075c69e6461a86ea514a2023cd1dee196419c557"
+    },
+    {
+      "name": "wai-videos/evaluating/easy-checks-accessibility.en.vtt",
+      "blob": "657856cc21abc8085af166a819675cf81cf364ee"
+    },
+    {
+      "name": "wai-videos/evaluating/easy-checks-accessibility.fr.vtt",
+      "blob": "bf60599d0221bcf7504fdc97447b71edd8fc07af"
+    },
+    {
+      "name": "wai-videos/evaluating/evaluating-resources-overview.en.vtt",
+      "blob": "4519766a10a8810a3652348388e51403e33a872a"
+    },
+    {
+      "name": "wai-videos/evaluating/evaluating-resources-overview.fr.vtt",
+      "blob": "6f21dbc3bb97471725abb3035e86a522dcc6c935"
+    },
+    {
+      "name": "wai-videos/evaluating/involving-users.en.vtt",
+      "blob": "cfbd900d1878be64f60a28656749fd4fdb56a204"
+    },
+    {
+      "name": "wai-videos/evaluating/involving-users.fr.vtt",
+      "blob": "fb85201b8eaf6d2b32bca03ce6117186c0966916"
+    },
+    {
+      "name": "wai-videos/evaluating/tools-for-evaluating.en.vtt",
+      "blob": "a73512c3358d9d70409736bc809ba6ce9e03fc42"
+    },
+    {
+      "name": "wai-videos/evaluating/tools-for-evaluating.fr.vtt",
+      "blob": "54e72f752a81fc35e4f9a32651e6dfecd1d18965"
+    },
+    {
+      "name": "wai-videos/evaluating/tools-for-evaluating.pl.vtt",
+      "blob": "acab798f49f8a6de3d59fe27affafc6686d633de"
+    },
+    {
+      "name": "wai-videos/foundations-course/foundations-course-teaser.en.vtt",
+      "blob": "2cf630e4ee838bd0b6be7dbcfbb0bc39242527cf"
+    },
+    {
+      "name": "wai-videos/involving-users/involving-users-cc.vtt",
+      "blob": "93f475ed57d379e3522dfc374d28e7224f44345b"
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_auditory.en.vtt",
+      "blob": "c00578a0f534e690297071e777437720dbedd30f"
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_cognitive.en.vtt",
+      "blob": "50e35806ffee9ef1a48906f97906c93aa54a0022"
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_compilation.en.vtt",
+      "blob": "6d21deb8dabf920d65bea7cf97a2c52453cd6250"
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_physical.en.vtt",
+      "blob": "26279575d0b7c7cd96f2a00a1fb842aa6f0386ea"
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_speech.en.vtt",
+      "blob": "b01adef2aede6634ca1113165b1e2fe4b36541d1"
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_visual.en.vtt",
+      "blob": "3d39ef6f6971b13d882825e3aeb1f7cf8b21b022"
+    },
+    {
+      "name": "wai-videos/people-use-web/tools-techniques_compilation.en.vtt",
+      "blob": "11547a8d063a761f1f270d6a0a146e9804e29e1c"
+    },
+    {
+      "name": "wai-videos/people-use-web/tools-techniques_input.en.vtt",
+      "blob": "2ee23ca77f7cd32cdd9c350e82d715fa6c95b134"
+    },
+    {
+      "name": "wai-videos/people-use-web/tools-techniques_interaction.en.vtt",
+      "blob": "75f7d67374166ac30c038e9296c9fae39a57bf39"
+    },
+    {
+      "name": "wai-videos/people-use-web/tools-techniques_perception.en.vtt",
+      "blob": "ab9355373d3b3489ba5a411e96f67e1282e1c1a3"
+    },
+    {
+      "name": "wai-videos/people-use-web/tools-techniques_presentation.en.vtt",
+      "blob": "c01a15f651e5889cf3c54b5533a905a0ca93a702"
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_1.en.vtt",
+      "blob": "2664e8e249c2769a4459418ee409247c94adba1b"
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_2.en.vtt",
+      "blob": "af835d2f7eca88e0d224b0babf7a424e482576c1"
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_4.en.vtt",
+      "blob": "e38bfdf1de1a06c80d5691bc2f34ec63dcceead0"
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_5.en.vtt",
+      "blob": "956a38eeb9358784adf6ea79b8138ec8d3c85601"
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_6.en.vtt",
+      "blob": "986420266e4bf059407dd80b44a46c24db09769e"
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_6.es.vtt",
+      "blob": "e423158ea1bcc8d48f18002c3d9f360d637db613"
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_7.en.vtt",
+      "blob": "76470afae19df585f3b2d86cf442826a99a2b1cd"
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_8.en.vtt",
+      "blob": "e8f8520472b5b8bf219a77dd97c8b12f0015d5cf"
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_9.en.vtt",
+      "blob": "8d77110c9cd3fd7a4bb13178a7c18a9802a5331a"
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_compilation.en.vtt",
+      "blob": "499b4cdbd340e5e3a54a0cad861c18c2c6615d22"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_captions.en.vtt",
+      "blob": "de222a2e612b1912c6618b07f8bb8470b7a2be77"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_captions_ad.en.vtt",
+      "blob": "4c211642bad9ba1b45ae704e276d28ff7e56bd95"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_captions_ad_desc.en.vtt",
+      "blob": "39db9cc663b394f44d30c3d1f50e27ca96fd4d34"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_captions_desc.en.vtt",
+      "blob": "dd336eadb3cd8b51e8e56c633d0f6500506437be"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_compilation.en.vtt",
+      "blob": "163d18343b9248131f82eba8ead7b87eed54ae30"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_contrast.en.vtt",
+      "blob": "a1cdf0db702f0e9d8d602ba2eb72e1d4c5e0a023"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_contrast_ad.en.vtt",
+      "blob": "2ce90a1577906f6d5d3534dde9405eda94e7626a"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_contrast_ad_desc.en.vtt",
+      "blob": "1dcdd527e328636b505541a4f42d92ee16f2a3b2"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_contrast_desc.en.vtt",
+      "blob": "e852d595b8736151217727dd17ff760a01db65bd"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_controls.en.vtt",
+      "blob": "4cbab2a715e5879f2f17b7c514d347f5bbcc2f3f"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_controls_ad.en.vtt",
+      "blob": "d247dd69cb03e82b87ced770ab2a5d4105425a54"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_controls_ad_desc.en.vtt",
+      "blob": "6c498ca7468ff466c2f79b72a67383ecab830bf9"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_controls_desc.en.vtt",
+      "blob": "017cbd8e54aaa7258eadbe69d1d629053a983f3a"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_customizable.en.vtt",
+      "blob": "de6057af3873f06d17835a62454028138bb03c0a"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_customizable_ad.en.vtt",
+      "blob": "d7f0c397ef311b245ff3593430c04837fe34b157"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_customizable_ad_desc.en.vtt",
+      "blob": "082e421fc1b9d160f08f0b7d5900782319770bc9"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_customizable_desc.en.vtt",
+      "blob": "149e54dd5a89955d323eecbf455ffeb886b699b9"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_keyboard.en.vtt",
+      "blob": "3b59718d1beb777ae91c7fc05754d0aa662f70a9"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_keyboard_ad.en.vtt",
+      "blob": "8e9d0c5429276d1692af3e6b4f640980d1ca3581"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_keyboard_ad_desc.en.vtt",
+      "blob": "381acd4118b3591dffb6c33a214d9070edc7cdb3"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_keyboard_desc.en.vtt",
+      "blob": "971d198f40950d13b24b9e21d669bebf159dc657"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_layout.en.vtt",
+      "blob": "579d51e43147ec8ae381899aa45c28f7c5514daf"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_layout_ad.en.vtt",
+      "blob": "73ccec62c4c1d8db7b2d6041acc5fc1fe35a6025"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_layout_ad_desc.en.vtt",
+      "blob": "2f124457c0061c0c3a926d65ab3e4f933fdc3bee"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_layout_desc.en.vtt",
+      "blob": "f7523089f2f17e27f827b5a906c0022da457136a"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_notifications.en.vtt",
+      "blob": "f9d407469654d18587f3e6ba0ca393179509ccb8"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_notifications_ad.en.vtt",
+      "blob": "684782fad9f36f329f780d1532c5f628f6992f53"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_notifications_ad_desc.en.vtt",
+      "blob": "85e9bbb3e6651b0d2ebff5c4660bf6a75d373f13"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_notifications_desc.en.vtt",
+      "blob": "e4993efa284cc2e82fc7e55a03328bf790dfd48c"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_speech-recognition.en.vtt",
+      "blob": "37a5711b6415d11228362b15c4d6cf19fad4db84"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_speech-recognition_ad.en.vtt",
+      "blob": "aa7633fbc03142c0b80c446fe66db319875cb3e9"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_speech-recognition_ad_desc.en.vtt",
+      "blob": "f033dad2958c1601bce83217c8af4396095598d5"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_speech-recognition_desc.en.vtt",
+      "blob": "3e1af0ec78527b59cc067792db9f912fc4bb8efb"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_text-to-speech.en.vtt",
+      "blob": "c85404f5472ce1d5e91a9cd0677af3df314e5edc"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_text-to-speech_ad.en.vtt",
+      "blob": "3b3a3e42c473cdfd3e970450bcb8f8da665ef898"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_text-to-speech_ad_desc.en.vtt",
+      "blob": "77eb3ac1ae2d1d0211224e080f79f77a6d2a18ba"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_text-to-speech_desc.en.vtt",
+      "blob": "ebb9257cfba3a3ced87f8b1e1c286a387c909b3a"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_understandable.en.vtt",
+      "blob": "e5a6e556d6da0a840d2a1c73be4b40afaf078109"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_understandable_ad.en.vtt",
+      "blob": "4f296ffa6ce6a7f04f770a38330ff71c5e7571a3"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_understandable_ad_desc.en.vtt",
+      "blob": "7f4888a808170deb79a2f7483a335db33a545939"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_understandable_desc.en.vtt",
+      "blob": "9ab5903dc6878fc6e5b85e0a004bd535041266cd"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_captions.fr.vtt",
+      "blob": "685df7f09883955126e61952ee09913b4e24cc3c"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_captions_ad.fr.vtt",
+      "blob": "f2a2268439950f0fa7ef9c32cca1a0f20d8cdf04"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_captions_ad_desc.fr.vtt",
+      "blob": "7a8ad989532cef7a6e9035c889420a927dd3eab1"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_captions_desc.fr.vtt",
+      "blob": "b02661be4659617b92520da37512144c10e484ba"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_contrast.fr.vtt",
+      "blob": "82b77bf7305b79c251ae4962e1461da70565d8f8"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_contrast_ad.fr.vtt",
+      "blob": "8f1e53442bbe870687e4c73db68ac8b1f95873a2"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_contrast_ad_desc.fr.vtt",
+      "blob": "c549c720d10c5e36ab0f46ebc8a96a0499d57c24"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_contrast_desc.fr.vtt",
+      "blob": "df15d9a737a5eec718b50161a3897e7fc643853d"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_controls.fr.vtt",
+      "blob": "950dde545568b13afca64ccc829377acc953ddd9"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_controls_ad.fr.vtt",
+      "blob": "dc8bc2be72fd689944a9c7d4e0ac2c65d7ad8660"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_controls_ad_desc.fr.vtt",
+      "blob": "110ae6e036273e506182ee1e606b98e865157b1a"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_controls_desc.fr.vtt",
+      "blob": "53981222049af86704bd260d1360ffec24a1cb9a"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_customizable.fr.vtt",
+      "blob": "3fa50526ae8dc8a6f7ecc4168a87984765aff46f"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_customizable_ad.fr.vtt",
+      "blob": "f553259b3be18219a998cceaa882ade9a78a0e9c"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_customizable_ad_desc.fr.vtt",
+      "blob": "9c24abbf71cc05f5456cd5d6f5fb7b5fec6ba3ea"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_customizable_desc.fr.vtt",
+      "blob": "abec8fc96d5b93a0ad44e999ad3f4d2b016ec477"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_keyboard.fr.vtt",
+      "blob": "7962e23ae5b95224992411a07cb5c47171299604"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_keyboard_ad.fr.vtt",
+      "blob": "56a9a99e0d9a5ac15f76622bdfe5f5d674c6a06b"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_keyboard_ad_desc.fr.vtt",
+      "blob": "20f1d80fd55587516914239f56370f7fb96649a2"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_keyboard_desc.fr.vtt",
+      "blob": "44ad34c16f131a77cd97b155c7c58f38bd7914c1"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_layout.fr.vtt",
+      "blob": "4d23cc3c2bf3ce536f5e354da75b8856bc565b74"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_layout_ad.fr.vtt",
+      "blob": "50e6206be805ebcdbddee0ad21570c9a3aaae2a9"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_layout_ad_desc.fr.vtt",
+      "blob": "813ff0280bd7c5cc30b3ee5c934719ba682530a0"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_layout_desc.fr.vtt",
+      "blob": "cb7c7b28d1ddb7674afb32168122564adc669df2"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_notifications.fr.vtt",
+      "blob": "e6f6b9b6979bb900844b113830f38963ba95e107"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_notifications_ad.fr.vtt",
+      "blob": "76726814b24c6bb1b70fce7f89bca66ab9efe7df"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_notifications_ad_desc.fr.vtt",
+      "blob": "8df1d7ce713c2f1bb1097e463ac7485e362a5eb5"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_notifications_desc.fr.vtt",
+      "blob": "77ed8a5faa25e8cce5db9684552da6484826f4e7"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_speech-recognition.fr.vtt",
+      "blob": "da75ab0a93601faf77c53de423b25f2c4d6dc7a3"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_speech-recognition_ad.fr.vtt",
+      "blob": "31f19f33017201f89a20cd58868dbd05445119f0"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_speech-recognition_ad_desc.fr.vtt",
+      "blob": "eb72eaff04714c5c92f2ce03fb70046a78a35ac4"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_speech-recognition_desc.fr.vtt",
+      "blob": "b115b6849d12fdfe8fa5f11cbb51670aa9812b5d"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_text-to-speech.fr.vtt",
+      "blob": "f59cb5efbd575017a538f7c7fed9c0728f6f5f8c"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_text-to-speech_ad.fr.vtt",
+      "blob": "bf6e1c7e8b0bfc9f41bf7e7a36c4029bcc0f4e01"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_text-to-speech_ad_desc.fr.vtt",
+      "blob": "91f52f1394d6be1e108b3eaebf7be6b1820d8bf2"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_text-to-speech_desc.fr.vtt",
+      "blob": "8f48e845c93b4159aff1b0d322b06083c40aeedb"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_understandable.fr.vtt",
+      "blob": "99fd75c5d54995b7d78bacd527290aac59b94e50"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_understandable_ad.fr.vtt",
+      "blob": "24c2804d19f9dd9ae28695c94e30c4c5aeee3058"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_understandable_ad_desc.fr.vtt",
+      "blob": "aa62a29af2a0b829a76a625d7d754ae9c01b3451"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_understandable_desc.fr.vtt",
+      "blob": "c81fbf062efc26a9790112be7cd3c99c0d8154c7"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_captions.id.vtt",
+      "blob": "e4cf532f1e04b9b48160a06b157097fd7f6a0557"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_captions_ad.id.vtt",
+      "blob": "08b5425d568f18e4b4f7ae978f0b8d8e02ea9bf4"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_captions_ad_desc.id.vtt",
+      "blob": "08a085e40825fe728fb2464c8f81b1fa496c6f78"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_captions_desc.id.vtt",
+      "blob": "fcfb80f1b372bc4cf1bfa1c6df1fe5e1fc560210"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_compilation.id.vtt",
+      "blob": "b7d2e57e21b90b65471b6b95b164a81a0109cda5"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_contrast.id.vtt",
+      "blob": "d068afef4cbd9ca698913ce8492794148ce4bbd1"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_contrast_ad.id.vtt",
+      "blob": "2b3aef666b324049faeea83ab83dac27e1f495a2"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_contrast_ad_desc.id.vtt",
+      "blob": "14941e929f5a5cd879fdc4f92644bf1adaf442e6"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_contrast_desc.id.vtt",
+      "blob": "c50f909d840bb53a645178cfc305f2c663aa80f2"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_controls.id.vtt",
+      "blob": "2c8f0fc07222d6e68f16fd66844274c186817b75"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_controls_ad.id.vtt",
+      "blob": "283f5dd5bb5f30a105617e34ca1cba29fb3eb7eb"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_controls_ad_desc.id.vtt",
+      "blob": "ba3842321680f1815278f98c5703d48356469e0f"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_controls_desc.id.vtt",
+      "blob": "41dfe17946edc2a5396df048eb65ee622e4f11f7"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_customizable.id.vtt",
+      "blob": "db96288cbcd14ae228ad09dfa31abcefcf3e81ed"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_customizable_ad.id.vtt",
+      "blob": "878457c6e0d96ca8dd241ef384c90dc7dab1aaee"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_customizable_ad_desc.id.vtt",
+      "blob": "c1df7d59ad09ba7bf1a22b9fb798c45df3ada406"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_customizable_desc.id.vtt",
+      "blob": "55291a347283f000d7464f8a207f1db7a7827567"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_keyboard.id.vtt",
+      "blob": "f035bfc507988fa60e181c4d530cc937f9a34798"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_keyboard_ad.id.vtt",
+      "blob": "1f5d56175986d46bca8f4fb603e3296c2f438b1d"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_keyboard_ad_desc.id.vtt",
+      "blob": "199615342fee19fe2761dc697814eef9d8c84b85"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_keyboard_desc.id.vtt",
+      "blob": "397647c42fca67692b6621dc495f2f5e953038dd"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_layout.id.vtt",
+      "blob": "51638dd80b90b0c92b6eacafbbd2f823b83a82f0"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_layout_ad.id.vtt",
+      "blob": "173448d1ab48a596c95df4586b8f9e8f3ba1b416"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_layout_ad_desc.id.vtt",
+      "blob": "d971e0fa68bca48f37d424034caabbb9933a5772"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_layout_desc.id.vtt",
+      "blob": "443882ea12546f4b121c8823fd7ef19aabc719ad"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_notifications.id.vtt",
+      "blob": "df558fcd253701abdbd325d493c89f0040d3f767"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_notifications_ad.id.vtt",
+      "blob": "91e4a47e5a1a5b6926fddecc959284c62aed8f1b"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_notifications_ad_desc.id.vtt",
+      "blob": "f621eea3699ca2f3746eee9ac77286897047b333"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_notifications_desc.id.vtt",
+      "blob": "2fa82cbdeb072c4441d163a97d36658512b585de"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_speech-recognition.id.vtt",
+      "blob": "c463b3ef387c8e9b2359dc747d3fddf029e12806"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_speech-recognition_ad.id.vtt",
+      "blob": "8880faab2e5af10e5c3fbcc26897649be1572159"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_speech-recognition_ad_desc.id.vtt",
+      "blob": "11a1bff3d0bd6d82662736896e2221e4348e73d5"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_speech-recognition_desc.id.vtt",
+      "blob": "d192f3dc83ca0669fe0457055392f4b2d87cc424"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_text-to-speech.id.vtt",
+      "blob": "291bf3e05c1916fa2ceca5a18ebda5636eeaeb0c"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_text-to-speech_ad.id.vtt",
+      "blob": "0ff706188d1a135d39cd801b07e339cd06ceefe1"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_text-to-speech_ad_desc.id.vtt",
+      "blob": "e6985b579907eb99e43ca83f372a47acb040d250"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_text-to-speech_desc.id.vtt",
+      "blob": "9bc6dcf04ca29602c4ba44ba5fd8fe658e93b2a1"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_understandable.id.vtt",
+      "blob": "2dd4ab9773f9fd0c0a7b81f64107bb2726c2fa40"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_understandable_ad.id.vtt",
+      "blob": "049531ba59adfde16422503f81d795036c621249"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_understandable_ad_desc.id.vtt",
+      "blob": "f6b3e65d36f4d928608069009c8863df43ea904b"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_understandable_desc.id.vtt",
+      "blob": "137d6ec2ad62da4ee251bbbb4618922ec5c2b0b6"
+    },
+    {
+      "name": "wai-videos/symposium2/accessible_communication.vtt",
+      "blob": "49fccb18ce8c91186c5c263158c0459dc91e2a3b"
+    },
+    {
+      "name": "wai-videos/symposium2/computer_vision.vtt",
+      "blob": "178bcf4072406fee203da23a03f8eb56d7dc2948"
+    },
+    {
+      "name": "wai-videos/symposium2/do_no_harm.vtt",
+      "blob": "d9684654c7694ac34915a5f165a4ba3bc00b9dd6"
+    },
+    {
+      "name": "wai-videos/symposium2/machine_learning.vtt",
+      "blob": "8a72fcfbfbc73d52870669c54046305f9db792e0"
+    },
+    {
+      "name": "wai-videos/symposium2/media_accessibility.vtt",
+      "blob": "4f34239104fa161d6435fb55dc19101448cc5dd7"
+    },
+    {
+      "name": "wai-videos/symposium2/where_next.vtt",
+      "blob": "32723713ed7e21a78a9d2593a6dc6239a911b3ef"
+    },
+    {
+      "name": "wai-videos/tools-for-evaluating/tools-for-evaluating.fr.vtt",
+      "blob": "da2585af6fee0fd14138508d05fab9df659ce087"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ar.vtt",
+      "blob": "d47b60c0630179fb8fc05ea331a4b227e2bf70fe"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.cs.vtt",
+      "blob": "a38de1f68b9a1fa2725876d52a890a9750451632"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.de.vtt",
+      "blob": "4a0ee0db118fa22671da592798e9f52f6a001e43"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.el.vtt",
+      "blob": "93ab3c28f5045ce1f6868ae752a8bcfc8f66ec2f"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.en.vtt",
+      "blob": "d08bac2979ebe8ccfadbac0149a094f10c433e37"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.es.vtt",
+      "blob": "2027812f45d0447ad457c459e882f20af7196ca9"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.fa.vtt",
+      "blob": "d179045807db69cab45465be5208c126025cd45b"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.fr.vtt",
+      "blob": "5275e8e54e7a8991113bb0e46c1159a026395f7c"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.gu.vtt",
+      "blob": "f936522fe56cad26875f818b525bcb2eacb16471"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.hi.vtt",
+      "blob": "9d9b3e8d7e545e63c1be55e4ab404b1ef84a76c8"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.hu.vtt",
+      "blob": "a325beb4b30e018133696929cbb29d3d3be041c3"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.id.vtt",
+      "blob": "d43f4686f0f77c6245b27d903343a6ebe6b827bb"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.it.vtt",
+      "blob": "58215bf394b2c7e397ea0063b9235ad88a1ee4dc"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ja.vtt",
+      "blob": "2a5183155ba9547bd38b30c0d12020fced2ec252"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ko.vtt",
+      "blob": "2bc7fd564a4d08557b535abc4ca088030f13e0f3"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.kok.vtt",
+      "blob": "52a02ce518410e2c67351c3259c0dd1086db5e21"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ml.vtt",
+      "blob": "05fde7c7b88acf89386d1a4eaffbe7a81be9d1d2"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.mr.vtt",
+      "blob": "8b33abd21d962a42519eb81fcc162b5841186378"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.nl.vtt",
+      "blob": "1eeed2b8b05a8a84634fbe1a626b590cd1a6f260"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.pl.vtt",
+      "blob": "9c61a69d381bfe9d5aeee75fbc9337f21f3673b5"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.pt-BR.vtt",
+      "blob": "c3fb49199f5c524887fbefeaea17062d117593d5"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ru.vtt",
+      "blob": "ce797d8f9ced43af050fc0fe2b4900eb8d70dbf4"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ta.vtt",
+      "blob": "b1eafee9a5dae1c9c049e75664eb8446d40bef7d"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.te.vtt",
+      "blob": "22f2900e8c78f3e891e93e10a1cb14831f3951c0"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.tr.vtt",
+      "blob": "4cfa219a2055a5bf92a491520fde438662693459"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.zh-hans.vtt",
+      "blob": "af60d9fc73359abcd9f690238ff1f12e73c1bb0f"
+    }
+  ]
+}

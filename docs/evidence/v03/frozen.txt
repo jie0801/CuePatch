@@ -1,0 +1,5 @@
+First evaluation. SHA-256 after formatting, before looking at the held-out edited sample.
+13B6FECF8DCFEC32EEFE51ABE5D0F40B1BBF27841BDD43FA28930C8CB5BE50B4 src/suggestions.ts
+DE47851C0E41A2631992FC60C198DA331DBBB20AACF8461BAA2E90A5C0C2495C scripts/recut.ts
+EE9D35A13FF062A6111DB55563479C0D9E73021112C041CFEC82AB0E7CD551BF docs/recut-protocol.md
+The 24 sample row labels were assigned by the development assistant from old and new source context and times, without suggestion output. Numbers in scripts/recut-review.json are one-based. Empty = no correspondence. Null = ambiguous. No human evaluator.

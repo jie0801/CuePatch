@@ -1,0 +1,19 @@
+added 11 packages in 18s
+
+> cuepatch@0.1.0 e2e
+> npm run build && node tests/browser.mjs
+
+
+> cuepatch@0.1.0 build
+> node scripts/build.mjs
+
+dist/CuePatch.html   103.8 KiB
+Browser 150.0.4078.48
+1280 720 { width: 941, content: 941, bottom: 673.28125, body: 1280 }
+1024 768 { width: 724, content: 724, bottom: 673.28125, body: 1024 }
+390 844 { width: 390, content: 390, bottom: 778.265625, body: 390 }
+320 640 { width: 320, content: 320, bottom: 840.640625, body: 320 }
+3000-cue full review open, click to first row (ms): 136
+PASS offline UI, mismatch rejection, undo, search, session, 18 final cues and timestamps, audit, export gate
+HTTP(S) requests: 0 browser errors: 0
+Byte-identical clean build: 106299 bytes

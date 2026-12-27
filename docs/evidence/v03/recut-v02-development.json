@@ -1,0 +1,75 @@
+{
+  "set": "development",
+  "excluded": [
+    "02"
+  ],
+  "revised": 459,
+  "pending": 459,
+  "proxy": {
+    "rows": 342,
+    "workbench": 166,
+    "midpoint": 269
+  },
+  "crossing": {
+    "rows": 73,
+    "workbench": 0,
+    "midpoint": 0
+  },
+  "files": [
+    {
+      "id": "00",
+      "old": 17,
+      "revised": 103,
+      "pending": 103,
+      "proxy": {
+        "rows": 31,
+        "workbench": 13,
+        "midpoint": 23
+      }
+    },
+    {
+      "id": "01",
+      "old": 45,
+      "revised": 100,
+      "pending": 100,
+      "proxy": {
+        "rows": 90,
+        "workbench": 48,
+        "midpoint": 72
+      }
+    },
+    {
+      "id": "03",
+      "old": 41,
+      "revised": 90,
+      "pending": 90,
+      "proxy": {
+        "rows": 86,
+        "workbench": 44,
+        "midpoint": 69
+      }
+    },
+    {
+      "id": "04",
+      "old": 28,
+      "revised": 64,
+      "pending": 64,
+      "proxy": {
+        "rows": 51,
+        "workbench": 22,
+        "midpoint": 41
+      }
+    },
+    {
+      "id": "05",
+      "old": 45,
+      "revised": 102,
+      "pending": 102,
+      "proxy": {
+        "rows": 84,
+        "workbench": 39,
+        "midpoint": 64
+      }
+    }
+  ]
+}

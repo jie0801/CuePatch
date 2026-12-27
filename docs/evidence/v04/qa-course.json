@@ -1,0 +1,206 @@
+{
+  "method": "existing first-line translations, recorded timing and changed sources; no independent labels",
+  "defaults": {
+    "overlap": true,
+    "minMs": 800,
+    "maxCps": 15,
+    "maxLines": 2,
+    "maxWidth": 0,
+    "numbers": true,
+    "unchanged": true,
+    "glossary": ""
+  },
+  "widthCounts": [
+    {
+      "limit": 18,
+      "affected": 106
+    },
+    {
+      "limit": 22,
+      "affected": 53
+    },
+    {
+      "limit": 28,
+      "affected": 14
+    },
+    {
+      "limit": 32,
+      "affected": 5
+    },
+    {
+      "limit": 38,
+      "affected": 0
+    },
+    {
+      "limit": 42,
+      "affected": 0
+    }
+  ],
+  "numericWithNeighbor": 4,
+  "cues": 450,
+  "rowsAtLeastOne": 17,
+  "flags": 17,
+  "counts": {
+    "overlap": 0,
+    "minMs": 0,
+    "maxCps": 3,
+    "maxLines": 0,
+    "maxWidth": 0,
+    "numbers": 5,
+    "glossary": 0,
+    "unchanged": 9
+  },
+  "identicalAtEdit": 10,
+  "unchangedReminders": 9,
+  "positiveControls": {
+    "eligible": 18,
+    "extraNumberDetected": 18,
+    "originalNumericAlertsRetained": 5
+  },
+  "files": [
+    {
+      "id": "00",
+      "cues": 103,
+      "affected": 0,
+      "counts": {
+        "overlap": 0,
+        "minMs": 0,
+        "maxCps": 0,
+        "maxLines": 0,
+        "maxWidth": 0,
+        "numbers": 0,
+        "glossary": 0,
+        "unchanged": 0
+      },
+      "changes": [
+        1
+      ],
+      "sameTranslation": [],
+      "sameFlagged": [],
+      "numericRows": []
+    },
+    {
+      "id": "33",
+      "cues": 109,
+      "affected": 5,
+      "counts": {
+        "overlap": 0,
+        "minMs": 0,
+        "maxCps": 3,
+        "maxLines": 0,
+        "maxWidth": 0,
+        "numbers": 0,
+        "glossary": 0,
+        "unchanged": 2
+      },
+      "changes": [
+        10,
+        103
+      ],
+      "sameTranslation": [
+        10,
+        103
+      ],
+      "sameFlagged": [
+        10,
+        103
+      ],
+      "numericRows": []
+    },
+    {
+      "id": "41",
+      "cues": 81,
+      "affected": 3,
+      "counts": {
+        "overlap": 0,
+        "minMs": 0,
+        "maxCps": 0,
+        "maxLines": 0,
+        "maxWidth": 0,
+        "numbers": 0,
+        "glossary": 0,
+        "unchanged": 3
+      },
+      "changes": [
+        44,
+        45,
+        47,
+        70
+      ],
+      "sameTranslation": [
+        44,
+        45,
+        47,
+        70
+      ],
+      "sameFlagged": [
+        44,
+        45,
+        47
+      ],
+      "numericRows": []
+    },
+    {
+      "id": "59",
+      "cues": 55,
+      "affected": 1,
+      "counts": {
+        "overlap": 0,
+        "minMs": 0,
+        "maxCps": 0,
+        "maxLines": 0,
+        "maxWidth": 0,
+        "numbers": 0,
+        "glossary": 0,
+        "unchanged": 1
+      },
+      "changes": [
+        54
+      ],
+      "sameTranslation": [
+        54
+      ],
+      "sameFlagged": [
+        54
+      ],
+      "numericRows": []
+    },
+    {
+      "id": "62",
+      "cues": 102,
+      "affected": 8,
+      "counts": {
+        "overlap": 0,
+        "minMs": 0,
+        "maxCps": 0,
+        "maxLines": 0,
+        "maxWidth": 0,
+        "numbers": 5,
+        "glossary": 0,
+        "unchanged": 3
+      },
+      "changes": [
+        8,
+        68,
+        84
+      ],
+      "sameTranslation": [
+        8,
+        68,
+        84
+      ],
+      "sameFlagged": [
+        8,
+        68,
+        84
+      ],
+      "numericRows": [
+        5,
+        6,
+        28,
+        78,
+        79
+      ]
+    }
+  ]
+}

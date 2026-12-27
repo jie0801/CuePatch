@@ -1,0 +1,187 @@
+> cuepatch@0.2.0 format
+> prettier --write src scripts tests tsconfig.json package.json
+
+src/align.ts 185ms (unchanged)
+src/app.tsx 130ms
+src/calibration.tsx 33ms
+src/dialogs.tsx 58ms
+src/navigation.tsx 49ms (unchanged)
+src/presentation.ts 9ms (unchanged)
+src/project.ts 23ms
+src/repair.ts 24ms
+src/repeats.ts 8ms
+src/session.ts 23ms
+src/srt.ts 12ms (unchanged)
+src/study/analyze.ts 26ms
+src/study/index.tsx 6ms
+src/study/io.ts 10ms
+src/study/practice.ts 4ms
+src/study/prepare.tsx 21ms
+src/study/protocol.ts 41ms
+src/study/report.tsx 16ms
+src/study/review.tsx 19ms
+src/study/study.css 78ms
+src/study/timer.tsx 31ms
+src/style.css 117ms
+scripts/benchmark.ts 16ms (unchanged)
+scripts/build.mjs 41ms
+scripts/field.ts 12ms (unchanged)
+scripts/history.ts 15ms
+scripts/recut-files.json 2ms (unchanged)
+tests/browser.mjs 38ms (unchanged)
+tests/demo.test.ts 12ms (unchanged)
+tests/flow.test.ts 7ms (unchanged)
+tests/repair-browser.mjs 16ms
+tests/repair.test.ts 23ms
+tests/risk.test.ts 16ms (unchanged)
+tests/study-browser.mjs 19ms
+tests/study.test.ts 19ms
+tests/variations.test.ts 13ms (unchanged)
+tsconfig.json 2ms (unchanged)
+package.json 2ms (unchanged)
+
+> cuepatch@0.2.0 verify
+> npm run format:check && npm run check && npm test && npm run bench && npm run e2e && npm run test:repair && npm run study
+
+
+> cuepatch@0.2.0 format:check
+> prettier --check src scripts tests tsconfig.json package.json
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> cuepatch@0.2.0 check
+> tsc --noEmit
+
+
+> cuepatch@0.2.0 test
+> node --test --test-isolation=none tests/*.test.ts
+
+✔ optional full review pre-fills exact drafts but requires all approvals after resume (7.938ms)
+✔ 18-cue hand-labelled example, including two different translations of Listen. (3.4974ms)
+✔ saved edits reopen exact matches, refuse mismatched and duplicate decisions (3.8888ms)
+✔ three SRTs → review → deliver on the new timeline (0.8444ms)
+✔ old track must line up exactly (0.3418ms)
+✔ default import rejects shifted tracks; opt-in calibration restores all pairs without approving any (5.5801ms)
+✔ drift and rounding: 50 independent slopes on 4,000 cues with bounded jitter (3.1236ms)
+✔ a deleted translation, extra cue and manual anchor pairs are recorded and cannot shift subsequent cues (1.3473ms)
+✔ unsupported, ambiguous, extreme and non-monotonic timing fits must fail (0.5786ms)
+✔ two-line translation extraction is explicit, reversible in the project, and rejects mixed layouts (2.832ms)
+✔ grouping requires consistent translations, identical timings, repeated source positions and explicit review (1.2598ms)
+✔ 0.1 progress remains readable with its approved line and draft (1.2627ms)
+✔ isolated short phrase extension can be referenced but never automatically reused (0.3018ms)
+✔ isolated exact reply can change meaning when its context is replaced (0.2907ms)
+✔ a long ambiguous interval must not silently present the first translation everywhere (0.581ms)
+✔ an added occurrence outside the original context is not assigned an arbitrary old cue (0.1403ms)
+✔ every member of a local inversion is held, even if a longest ordered chain could include one (0.1276ms)
+✔ punctuation, negation, case and number changes remain pending (1.0163ms)
+✔ BOM, CRLF, dot separator, missing IDs, inline tags and non-Latin multiline text survive export (0.263ms)
+✔ mistimed tracks, malformed cues and ambiguous timecodes fail loudly (0.6323ms)
+✔ reviewer cannot introduce a blank cue or fake a new entry (0.2023ms)
+✔ invalid session does not authorize exported text (0.5418ms)
+✔ practice is consistently labelled and cannot give a real performance claim (17.6764ms)
+✔ formal paired design rotates tool order and clip assignment independently (10.9314ms)
+✔ bad grades, duplicate records, off-protocol assignments and clock jumps never pass (9.82ms)
+✔ the stopwatch counts background work and subtracts explicit pauses only (0.4024ms)
+✔ blind review carries only the source, output and a neutral code (3.2225ms)
+seed=3179  revised=5643  verifiedAuto=3357  incorrectAuto=0
+✔ mixed edits at arbitrary positions: 64 reproducible revisions, every automatic link checked (306.432ms)
+✔ large unrelated sources do not allocate a full quadratic matrix (24.6647ms)
+✔ the pending navigator wraps once and never skips the final pending cue (0.2663ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 524.2917
+
+> cuepatch@0.2.0 bench
+> node scripts/benchmark.ts
+
+{
+  "platform": "win32 x64",
+  "node": "v26.15.1",
+  "cues": 3000,
+  "labels": {
+    "exact": 1800,
+    "edited": 150,
+    "added": 150,
+    "repeat": 150,
+    "split": 300,
+    "merge": 150,
+    "moved": 300
+  },
+  "eligible": 1800,
+  "reused": 1800,
+  "incorrect": 0,
+  "correctKindAndReferences": 3000,
+  "finalMatches": 3000,
+  "openMs": {
+    "samples": [
+      87.06,
+      58.08,
+      51.2,
+      49.55,
+      49.17,
+      49.65,
+      48.71
+    ],
+    "median": 49.65,
+    "max": 87.06
+  },
+  "endToEndMs": {
+    "samples": [
+      185.69,
+      135.38,
+      127.54,
+      126.69,
+      124.21,
+      124.74,
+      124.16
+    ],
+    "median": 126.69,
+    "max": 185.69
+  }
+}
+
+> cuepatch@0.2.0 e2e
+> npm run build && node tests/browser.mjs
+
+
+> cuepatch@0.2.0 build
+> node scripts/build.mjs
+
+dist/CuePatch.html   118.0 KiB
+dist/CuePatch-Study.html   112.1 KiB
+Browser 159.0.8154.113
+1280 720 { width: 941, content: 941, bottom: 673.28125, body: 1280 }
+1024 768 { width: 724, content: 724, bottom: 673.28125, body: 1024 }
+390 844 { width: 390, content: 390, bottom: 778.265625, body: 390 }
+320 640 { width: 320, content: 320, bottom: 840.640625, body: 320 }
+3000-cue full review open, click to first row (ms): 108
+PASS offline UI, mismatch rejection, undo, search, session, 18 final cues and timestamps, audit, export gate
+HTTP(S) requests: 0 browser errors: 0
+
+> cuepatch@0.2.0 test:repair
+> node tests/repair-browser.mjs
+
+PASS chrome drift preview, mandatory review, session, bilingual extraction, grouped confirmation, undo/redo, final SRT.
+PASS public revision 33: 109 cues, 3 identical repeats reviewed together, remaining #010 and #103 are precisely the 2 changed lines.
+
+> cuepatch@0.2.0 study
+> node tests/study-browser.mjs
+
+PASS chrome 159.0.8154.113 two practice arms; pause, rejection, ZIP, two independent review forms, blinded codes, insufficient-data gate, material pack, no network requests or UI errors.
+Browser automation only. No human timing or assessment results retained.
+
+> cuepatch@0.2.0 field
+> node scripts/field.ts
+
+{"mode":"time-shift","old":26,"revised":26,"pending":4,"auto":22,"approved":0,"verifiedAuto":22,"wrongAuto":0,"unreferenced":[],"verifiedOutputs":26}
+{"mode":"recut","old":26,"revised":26,"pending":7,"auto":19,"approved":0,"verifiedAuto":19,"wrongAuto":0,"unreferenced":[9],"verifiedOutputs":26}
+PASS msedge drift preview, mandatory review, session, bilingual extraction, grouped confirmation, undo/redo, final SRT.
+PASS public revision 33: 109 cues, 3 identical repeats reviewed together, remaining #010 and #103 are precisely the 2 changed lines.
+PASS msedge 150.0.4078.48 two practice arms; pause, rejection, ZIP, two independent review forms, blinded codes, insufficient-data gate, material pack, no network requests or UI errors.
+Browser automation only. No human timing or assessment results retained.

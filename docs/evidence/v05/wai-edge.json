@@ -1,0 +1,589 @@
+{
+  "channel": "msedge",
+  "revision": "5832e3e36066f3113916b26747d4b63f0561eb4b",
+  "scope": "Reference-guided paired browser replay. Trusted button clicks or Alt+Enter, and editor-to-button focus transfers. Excludes import/export controls. No human effort, comprehension or time estimate.",
+  "pairs": 20,
+  "identicalDownloads": 20,
+  "rows": 238,
+  "pending": 62,
+  "button": {
+    "clicks": 47,
+    "keys": 0,
+    "approve": 62,
+    "focusLoss": 31,
+    "copied": 47,
+    "injected": 9,
+    "already": 6
+  },
+  "alt": {
+    "clicks": 0,
+    "keys": 47,
+    "approve": 62,
+    "focusLoss": 0,
+    "copied": 47,
+    "injected": 9,
+    "already": 6
+  },
+  "trials": [
+    {
+      "episode": "captions",
+      "lang": "fr",
+      "order": [
+        "button",
+        "alt"
+      ],
+      "rows": 10,
+      "pending": 3,
+      "button": {
+        "clicks": 3,
+        "keys": 0,
+        "approve": 3,
+        "focusLoss": 2,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      },
+      "alt": {
+        "clicks": 0,
+        "keys": 3,
+        "approve": 3,
+        "focusLoss": 0,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "captions",
+      "lang": "id",
+      "order": [
+        "alt",
+        "button"
+      ],
+      "rows": 10,
+      "pending": 3,
+      "alt": {
+        "clicks": 0,
+        "keys": 3,
+        "approve": 3,
+        "focusLoss": 0,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      },
+      "button": {
+        "clicks": 3,
+        "keys": 0,
+        "approve": 3,
+        "focusLoss": 2,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "contrast",
+      "lang": "fr",
+      "order": [
+        "button",
+        "alt"
+      ],
+      "rows": 13,
+      "pending": 4,
+      "button": {
+        "clicks": 3,
+        "keys": 0,
+        "approve": 4,
+        "focusLoss": 2,
+        "copied": 3,
+        "injected": 1,
+        "already": 0
+      },
+      "alt": {
+        "clicks": 0,
+        "keys": 3,
+        "approve": 4,
+        "focusLoss": 0,
+        "copied": 3,
+        "injected": 1,
+        "already": 0
+      }
+    },
+    {
+      "episode": "contrast",
+      "lang": "id",
+      "order": [
+        "alt",
+        "button"
+      ],
+      "rows": 13,
+      "pending": 4,
+      "alt": {
+        "clicks": 0,
+        "keys": 3,
+        "approve": 4,
+        "focusLoss": 0,
+        "copied": 3,
+        "injected": 1,
+        "already": 0
+      },
+      "button": {
+        "clicks": 3,
+        "keys": 0,
+        "approve": 4,
+        "focusLoss": 2,
+        "copied": 3,
+        "injected": 1,
+        "already": 0
+      }
+    },
+    {
+      "episode": "controls",
+      "lang": "fr",
+      "order": [
+        "button",
+        "alt"
+      ],
+      "rows": 7,
+      "pending": 1,
+      "button": {
+        "clicks": 1,
+        "keys": 0,
+        "approve": 1,
+        "focusLoss": 0,
+        "copied": 1,
+        "injected": 0,
+        "already": 0
+      },
+      "alt": {
+        "clicks": 0,
+        "keys": 1,
+        "approve": 1,
+        "focusLoss": 0,
+        "copied": 1,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "controls",
+      "lang": "id",
+      "order": [
+        "alt",
+        "button"
+      ],
+      "rows": 7,
+      "pending": 1,
+      "alt": {
+        "clicks": 0,
+        "keys": 1,
+        "approve": 1,
+        "focusLoss": 0,
+        "copied": 1,
+        "injected": 0,
+        "already": 0
+      },
+      "button": {
+        "clicks": 1,
+        "keys": 0,
+        "approve": 1,
+        "focusLoss": 0,
+        "copied": 1,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "customizable",
+      "lang": "fr",
+      "order": [
+        "button",
+        "alt"
+      ],
+      "rows": 9,
+      "pending": 3,
+      "button": {
+        "clicks": 3,
+        "keys": 0,
+        "approve": 3,
+        "focusLoss": 2,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      },
+      "alt": {
+        "clicks": 0,
+        "keys": 3,
+        "approve": 3,
+        "focusLoss": 0,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "customizable",
+      "lang": "id",
+      "order": [
+        "alt",
+        "button"
+      ],
+      "rows": 9,
+      "pending": 3,
+      "alt": {
+        "clicks": 0,
+        "keys": 3,
+        "approve": 3,
+        "focusLoss": 0,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      },
+      "button": {
+        "clicks": 3,
+        "keys": 0,
+        "approve": 3,
+        "focusLoss": 2,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "keyboard",
+      "lang": "fr",
+      "order": [
+        "button",
+        "alt"
+      ],
+      "rows": 10,
+      "pending": 1,
+      "button": {
+        "clicks": 1,
+        "keys": 0,
+        "approve": 1,
+        "focusLoss": 0,
+        "copied": 1,
+        "injected": 0,
+        "already": 0
+      },
+      "alt": {
+        "clicks": 0,
+        "keys": 1,
+        "approve": 1,
+        "focusLoss": 0,
+        "copied": 1,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "keyboard",
+      "lang": "id",
+      "order": [
+        "alt",
+        "button"
+      ],
+      "rows": 10,
+      "pending": 1,
+      "alt": {
+        "clicks": 0,
+        "keys": 1,
+        "approve": 1,
+        "focusLoss": 0,
+        "copied": 1,
+        "injected": 0,
+        "already": 0
+      },
+      "button": {
+        "clicks": 1,
+        "keys": 0,
+        "approve": 1,
+        "focusLoss": 0,
+        "copied": 1,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "layout",
+      "lang": "fr",
+      "order": [
+        "button",
+        "alt"
+      ],
+      "rows": 12,
+      "pending": 0,
+      "button": {
+        "clicks": 0,
+        "keys": 0,
+        "approve": 0,
+        "focusLoss": 0,
+        "copied": 0,
+        "injected": 0,
+        "already": 0
+      },
+      "alt": {
+        "clicks": 0,
+        "keys": 0,
+        "approve": 0,
+        "focusLoss": 0,
+        "copied": 0,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "layout",
+      "lang": "id",
+      "order": [
+        "alt",
+        "button"
+      ],
+      "rows": 12,
+      "pending": 0,
+      "alt": {
+        "clicks": 0,
+        "keys": 0,
+        "approve": 0,
+        "focusLoss": 0,
+        "copied": 0,
+        "injected": 0,
+        "already": 0
+      },
+      "button": {
+        "clicks": 0,
+        "keys": 0,
+        "approve": 0,
+        "focusLoss": 0,
+        "copied": 0,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "notifications",
+      "lang": "fr",
+      "order": [
+        "button",
+        "alt"
+      ],
+      "rows": 14,
+      "pending": 3,
+      "button": {
+        "clicks": 3,
+        "keys": 0,
+        "approve": 3,
+        "focusLoss": 2,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      },
+      "alt": {
+        "clicks": 0,
+        "keys": 3,
+        "approve": 3,
+        "focusLoss": 0,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "notifications",
+      "lang": "id",
+      "order": [
+        "alt",
+        "button"
+      ],
+      "rows": 14,
+      "pending": 3,
+      "alt": {
+        "clicks": 0,
+        "keys": 3,
+        "approve": 3,
+        "focusLoss": 0,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      },
+      "button": {
+        "clicks": 3,
+        "keys": 0,
+        "approve": 3,
+        "focusLoss": 2,
+        "copied": 3,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "speech-recognition",
+      "lang": "fr",
+      "order": [
+        "button",
+        "alt"
+      ],
+      "rows": 20,
+      "pending": 10,
+      "button": {
+        "clicks": 5,
+        "keys": 0,
+        "approve": 10,
+        "focusLoss": 4,
+        "copied": 5,
+        "injected": 4,
+        "already": 1
+      },
+      "alt": {
+        "clicks": 0,
+        "keys": 5,
+        "approve": 10,
+        "focusLoss": 0,
+        "copied": 5,
+        "injected": 4,
+        "already": 1
+      }
+    },
+    {
+      "episode": "speech-recognition",
+      "lang": "id",
+      "order": [
+        "alt",
+        "button"
+      ],
+      "rows": 20,
+      "pending": 10,
+      "alt": {
+        "clicks": 0,
+        "keys": 7,
+        "approve": 10,
+        "focusLoss": 0,
+        "copied": 7,
+        "injected": 2,
+        "already": 1
+      },
+      "button": {
+        "clicks": 7,
+        "keys": 0,
+        "approve": 10,
+        "focusLoss": 6,
+        "copied": 7,
+        "injected": 2,
+        "already": 1
+      }
+    },
+    {
+      "episode": "text-to-speech",
+      "lang": "fr",
+      "order": [
+        "button",
+        "alt"
+      ],
+      "rows": 10,
+      "pending": 4,
+      "button": {
+        "clicks": 1,
+        "keys": 0,
+        "approve": 4,
+        "focusLoss": 1,
+        "copied": 1,
+        "injected": 1,
+        "already": 2
+      },
+      "alt": {
+        "clicks": 0,
+        "keys": 1,
+        "approve": 4,
+        "focusLoss": 0,
+        "copied": 1,
+        "injected": 1,
+        "already": 2
+      }
+    },
+    {
+      "episode": "text-to-speech",
+      "lang": "id",
+      "order": [
+        "alt",
+        "button"
+      ],
+      "rows": 10,
+      "pending": 4,
+      "alt": {
+        "clicks": 0,
+        "keys": 2,
+        "approve": 4,
+        "focusLoss": 0,
+        "copied": 2,
+        "injected": 0,
+        "already": 2
+      },
+      "button": {
+        "clicks": 2,
+        "keys": 0,
+        "approve": 4,
+        "focusLoss": 2,
+        "copied": 2,
+        "injected": 0,
+        "already": 2
+      }
+    },
+    {
+      "episode": "understandable",
+      "lang": "fr",
+      "order": [
+        "button",
+        "alt"
+      ],
+      "rows": 14,
+      "pending": 2,
+      "button": {
+        "clicks": 2,
+        "keys": 0,
+        "approve": 2,
+        "focusLoss": 1,
+        "copied": 2,
+        "injected": 0,
+        "already": 0
+      },
+      "alt": {
+        "clicks": 0,
+        "keys": 2,
+        "approve": 2,
+        "focusLoss": 0,
+        "copied": 2,
+        "injected": 0,
+        "already": 0
+      }
+    },
+    {
+      "episode": "understandable",
+      "lang": "id",
+      "order": [
+        "alt",
+        "button"
+      ],
+      "rows": 14,
+      "pending": 2,
+      "alt": {
+        "clicks": 0,
+        "keys": 2,
+        "approve": 2,
+        "focusLoss": 0,
+        "copied": 2,
+        "injected": 0,
+        "already": 0
+      },
+      "button": {
+        "clicks": 2,
+        "keys": 0,
+        "approve": 2,
+        "focusLoss": 1,
+        "copied": 2,
+        "injected": 0,
+        "already": 0
+      }
+    }
+  ]
+}

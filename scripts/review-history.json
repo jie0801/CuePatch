@@ -1,0 +1,25 @@
+{
+  "file": "21_preprocessing-sentence-pairs-(pytorch).srt",
+  "versions": {
+    "base": {
+      "ref": "d229ff7e1714ebe4c631226dbf010a636f67a1aa",
+      "en": "3199e76a73ddf617a2c37cd8f2727d55e2dd736b",
+      "zh-CN": "8541dbc5ee3fadd4f9caf21bc5cb209cb1edf23b"
+    },
+    "local": {
+      "ref": "722dd7eff1ff75fae72c3eb74e6c9a4c9574ea5e",
+      "en": "3199e76a73ddf617a2c37cd8f2727d55e2dd736b",
+      "zh-CN": "32a1c78c44247f37fb8012f7e1e7ec2f46de7a72"
+    },
+    "peer": {
+      "ref": "af00e348a2363ec342d9de6ec6d3ee8d86a87bd1",
+      "en": "3199e76a73ddf617a2c37cd8f2727d55e2dd736b",
+      "zh-CN": "8b98f936ba513e6fd23baab62529e100905319d0"
+    },
+    "merged": {
+      "ref": "9254fb601e07a5124f91129b6f388213254e1b78",
+      "en": "3199e76a73ddf617a2c37cd8f2727d55e2dd736b",
+      "zh-CN": "2e8e2d741d040ee66999607eb42852885eeff381"
+    }
+  }
+}

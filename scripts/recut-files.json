@@ -1,0 +1,18 @@
+{
+  "before": "9f1e729dea2779489ea844341185a331088816d5",
+  "after": "a718a7e3875aff5e81602eb467a2733d6bca8848",
+  "sources": [
+    "00_welcome-to-the-hugging-face-course.srt",
+    "01_the-pipeline-function.srt",
+    "02_the-carbon-footprint-of-transformers.srt",
+    "03_what-is-transfer-learning.srt",
+    "04_the-transformer-architecture.srt",
+    "05_transformer-models-encoders.srt",
+    "06_transformer-models-decoders.srt",
+    "07_transformer-models-encoder-decoders.srt",
+    "08_what-happens-inside-the-pipeline-function-(pytorch).srt",
+    "09_what-happens-inside-the-pipeline-function-(tensorflow).srt",
+    "10_instantiate-a-transformers-model-(pytorch).srt",
+    "11_instantiate-a-transformers-model-(tensorflow).srt"
+  ]
+}

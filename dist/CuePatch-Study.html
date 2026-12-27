@@ -1,0 +1,2331 @@
+<!doctype html>
+<!-- CuePatch
+MIT License
+
+Copyright (c) 2026 jie0801
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>译轨 · 效率实验</title>
+<style>.calibrate,
+.extract,
+.suggest {
+  background: #f1f5ff;
+  border: 1px solid #d8e1fa;
+  padding: 13px 15px;
+  border-radius: 10px;
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+}
+.suggest,
+.extract > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.suggest {
+  margin-bottom: 15px;
+  padding: 10px 17px;
+  color: #314798;
+}
+.calibrate .line svg {
+  margin-right: 6px;
+}
+.anchors {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.anchors label {
+  min-width: 0;
+}
+.calibrate small,
+.extract small,
+.review-groups small {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+}
+.calibrate input[type='number'],
+.calibrate select,
+.extract select {
+  display: block;
+  width: 100%;
+  border: 1px solid #c5cee2;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: white;
+  outline: revert;
+  margin: 4px 0;
+}
+.extract select {
+  width: auto;
+}
+.fit-preview,
+.review-groups {
+  max-height: 44vh;
+  overflow: auto;
+}
+.fit-preview > div,
+.review-groups > div {
+  padding: 12px;
+  background: white;
+  border-bottom: 1px solid var(--edge);
+}
+.review-groups > div {
+  display: grid;
+  gap: 8px;
+}
+.review-groups details button {
+  padding: 8px 6px;
+  height: auto;
+  width: 100%;
+  align-items: start;
+  flex-direction: column;
+  text-align: left;
+  white-space: normal;
+}
+.fit-preview,
+.extract p,
+.review-groups p,
+.review-groups b,
+.review-groups span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.review-groups > div > .primary {
+  justify-self: end;
+}
+:root {
+  --ink: #1b2439;
+  --sub: #637089;
+  --muted: #738098;
+  --edge: #dfe4ee;
+  --brand: #435bda;
+  --brand-soft: #eef2ff;
+  --bg: #f4f6fa;
+  --cool: #077761;
+  --mono: 'Cascadia Code', Consolas, 'SFMono-Regular', monospace;
+  font:
+    14px/1.55 'Segoe UI',
+    'Microsoft YaHei UI',
+    'PingFang SC',
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+.button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 1px solid var(--edge);
+  background: white;
+  padding: 0 14px;
+  border-radius: 8px;
+  height: 37px;
+  gap: 7px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.14s,
+    border-color 0.14s,
+    color 0.14s;
+}
+button:hover:not(:disabled),
+.button:hover {
+  background: #f1f4fa;
+  border-color: #c6cfe0;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+button:focus-visible,
+.button:focus-within,
+.slot:focus-within,
+canvas:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #94adff;
+  outline-offset: 2px;
+}
+svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.85;
+  flex: none;
+  vertical-align: middle;
+}
+input,
+textarea {
+  border: 0;
+  background: none;
+  padding: 0;
+  outline: none;
+  min-width: 0;
+}
+::placeholder {
+  color: #8993a8;
+  opacity: 1;
+}
+h2 {
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  font-weight: 650;
+}
+h3 {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+}
+h3 svg {
+  color: var(--brand);
+  width: 19px;
+  height: 19px;
+}
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+}
+.flex1 {
+  flex: 1;
+  min-width: 0;
+}
+.clip {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.wrap,
+.slot,
+.error {
+  overflow-wrap: anywhere;
+}
+.primary,
+.primary:enabled:hover {
+  color: white;
+  background: var(--brand);
+  border-color: transparent;
+  font-weight: 600;
+}
+.primary:enabled:hover {
+  background: #3249c7;
+}
+.ghost,
+.icon {
+  border-color: transparent;
+  background: transparent;
+  color: var(--sub);
+}
+.ghost:enabled:hover,
+.icon:enabled:hover,
+.button.ghost:hover {
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-color: transparent;
+}
+.short {
+  height: 29px;
+  font-size: 13px;
+  padding: 0 7px;
+  gap: 5px;
+}
+.short svg {
+  width: 15px;
+  height: 15px;
+}
+.icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.mobile {
+  display: none !important;
+}
+.shell {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.topbar {
+  background: #17213a;
+  color: #f6f8ff;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 28px;
+  height: 68px;
+  flex: none;
+}
+.logo,
+.project,
+.actions {
+  display: flex;
+  align-items: center;
+}
+.logo {
+  gap: 9px;
+  flex: none;
+}
+.logo svg {
+  width: 34px;
+  height: 34px;
+}
+.logo b {
+  font-size: 21px;
+  letter-spacing: 0.06em;
+}
+.logo span {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #cbd4f6;
+}
+.project {
+  border-left: 1px solid #414b60;
+  padding-left: 23px;
+  gap: 10px;
+  min-width: 0;
+}
+.project span {
+  font-weight: 550;
+  font-size: 15px;
+}
+.project b {
+  background: #303d60;
+  color: #c7d6ff;
+  border: 1px solid #465782;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  border-radius: 5px;
+  white-space: nowrap;
+  padding: 1px 7px;
+  font-weight: 500;
+}
+.dirty {
+  height: 7px;
+  width: 7px;
+  background: #ffc76d;
+  border-radius: 50%;
+  flex: none;
+}
+.actions {
+  gap: 10px;
+  margin-left: auto;
+}
+.actions button {
+  background: #24304b;
+  border-color: #414d67;
+  color: white;
+  font-size: 13px;
+  height: 35px;
+}
+.actions .icon {
+  background: transparent;
+  border: none;
+  color: #c4cce0;
+}
+.actions .icon svg {
+  width: 19px;
+  height: 19px;
+}
+.actions .primary {
+  background: #5972f0;
+  border-color: transparent;
+  padding: 0 18px;
+}
+.actions button:enabled:hover {
+  background: #364568;
+  color: white;
+  border-color: #56678a;
+}
+.actions .primary:enabled:hover {
+  background: #6a80ff;
+}
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 clamp(324px, 26.5vw, 415px);
+  min-height: 0;
+  min-width: 0;
+  background: white;
+  border-right: 1px solid var(--edge);
+}
+.nav-top {
+  padding: 19px 21px 15px;
+  border-bottom: 1px solid var(--edge);
+  display: grid;
+  gap: 14px;
+}
+.nav-top .line .short {
+  margin-right: -6px;
+}
+.toggle {
+  display: flex;
+  gap: 4px;
+  background: #f0f2f7;
+  border-radius: 9px;
+  padding: 4px;
+}
+.toggle button {
+  background: none;
+  border: none;
+  flex: 1 1 auto;
+  height: 30px;
+  color: #5d6880;
+  gap: 6px;
+  padding: 0 4px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.toggle button b {
+  font: 600 12px var(--mono);
+}
+.toggle button.active {
+  background: white;
+  color: var(--brand);
+  font-weight: 600;
+  box-shadow: 0 1px 4px #2430501f;
+}
+.search-row {
+  display: flex;
+  gap: 9px;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  border: 1px solid #dce1eb;
+  border-radius: 8px;
+  padding: 0 11px;
+  color: var(--muted);
+}
+.search:focus-within,
+.editor:focus-within {
+  border-color: #778cf1;
+  box-shadow: 0 0 0 3px #617bf51a;
+}
+.search input {
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink);
+}
+.selector {
+  border-color: #dce1eb;
+  height: 36px;
+  width: 36px;
+  position: relative;
+}
+.selector.selected {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: #bdcaff;
+}
+.selector select {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.rows {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d6dce8 transparent;
+}
+.row {
+  display: block;
+  text-align: left;
+  width: 100%;
+  height: auto;
+  background: white;
+  padding: 15px 22px 16px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #ebedf3;
+  position: relative;
+}
+.row[aria-current='true'],
+.row[aria-current='true']:hover {
+  background: #eef2ff;
+}
+.row[aria-current='true']:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #526af0;
+}
+.row:focus-visible {
+  outline-offset: -4px;
+}
+.row .clip {
+  font-weight: 450;
+  color: #25314a;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.row[aria-current='true'] .clip,
+.row[aria-current='true'] strong {
+  color: #2a43be;
+  font-weight: 600;
+}
+.row-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+.row-meta strong {
+  font-weight: 600;
+  color: #556079;
+}
+.row-meta time {
+  color: var(--muted);
+  font-size: 12px;
+}
+.row-meta .badge {
+  margin-left: auto;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  line-height: 20px;
+  padding: 1px 8px;
+  border-radius: 5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dot {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.dot.auto {
+  background: #37ad97;
+}
+.dot.pending {
+  background: #eda633;
+}
+.dot.approved {
+  background: #5672e8;
+}
+.badge.auto {
+  color: #087460;
+  background: #e3f6f0;
+}
+.badge.pending {
+  color: #95550a;
+  background: #fff1d4;
+}
+.badge.approved {
+  color: #3852c3;
+  background: #e5ebff;
+}
+.nothing {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  margin: 32px;
+  color: var(--sub);
+}
+.nothing svg {
+  width: 32px;
+  height: 32px;
+}
+.pages,
+.privacy,
+.local,
+.locate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.pages,
+.privacy {
+  border-top: 1px solid var(--edge);
+  padding: 13px;
+}
+.privacy svg,
+.local svg {
+  width: 15px;
+  color: var(--cool);
+}
+.pages {
+  padding: 6px;
+  gap: 16px;
+}
+.pages button {
+  height: 28px;
+  padding: 4px;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+.desk {
+  max-width: 1152px;
+  margin: auto;
+  padding: 24px clamp(24px, 3.15vw, 54px) 25px;
+}
+.timeline,
+article {
+  border-radius: 14px;
+  background: white;
+  border: 1px solid var(--edge);
+  box-shadow: 0 2px 4px #17213a04;
+}
+.timeline {
+  padding: 17px 24px 12px;
+  margin-bottom: 18px;
+}
+.timeline h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+}
+.timeline strong {
+  color: var(--brand);
+  font-size: 16px;
+}
+.timeline strong span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.legend,
+.legend span,
+.state,
+.finished,
+.remains,
+.toast,
+.error {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.legend {
+  gap: 19px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.legend b {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--ink);
+}
+.ruler {
+  position: relative;
+  margin: 9px 0 1px;
+}
+.ruler canvas {
+  width: 100%;
+  height: 36px;
+  display: block;
+  cursor: pointer;
+}
+.playhead {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: 2px;
+  transform: translateX(-1px);
+  background: #1a2a56;
+  pointer-events: none;
+}
+.playhead:before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  background: #1a2a56;
+  clip-path: polygon(0 0, 100% 0, 100% 52%, 50% 100%, 0 52%);
+  border-radius: 2px;
+}
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+.cue-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 25px;
+  border-bottom: 1px solid #e6eaf2;
+}
+.cue-head h2 {
+  font-size: 18px;
+  color: #273a82;
+}
+.timecode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 8px;
+  color: #475572;
+  font-size: 14px;
+}
+.timecode svg {
+  color: #8591a7;
+  width: 16px;
+}
+.timecode span {
+  color: var(--sub);
+  border-left: 1px solid var(--edge);
+  padding-left: 14px;
+  margin-left: 4px;
+  font-size: 12px;
+}
+.paging,
+.undo {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.paging .icon {
+  border: 1px solid var(--edge);
+  width: 32px;
+  height: 32px;
+}
+.source,
+.translation {
+  padding: 21px 26px;
+}
+.source-info,
+.tip,
+.metrics,
+.source em {
+  font-size: 12px;
+  color: var(--sub);
+  font-style: normal;
+}
+.compare {
+  margin-top: 14px;
+}
+.ref-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 13px;
+}
+.ref-switch button {
+  color: var(--sub);
+  font-size: 12px;
+}
+.ref-switch [aria-pressed='true'] {
+  background: var(--brand-soft);
+  color: #3147bf;
+  border-color: #adbcff;
+}
+.reference-issue {
+  font-size: 13px;
+  color: #8d4c10;
+  margin-top: 10px;
+}
+.vtt-strip,
+.vtt-template {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+.vtt-strip b {
+  background: #e6f6f1;
+  color: #0b6957;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+.vtt-strip details {
+  max-width: 100%;
+}
+.vtt-strip summary {
+  cursor: pointer;
+  color: var(--brand);
+}
+.vtt-strip code {
+  display: block;
+  color: var(--ink);
+  margin: 6px 0;
+  font: 12px var(--mono);
+}
+.vtt-template {
+  background: #f3f6ff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  justify-content: space-between;
+  color: #324ba8;
+}
+@media (max-width: 620px) {
+  .translation .edit-label {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .edit-label .source-info {
+    flex-basis: 100%;
+    order: 4;
+  }
+}
+.compare > div,
+.reference {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.compare > div:first-child {
+  margin-bottom: 10px;
+}
+.compare > div > span,
+.reference > span {
+  min-width: 34px;
+  flex: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sub);
+}
+.compare p,
+.reference p,
+.library p,
+.library b {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.compare p {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 550;
+  letter-spacing: 0.005em;
+}
+.compare > div:first-child p {
+  color: #5c6880;
+  font-weight: 400;
+}
+del,
+ins {
+  border-radius: 4px;
+  padding: 1px 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+del {
+  font-weight: 500;
+  background: #ffe7e9;
+  color: #b63444;
+}
+ins {
+  font-weight: 600;
+  text-decoration: none;
+  background: #d7f6e8;
+  color: #056649;
+}
+.tip {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 13px;
+  margin-left: 52px;
+}
+.tip-sign {
+  font: 600 14px var(--mono);
+  color: #7281ab;
+}
+.translation {
+  border-top: 1px solid #e8ebf3;
+  padding-top: 17px;
+}
+.translation .line .ghost {
+  margin-right: -6px;
+}
+.reference {
+  background: #f5f7fb;
+  border-radius: 9px;
+  align-items: center;
+  padding: 11px 14px;
+  margin: 12px 0 17px;
+  gap: 12px;
+}
+.reference p {
+  flex: 1;
+  color: #37435b;
+  font-size: 15px;
+}
+.reference .ghost,
+.translation .line .ghost {
+  color: var(--brand);
+}
+.edit-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 9px 0 6px;
+}
+.edit-label label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.state {
+  font-size: 12px;
+  color: var(--sub);
+  gap: 5px;
+}
+.state .dot {
+  width: 7px;
+  height: 7px;
+}
+.undo .icon {
+  height: 28px;
+  width: 28px;
+}
+.undo svg {
+  height: 15px;
+  width: 15px;
+}
+.editor {
+  border: 1px solid #cbd3e3;
+  border-radius: 9px;
+  padding: 12px 15px 8px;
+}
+.editor.invalid {
+  border-color: #e9727b;
+}
+.editor textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  height: 72px;
+  min-height: 48px;
+  line-height: 1.65;
+  font-size: 16px;
+}
+.editor textarea::placeholder {
+  font-size: 14px;
+}
+.metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  font-size: 12px;
+}
+.metrics [role='alert'],
+.error {
+  color: #ae3040;
+}
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 19px;
+}
+.bottom button {
+  height: 39px;
+}
+.remains,
+.finished {
+  margin-right: auto;
+  color: var(--sub);
+  font-size: 13px;
+  gap: 5px;
+}
+.finished {
+  color: var(--cool);
+}
+.remains b {
+  font-family: var(--mono);
+  color: #9b5b0a;
+  font-size: 14px;
+}
+kbd {
+  font: 12px var(--mono);
+  padding: 2px 5px;
+  border: 1px solid #dce2ed;
+  border-radius: 4px;
+}
+.confirm kbd {
+  color: #fff;
+  background: #ffffff17;
+  border-color: #ffffff50;
+  margin-left: 6px;
+}
+.confirm:disabled {
+  background: #7183d9;
+  opacity: 0.72;
+}
+.context {
+  display: flex;
+  gap: 24px;
+  color: var(--sub);
+  padding: 14px 26px 0;
+  font-size: 13px;
+}
+.context > span {
+  line-height: 30px;
+  white-space: nowrap;
+}
+.context > div {
+  flex: 1;
+  min-width: 0;
+}
+.context button {
+  height: 30px;
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--sub);
+  justify-content: start;
+  gap: 15px;
+  padding: 0 6px;
+}
+.context button .mono {
+  color: var(--muted);
+  font-size: 12px;
+}
+.context svg {
+  opacity: 0;
+  width: 14px;
+}
+.context button:hover svg {
+  opacity: 1;
+}
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  background: #1e2b47;
+  color: white;
+  padding: 9px 10px 9px 19px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px #121f4229;
+  max-width: 92vw;
+}
+.toast .icon {
+  color: white;
+  height: 28px;
+  width: 28px;
+}
+dialog {
+  width: min(540px, 94vw);
+  max-height: 92dvh;
+  color: var(--ink);
+  padding: 0;
+  border: 1px solid #e4ebf4;
+  border-radius: 18px;
+  box-shadow: 0 28px 120px #0b143447;
+  overflow: auto;
+}
+dialog::backdrop,
+.shade {
+  background: #101b3559;
+  backdrop-filter: blur(3px);
+}
+.dialog-title {
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+}
+.dialog-title h2 {
+  font-size: 19px;
+}
+.dialog-body {
+  padding: 22px 25px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.vtt-language {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+  align-items: center;
+  font-size: 14px;
+}
+.vtt-language input {
+  padding: 8px 10px;
+  border: 1px solid #b4c0dc;
+  border-radius: 7px;
+}
+.vtt-language small {
+  grid-column: 1 / -1;
+}
+.subtle,
+.help li,
+.help p {
+  font-size: 14px;
+  color: var(--sub);
+  line-height: 1.75;
+}
+.slots {
+  display: grid;
+  gap: 10px;
+}
+.strict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #465371;
+}
+.strict input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+  outline: revert;
+  flex: none;
+}
+.slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px dashed #bac5db;
+  background: #fafbfe;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  min-width: 0;
+}
+.slot.loaded {
+  border: 1px solid #c8dbd8;
+  background: #f6fcfa;
+}
+.slot:hover,
+.slot.over {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+.slot-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #e6edff;
+  color: var(--brand);
+}
+.loaded .slot-icon {
+  color: var(--cool);
+  background: #e0f7ef;
+}
+.slot-icon svg {
+  height: 21px;
+  width: 21px;
+}
+.slot .link {
+  font-size: 13px;
+  color: var(--brand);
+  flex: none;
+}
+.slot .clip {
+  color: var(--sub);
+  font-size: 12px;
+}
+.slot input,
+.file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.file {
+  position: relative;
+}
+.wide {
+  width: 100%;
+  height: 42px;
+}
+.dialog-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dialog-foot .ghost {
+  font-size: 13px;
+  padding: 0 7px;
+}
+.local {
+  font-size: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+}
+.notice,
+.error,
+.result {
+  background: #fff5dd;
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  color: #8a5411;
+}
+.error {
+  background: #fff1f1;
+  color: #a02536;
+}
+.result {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+}
+.result svg {
+  width: 23px;
+  height: 23px;
+}
+.result h3 {
+  margin-bottom: 3px;
+}
+.result.done {
+  color: var(--cool);
+  background: #e5f8f1;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--edge);
+  width: 100%;
+  margin: 4px 0;
+}
+.file-action {
+  height: auto;
+  text-align: left;
+  justify-content: start;
+  gap: 14px;
+  padding: 13px 16px;
+  white-space: normal;
+}
+.file-action span {
+  flex: 1;
+}
+.file-action small {
+  display: block;
+  color: var(--sub);
+}
+.file-action svg:first-child {
+  color: var(--brand);
+  width: 20px;
+  height: 20px;
+}
+.library {
+  max-height: 46dvh;
+  overflow: auto;
+}
+.library > div {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--edge);
+  gap: 10px;
+  padding: 13px 0;
+}
+.library small {
+  color: var(--sub);
+}
+.library .ghost {
+  color: var(--brand);
+  padding: 0 6px;
+  font-size: 13px;
+}
+.help {
+  gap: 10px;
+}
+.help h3 {
+  margin-top: 8px;
+}
+.help ol {
+  padding-left: 20px;
+  margin: 0;
+}
+.help li {
+  margin: 6px 0;
+}
+details {
+  margin-top: 8px;
+  color: var(--sub);
+}
+summary {
+  cursor: pointer;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+@media (max-height: 924px) and (min-width: 851px) {
+  .topbar {
+    height: 59px;
+  }
+  .desk {
+    padding-top: 16px;
+  }
+  .timeline {
+    padding: 12px 20px 8px;
+    margin-bottom: 14px;
+  }
+  .ruler {
+    margin-top: 5px;
+  }
+  .cue-head {
+    padding: 10px 22px;
+  }
+  .source,
+  .translation {
+    padding: 14px 22px;
+  }
+  .translation {
+    padding-top: 11px;
+  }
+  .compare {
+    margin-top: 9px;
+  }
+  .compare > div:first-child,
+  .tip {
+    margin-top: 0;
+    margin-bottom: 5px;
+  }
+  .tip {
+    margin-top: 7px;
+    margin-bottom: 0;
+  }
+  .reference {
+    margin: 7px 0;
+    padding: 7px 12px;
+  }
+  .edit-label {
+    margin: 5px 0;
+  }
+  .editor {
+    padding: 9px 12px 6px;
+  }
+  .editor textarea {
+    height: 55px;
+  }
+  .bottom {
+    margin-top: 13px;
+  }
+  .nav-top {
+    padding-top: 13px;
+    gap: 11px;
+  }
+  .row {
+    padding: 12px 20px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1080px) {
+  aside {
+    flex-basis: 300px;
+  }
+  .topbar {
+    gap: 15px;
+    padding: 0 18px;
+  }
+  .project {
+    padding-left: 15px;
+  }
+  .logo span,
+  .timecode span,
+  .reference kbd,
+  .bottom kbd {
+    display: none;
+  }
+  .desk {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+  .source,
+  .translation,
+  .cue-head,
+  .timeline {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .timecode {
+    font-size: 12px;
+    gap: 5px;
+    margin-left: 0;
+  }
+  .nav-top {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .legend {
+    gap: 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .mobile {
+    display: flex !important;
+  }
+  .mobile-strip {
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--sub);
+  }
+  .mobile-strip button {
+    height: 32px;
+    padding: 0 9px;
+  }
+  .topbar {
+    height: 59px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .project {
+    display: none;
+  }
+  .actions {
+    gap: 6px;
+  }
+  aside {
+    display: none;
+    position: fixed;
+    z-index: 6;
+    left: 0;
+    top: 0;
+    height: 100dvh;
+    width: min(94vw, 370px);
+  }
+  aside.show {
+    display: flex;
+  }
+  .shade {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+  }
+  .desk {
+    padding: 13px 16px;
+  }
+  .timeline,
+  .source,
+  .cue-head,
+  .translation {
+    padding: 14px 18px;
+  }
+  .timeline {
+    margin-bottom: 14px;
+  }
+  .timecode span {
+    display: none;
+  }
+  .nav-top .line .short {
+    margin-left: auto;
+  }
+}
+@media (max-width: 620px) {
+  .logo span,
+  .actions button span,
+  .confirm kbd,
+  .timecode > span,
+  .context > span {
+    display: none;
+  }
+  .actions button {
+    padding: 0 9px;
+    height: 33px;
+  }
+  .actions .primary {
+    padding: 0 11px;
+  }
+  .logo {
+    gap: 5px;
+  }
+  .logo svg {
+    width: 29px;
+  }
+  .logo b {
+    font-size: 18px;
+  }
+  .topbar {
+    padding: 0 12px;
+  }
+  .desk {
+    padding: 10px;
+  }
+  .timeline,
+  .source,
+  .cue-head,
+  .translation {
+    padding: 12px 14px;
+  }
+  .timeline {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+  .timeline h2,
+  .timeline strong,
+  .timeline strong span {
+    font-size: 13px;
+  }
+  .timeline h2 {
+    gap: 6px;
+  }
+  .legend {
+    gap: 8px;
+    font-size: 11px;
+  }
+  .legend span {
+    gap: 3px;
+  }
+  .legend .dot {
+    width: 6px;
+    height: 6px;
+  }
+  .ruler {
+    margin-top: 3px;
+  }
+  .ticks {
+    font-size: 10px;
+  }
+  .cue-head {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .timecode {
+    order: 4;
+    flex-basis: 100%;
+    margin-left: 0;
+    font-size: 13px;
+  }
+  .cue-head h2 {
+    font-size: 16px;
+  }
+  .compare > div {
+    gap: 6px;
+  }
+  .compare p {
+    font-size: 16px;
+  }
+  .reference {
+    gap: 6px;
+    padding: 9px;
+    margin: 8px 0;
+    flex-wrap: wrap;
+  }
+  .reference .ghost {
+    margin-left: auto;
+  }
+  .reference p {
+    font-size: 14px;
+  }
+  .tip {
+    margin-left: 40px;
+  }
+  .editor textarea {
+    height: 64px;
+  }
+  .source-info {
+    font-size: 11px;
+  }
+  .remains {
+    display: none;
+  }
+  .bottom {
+    justify-content: end;
+    margin-top: 12px;
+  }
+  .bottom button {
+    font-size: 13px;
+    padding: 0 11px;
+  }
+  .context {
+    padding: 10px 8px;
+  }
+  .dialog-body,
+  .dialog-title {
+    padding: 15px;
+  }
+  .slot {
+    padding: 10px;
+    gap: 8px;
+  }
+  .slot-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .toast {
+    width: max-content;
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .timeline .line {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .legend {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .logo b {
+    font-size: 16px;
+  }
+  .actions .icon {
+    width: 25px;
+    padding: 0;
+  }
+  .slot-icon {
+    display: none;
+  }
+  .dialog-foot .ghost {
+    padding: 0;
+    font-size: 12px;
+  }
+}
+.research {
+  min-height: 100vh;
+}
+.research .topbar {
+  padding: 0 max(24px, calc((100vw - 1100px) / 2));
+  height: 66px;
+}
+.research .logo svg {
+  color: #94a7ff;
+  width: 29px;
+}
+.seal {
+  margin-left: auto;
+  font-size: 13px;
+  color: #cbd3ec;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.seal svg {
+  color: #66dfbd;
+}
+.study-body {
+  max-width: 1150px;
+  padding: 20px 25px 30px;
+  margin: auto;
+}
+.research nav {
+  display: flex;
+  gap: 12px;
+  overflow: auto;
+  border-bottom: 1px solid var(--edge);
+}
+.research nav button {
+  background: none;
+  border: 0;
+  gap: 9px;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  height: 46px;
+  color: var(--sub);
+  font-weight: 550;
+}
+.research nav button[aria-current='true'] {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+.study-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 24px 0 18px;
+}
+.eyebrow {
+  font: 600 11px var(--mono);
+  letter-spacing: 0.11em;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.research h1 {
+  font-size: 25px;
+  font-weight: 680;
+}
+.pill {
+  border-radius: 6px;
+  display: inline-flex;
+  background: #e2e9ff;
+  color: #384cb4;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.pill.warn {
+  background: #fff0cd;
+  color: #8a5405;
+}
+.study-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 20px;
+}
+.research .panel {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  box-shadow: 0 4px 14px #17213a04;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 26px;
+  min-width: 0;
+  margin-bottom: 18px;
+}
+.research .panel.timing {
+  padding: 42px 36px;
+  min-height: 490px;
+  justify-content: center;
+}
+.research h2 {
+  font-size: 18px;
+}
+.research p {
+  line-height: 1.8;
+}
+.research .muted,
+.research small {
+  color: var(--sub);
+}
+.research small {
+  display: block;
+  line-height: 1.6;
+}
+.research a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 13px;
+  width: fit-content;
+}
+.research a:hover {
+  text-decoration: underline;
+}
+.research .columns,
+.research .stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.research .buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.research .buttons > * {
+  flex: 1 1 auto;
+}
+.research .file:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.research select,
+.research input[type='number'] {
+  display: block;
+  margin-top: 7px;
+  border: 1px solid #d0d7e8;
+  color: #22304c;
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: white;
+  width: 100%;
+  min-width: 0;
+}
+.research select:focus,
+.research input[type='number']:focus {
+  outline: 2px solid #8d9df3;
+  outline-offset: 1px;
+}
+.research .note {
+  color: #4f6080;
+  background: #f2f5fc;
+  border-radius: 9px;
+  padding: 13px 15px;
+  font-size: 13px;
+}
+.research .schedule {
+  display: grid;
+  gap: 8px;
+}
+.research .schedule > div {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 13px;
+}
+.schedule .num {
+  background: #eff2f8;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font: 600 15px var(--mono);
+}
+.research .schedule .current {
+  background: #f1f4ff;
+  border-color: #bac9ff;
+}
+.schedule .current .num {
+  background: var(--brand);
+  color: white;
+}
+.schedule .current b,
+.schedule .current > span:last-child {
+  color: var(--brand);
+}
+.schedule > div > span:last-child {
+  color: var(--sub);
+  font-size: 13px;
+}
+.schedule .complete .num {
+  color: var(--cool);
+  background: #e8f8f2;
+}
+.timer-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--brand);
+  font-size: 15px;
+  font-weight: 650;
+}
+.timer-label svg {
+  width: 21px;
+  height: 21px;
+}
+.research .clock {
+  font: 600 clamp(38px, 5vw, 68px)/1.4 var(--mono);
+  letter-spacing: -0.045em;
+  color: #182749;
+}
+.research .strict {
+  line-height: 1.72;
+  gap: 9px;
+}
+.research .wide {
+  height: 44px;
+}
+.research .error {
+  margin-bottom: 16px;
+}
+.research .hero-check {
+  height: 42px;
+  width: 42px;
+  color: var(--cool);
+}
+.pick-block {
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+}
+.research .choose {
+  flex-direction: column;
+  height: auto;
+  align-items: start;
+  gap: 2px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 11px 14px;
+}
+.research .choose small {
+  max-width: 100%;
+}
+.project-list {
+  max-height: 36vh;
+  overflow: auto;
+}
+.project-list > div {
+  border-bottom: 1px solid var(--edge);
+  padding: 10px 0;
+}
+.proof > article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  gap: 15px;
+  padding: 15px 0;
+  border-top: 1px solid var(--edge);
+  box-shadow: none;
+  border-radius: 0;
+  border-width: 1px 0 0;
+}
+.proof p,
+.proof strong {
+  white-space: pre-wrap;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.proof .strict {
+  margin-top: 8px;
+}
+.research .stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.stats > div {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 12px;
+}
+.stats b {
+  font: 600 26px/1.6 var(--mono);
+  display: block;
+}
+.research .table {
+  overflow: auto;
+}
+.research table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+.research th,
+.research td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--edge);
+}
+.research th {
+  color: var(--sub);
+  font-size: 13px;
+}
+.research footer {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.research footer details {
+  margin: 0;
+}
+@media (max-width: 820px) {
+  .study-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .study-body {
+    padding: 12px 14px;
+  }
+  .research .panel,
+  .research .panel.timing {
+    padding: 19px;
+    min-height: auto;
+  }
+  .research nav {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  .research nav button {
+    padding: 0 7px;
+    font-size: 13px;
+  }
+  .research nav svg {
+    display: none;
+  }
+  .study-title {
+    padding: 16px 0;
+  }
+  .research h1 {
+    font-size: 22px;
+  }
+  .research .stats {
+    grid-template-columns: 1fr;
+  }
+  .proof > article {
+    grid-template-columns: 1fr;
+  }
+  .research .line {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 430px) {
+  .research .topbar {
+    padding: 0 14px;
+  }
+  .research nav button {
+    padding: 0 2px;
+  }
+  .research .columns {
+    gap: 9px;
+  }
+  .research .seal {
+    font-size: 12px;
+  }
+  .research .panel,
+  .research .panel.timing {
+    padding: 14px;
+  }
+  .research .choose {
+    padding: 10px;
+  }
+}
+</style>
+</head>
+<body><div id="app"></div><script>"use strict";(()=>{var po=Object.create;var mt=Object.defineProperty;var mo=Object.getOwnPropertyDescriptor;var Lo=Object.getOwnPropertyNames;var ho=Object.getPrototypeOf,xo=Object.prototype.hasOwnProperty;var go=(e,a,t)=>()=>{if(t)throw t[0];try{return e&&(a=e(e=0)),a}catch(r){throw t=[r],r}};var Io=(e,a)=>()=>{try{return a||e((a={exports:{}}).exports,a),a.exports}catch(t){throw a=0,t}};var Co=(e,a,t,r)=>{if(a&&typeof a=="object"||typeof a=="function")for(let o of Lo(a))!xo.call(e,o)&&o!==t&&mt(e,o,{get:()=>a[o],enumerable:!(r=mo(a,o))||r.enumerable});return e};var So=(e,a,t)=>(t=e!=null?po(ho(e)):{},Co(a||!e||!e.__esModule?mt(t,"default",{value:e,enumerable:!0}):t,e));var b=go(()=>{});var kr=Io(Qa=>{b();(function(){var e={direction:"horizontal",snapToLines:!0,linePosition:"auto",lineAlign:"start",textPosition:"auto",positionAlign:"auto",size:100,alignment:"center"},a=function(f){f||(f={"&amp":"&","&lt":"<","&gt":">","&lrm":"‎","&rlm":"‏","&nbsp":" "}),this.entities=f,this.parse=function(i,h){i=i.replace(/\0/g,"�");var n=/\r\n|\r|\n/,p=Date.now(),l=0,u=i.split(n),L=!1,S=[],x=[],w=[];function v(O,F){w.push({message:O,line:l+1,col:F})}var g=u[l],c=g.length,k="WEBVTT",y=0,P=k.length;for(g[0]==="\uFEFF"&&(y=1,P+=1),(c<P||g.indexOf(k)!==0+y||c>P&&g[P]!==" "&&g[P]!=="	")&&v('No valid signature. (File needs to start with "WEBVTT".)'),l++;u[l]!=""&&u[l]!=null;){if(v("No blank line after the signature."),u[l].indexOf("-->")!=-1){L=!0;break}l++}for(;u[l]!=null;){for(var C;!L&&u[l]=="";)l++;if(!L&&u[l]==null)break;C=Object.assign({},e,{id:"",startTime:0,endTime:0,pauseOnExit:!1,direction:"horizontal",snapToLines:!0,linePosition:"auto",lineAlign:"start",textPosition:"auto",positionAlign:"auto",size:100,alignment:"center",text:"",tree:null});var m=!0;if(u[l].indexOf("-->")==-1){if(C.id=u[l],/^NOTE($|[ \t])/.test(C.id)){for(l++;u[l]!=""&&u[l]!=null;)u[l].indexOf("-->")!=-1&&v("Cannot have timestamp in a comment."),l++;continue}if(/^STYLE($|[ \t])/.test(C.id)){var I=[],A=!1;for(l++;u[l]!=""&&u[l]!=null;)u[l].indexOf("-->")!=-1&&(v("Cannot have timestamp in a style block."),A=!0),I.push(u[l]),l++;if(x.length){v("Style blocks cannot appear after the first cue.");continue}A||S.push(I.join(`
+`));continue}if(l++,u[l]==""||u[l]==null){v("Cue identifier cannot be standalone.");continue}if(u[l].indexOf("-->")==-1){m=!1,v("Cue identifier needs to be followed by timestamp.");continue}}L=!1;var M=new t(u[l],v),T=0;if(x.length>0&&(T=x[x.length-1].startTime),m&&!M.parse(C,T)){for(C=null,l++;u[l]!=""&&u[l]!=null;){if(u[l].indexOf("-->")!=-1){L=!0;break}l++}continue}for(l++;u[l]!=""&&u[l]!=null;){if(u[l].indexOf("-->")!=-1){v("Blank line missing before cue."),L=!0;break}C.text!=""&&(C.text+=`
+`),C.text+=u[l],l++}var R=new r(C.text,v,h,f);C.tree=R.parse(C.startTime,C.endTime),x.push(C)}return x.sort(function(O,F){return O.startTime<F.startTime?-1:O.startTime>F.startTime?1:O.endTime>F.endTime?-1:O.endTime<F.endTime?1:0}),{cues:x,errors:w,time:Date.now()-p,styles:S}}},t=function(p,i){var h=/[\u0020\t\f]/,n=/[^\u0020\t\f]/,p=p,l=0,u=function(g){i(g,l+1)},L=!0;function S(g){for(;p[l]!=null&&g.test(p[l]);)l++}function x(g){for(var c="";p[l]!=null&&g.test(p[l]);)c+=p[l],l++;return c}function w(){var g="minutes",c,k,y,P;if(p[l]==null){u("No timestamp found.");return}if(!/\d/.test(p[l])){u("Timestamp must start with a character in the range 0-9.");return}if(c=x(/\d/),(c.length>2||parseInt(c,10)>59)&&(g="hours"),p[l]!=":"){u("No time unit separator found.");return}if(l++,k=x(/\d/),k.length!=2){u("Must be exactly two digits.");return}if(g=="hours"||p[l]==":"){if(p[l]!=":"){u("No seconds found or minutes is greater than 59.");return}if(l++,y=x(/\d/),y.length!=2){u("Must be exactly two digits.");return}}else{if(c.length!=2){u("Must be exactly two digits.");return}y=k,k=c,c="0"}if(p[l]!="."){u('No decimal separator (".") found.');return}if(l++,P=x(/\d/),P.length!=3){u("Milliseconds must be given in three digits.");return}if(parseInt(k,10)>59){u("You cannot have more than 59 minutes.");return}if(parseInt(y,10)>59){u("You cannot have more than 59 seconds.");return}return parseInt(c,10)*60*60+parseInt(k,10)*60+parseInt(y,10)+parseInt(P,10)/1e3}function v(g,c){for(var k=g.split(h),y=[],P=0;P<k.length;P++)if(k[P]!=""){var C=k[P].indexOf(":"),m=k[P].slice(0,C),I=k[P].slice(C+1);if(y.indexOf(m)!=-1&&u("Duplicate setting."),y.push(m),I==""){u("No value for setting defined.");return}if(m=="vertical"){if(I!="rl"&&I!="lr"){u("Writing direction can only be set to 'rl' or 'rl'.");continue}c.direction=I}else if(m=="line"){if(/,/.test(I)){var A=I.split(",");I=A[0];var M=A[1]}if(!/^[-\d](\d*)(\.\d+)?%?$/.test(I)){u("Line position takes a number or percentage.");continue}if(I.indexOf("-",1)!=-1){u("Line position can only have '-' at the start.");continue}if(I.indexOf("%")!=-1&&I.indexOf("%")!=I.length-1){u("Line position can only have '%' at the end.");continue}if(I[0]=="-"&&I[I.length-1]=="%"){u("Line position cannot be a negative percentage.");continue}var T=I,R=!1;if(I[I.length-1]=="%"&&(R=!0,T=I.slice(0,I.length-1),parseInt(I,10)>100)){u("Line position cannot be >100%.");continue}if(T===""||isNaN(T)||!isFinite(T)){u("Line position needs to be a number");continue}if(M!==void 0){if(!["start","center","end"].includes(M)){u("Line alignment needs to be one of start, center or end");continue}c.lineAlign=M}c.snapToLines=!R,c.linePosition=parseFloat(T),parseFloat(T).toString()!==T&&(c.nonSerializable=!0)}else if(m=="position"){if(/,/.test(I)){var A=I.split(",");I=A[0];var O=A[1]}if(I[I.length-1]!="%"){u("Text position must be a percentage.");continue}if(parseInt(I,10)>100||parseInt(I,10)<0){u("Text position needs to be between 0 and 100%.");continue}if(T=I.slice(0,I.length-1),T===""||isNaN(T)||!isFinite(T)){u("Line position needs to be a number");continue}if(O!==void 0){if(!["line-left","center","line-right"].includes(O)){u("Position alignment needs to be one of line-left, center or line-right");continue}c.positionAlign=O}c.textPosition=parseFloat(T)}else if(m=="size"){if(I[I.length-1]!="%"){u("Size must be a percentage.");continue}if(parseInt(I,10)>100){u("Size cannot be >100%.");continue}var F=I.slice(0,I.length-1);if(F===void 0||F===""||isNaN(F)){u("Size needs to be a number"),F=100;continue}else if(F=parseFloat(F),F<0||F>100){u("Size needs to be between 0 and 100%.");continue}c.size=F}else if(m=="align"){var G=["start","center","end","left","right"];if(G.indexOf(I)==-1){u("Alignment can only be set to one of "+G.join(", ")+".");continue}c.alignment=I}else u("Invalid setting.")}}this.parse=function(g,c){if(S(h),g.startTime=w(),g.startTime!=null){if(g.startTime<c&&u("Start timestamp is not greater than or equal to start timestamp of previous cue."),n.test(p[l])&&u("Timestamp not separated from '-->' by whitespace."),S(h),p[l]!="-"){u("No valid timestamp separator found.");return}if(l++,p[l]!="-"){u("No valid timestamp separator found.");return}if(l++,p[l]!=">"){u("No valid timestamp separator found.");return}if(l++,n.test(p[l])&&u("'-->' not separated from timestamp by whitespace."),S(h),g.endTime=w(),g.endTime!=null)return g.endTime<=g.startTime&&u("End timestamp is not greater than start timestamp."),n.test(p[l])&&(L=!1),S(h),v(p.substring(l),g),!0}},this.parseTimestamp=function(){var g=w();if(p[l]!=null){u("Timestamp must not have trailing characters.");return}return g}},r=function(l,i,h,n){this.entities=n;var p=this,l=l,u=0,L=function(x){h!="metadata"&&i(x,u+1)};this.parse=function(x,w){function v(M){let T={...M};return M.children&&(T.children=M.children.map(v)),T.parent&&delete T.parent,T}var g={children:[]},c=g,k=[];function y(M){c.children.push({type:"object",name:M[1],classes:M[2],children:[],parent:c}),c=c.children[c.children.length-1]}function P(M){for(var T=c;T;){if(T.name==M)return!0;T=T.parent}}for(;l[u]!=null;){var C=S();if(C[0]=="text")c.children.push({type:"text",value:C[1],parent:c});else if(C[0]=="start tag"){h=="chapters"&&L("Start tags not allowed in chapter title text.");var m=C[1];m!="v"&&m!="lang"&&C[3]!=""&&L("Only <v> and <lang> can have an annotation."),m=="c"||m=="i"||m=="b"||m=="u"||m=="ruby"||m=="rt"&&c.name=="ruby"?y(C):m=="v"?(P("v")&&L("<v> cannot be nested inside itself."),y(C),c.value=C[3],C[3]||L("<v> requires an annotation.")):m=="lang"?(y(C),c.value=C[3]):L("Incorrect start tag.")}else if(C[0]=="end tag")h=="chapters"&&L("End tags not allowed in chapter title text."),C[1]==c.name?c=c.parent:C[1]=="ruby"&&c.name=="rt"?c=c.parent.parent:L("Incorrect end tag.");else if(C[0]=="timestamp"){h=="chapters"&&L("Timestamp not allowed in chapter title text.");var I=new t(C[1],L),A=I.parseTimestamp();A!=null&&((A<=x||A>=w)&&L("Timestamp must be between start timestamp and end timestamp."),k.length>0&&k[k.length-1]>=A&&L("Timestamp must be greater than any previous timestamp."),c.children.push({type:"timestamp",value:A,parent:c}),k.push(A))}}for(;c.parent;)c.name!="v"&&L("Required end tag missing."),c=c.parent;return v(g)};function S(){for(var x="data",w="",v="",g=[];l[u-1]!=null||u==0;){var c=l[u];if(x=="data")if(c=="&")v=c,x="escape";else if(c=="<"&&w=="")x="tag";else{if(c=="<"||c==null)return["text",w];w+=c}else if(x=="escape")if(c=="<"||c==null){L("Incorrect escape.");let k;return(k=v.match(/^&#([0-9]+)$/))?w+=String.fromCharCode(k[1]):p.entities[v]?w+=p.entities[v]:w+=v,["text",w]}else if(c=="&")L("Incorrect escape."),w+=v,v=c;else if(/[a-z#0-9]/i.test(c))v+=c;else if(c==";"){let k;(k=v.match(/^&#(x?[0-9]+)$/))?w+=String.fromCharCode("0"+k[1]):p.entities[v+c]?w+=p.entities[v+c]:(k=Object.keys(n).find(y=>v.startsWith(y)))?w+=p.entities[k]+v.slice(k.length)+c:(L("Incorrect escape."),w+=v+";"),x="data"}else L("Incorrect escape."),w+=v+c,x="data";else if(x=="tag")if(c=="	"||c==`
+`||c=="\f"||c==" ")x="start tag annotation";else if(c==".")x="start tag class";else if(c=="/")x="end tag";else if(/\d/.test(c))w=c,x="timestamp tag";else{if(c==">"||c==null)return c==">"&&u++,["start tag","",[],""];w=c,x="start tag"}else if(x=="start tag")if(c=="	"||c=="\f"||c==" ")x="start tag annotation";else if(c==`
+`)v=c,x="start tag annotation";else if(c==".")x="start tag class";else{if(c==">"||c==null)return c==">"&&u++,["start tag",w,[],""];w+=c}else if(x=="start tag class")if(c=="	"||c=="\f"||c==" ")v&&g.push(v),v="",x="start tag annotation";else if(c==`
+`)v&&g.push(v),v=c,x="start tag annotation";else if(c==".")v&&g.push(v),v="";else{if(c==">"||c==null)return c==">"&&u++,v&&g.push(v),["start tag",w,g,""];v+=c}else if(x=="start tag annotation"){if(c==">"||c==null)return c==">"&&u++,v=v.split(/[\u0020\t\f\r\n]+/).filter(function(k){if(k)return!0}).join(" "),["start tag",w,g,v];v+=c}else if(x=="end tag"){if(c==">"||c==null)return c==">"&&u++,["end tag",w];w+=c}else if(x=="timestamp tag"){if(c==">"||c==null)return c==">"&&u++,["timestamp",w];w+=c}else L("Never happens.");u++}}},o=function(){function f(l){let u=("00"+(l-Math.floor(l)).toFixed(3)*1e3).slice(-3),L=0,S=0,x=0;return l>=3600&&(L=Math.floor(l/3600)),S=Math.floor((l-3600*L)/60),x=Math.floor(l-3600*L-60*S),(L?L+":":"")+(""+S).padStart(2,"0")+":"+(""+x).padStart(2,"0")+"."+u}function i(l){var u="";let L=Object.keys(e).filter(S=>l[S]!==e[S]);return L.includes("direction")&&(u+=" vertical:"+l.direction),L.includes("alignment")&&(u+=" align:"+l.alignment),L.includes("size")&&(u+=" size:"+l.size+"%"),(L.includes("lineAlign")||L.includes("linePosition"))&&(u+=" line:"+l.linePosition+(l.snapToLines?"":"%")+(l.lineAlign&&l.lineAlign!=e.lineAlign?","+l.lineAlign:"")),(L.includes("textPosition")||L.includes("positionAlign"))&&(u+=" position:"+l.textPosition+"%"+(l.positionAlign&&l.positionAlign!==e.positionAlign?","+l.positionAlign:"")),u}function h(l){for(var u="",L=0;L<l.length;L++){var S=l[L];if(S.type=="text")u+=S.value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");else if(S.type=="object"){if(u+="<"+S.name,S.classes)for(var x=0;x<S.classes.length;x++)u+="."+S.classes[x];S.value&&(u+=" "+S.value),u+=">",S.children&&(u+=h(S.children)),u+="</"+S.name+">"}else S.type=="timestamp"?u+="<"+f(S.value)+">":u+="<"+S.value+">"}return u}function n(l){return(l.id!==void 0?l.id+`
+`:"")+f(l.startTime)+" --> "+f(l.endTime)+i(l)+`
+`+h(l.tree.children)+`
+
+`}function p(l){return`STYLE
+`+l+`
+
+`}this.serialize=function(l,u){var L=`WEBVTT
+
+`;if(u)for(var S=0;S<u.length;S++)L+=p(u[S]);for(var S=0;S<l.length;S++)L+=n(l[S]);return L}};function s(f){f.WebVTTParser=a,f.WebVTTCueTimingsAndSettingsParser=t,f.WebVTTCueTextParser=r,f.WebVTTSerializer=o}typeof window<"u"&&s(window),typeof Qa<"u"&&s(Qa)})()});b();b();var wa,z,gt,wo,Ie,Lt,It,Ct,Oa,ha,Ve,St,Na,Ua,Ha,wt,Ia={},Ca=[],vo=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i,We=Array.isArray;function ce(e,a){for(var t in a)e[t]=a[t];return e}function Ga(e){e&&e.parentNode&&e.parentNode.removeChild(e)}function be(e,a,t){var r,o,s,f={};for(s in a)s=="key"?r=a[s]:s=="ref"?o=a[s]:f[s]=a[s];if(arguments.length>2&&(f.children=arguments.length>3?wa.call(arguments,2):t),typeof e=="function"&&e.defaultProps!=null)for(s in e.defaultProps)f[s]===void 0&&(f[s]=e.defaultProps[s]);return xa(e,f,r,o,null)}function xa(e,a,t,r,o){var s={type:e,props:a,key:t,ref:r,__k:null,__:null,__b:0,__e:null,__c:null,constructor:void 0,__v:o??++gt,__i:-1,__u:0};return o==null&&z.vnode!=null&&z.vnode(s),s}function X(e){return e.children}function ga(e,a){this.props=e,this.context=a}function ye(e,a){if(a==null)return e.__?ye(e.__,e.__i+1):null;for(var t;a<e.__k.length;a++)if((t=e.__k[a])!=null&&t.__e!=null)return t.__e;return typeof e.type=="function"?ye(e):null}function ko(e){if(e.__P&&e.__d){var a=e.__v,t=a.__e,r=[],o=[],s=ce({},a);s.__v=a.__v+1,z.vnode&&z.vnode(s),Wa(e.__P,s,a,e.__n,e.__P.namespaceURI,32&a.__u?[t]:null,r,t??ye(a),!!(32&a.__u),o),s.__v=a.__v,s.__.__k[s.__i]=s,At(r,s,o),a.__e=a.__=null,s.__e!=t&&vt(s)}}function vt(e){if((e=e.__)!=null&&e.__c!=null)return e.__e=e.__c.base=null,e.__k.some(function(a){if(a!=null&&a.__e!=null)return e.__e=e.__c.base=a.__e}),vt(e)}function za(e){(!e.__d&&(e.__d=!0)&&Ie.push(e)&&!Sa.__r++||Lt!=z.debounceRendering)&&((Lt=z.debounceRendering)||It)(Sa)}function Sa(){try{for(var e,a=1;Ie.length;)Ie.length>a&&Ie.sort(Ct),e=Ie.shift(),a=Ie.length,ko(e)}finally{Ie.length=Sa.__r=0}}function kt(e,a,t,r,o,s,f,i,h,n,p){var l,u,L,S,x,w,v=r&&r.__k||Ca,g=a.length;for(h=yo(t,a,v,h,g),l=0;l<g;l++)(L=t.__k[l])!=null&&(u=L.__i!=-1&&v[L.__i]||Ia,L.__i=l,w=Wa(e,L,u,o,s,f,i,h,n,p),S=L.__e,L.ref&&u.ref!=L.ref&&(u.ref&&Xa(u.ref,null,L),p.push(L.ref,L.__c||S,L)),x==null&&S!=null&&(x=S),4&L.__u?(h=yt(L,h,e),u.__e&&(u.__e=null)):typeof L.type=="function"&&w!==void 0?h=w:S&&(h=S.nextSibling),L.__u&=-7);return t.__e=x,h}function yo(e,a,t,r,o){var s,f,i,h,n,p=t.length,l=p,u=0;for(e.__k=new Array(o),s=0;s<o;s++)(f=a[s])!=null&&typeof f!="boolean"&&typeof f!="function"?(typeof f=="string"||typeof f=="number"||typeof f=="bigint"||f.constructor==String?f=e.__k[s]=xa(null,f,null,null,null):We(f)?f=e.__k[s]=xa(X,{children:f},null,null,null):f.constructor===void 0&&f.__b>0?f=e.__k[s]=xa(f.type,f.props,f.key,f.ref?f.ref:null,f.__v):e.__k[s]=f,h=s+u,f.__=e,f.__b=e.__b+1,i=null,(n=f.__i=bo(f,t,h,l))!=-1&&(l--,(i=t[n])&&(i.__u|=2)),i==null||i.__v==null?(n==-1&&(o>p?u--:o<p&&u++),typeof f.type!="function"&&(f.__u|=4)):n!=h&&(n==h-1?u--:n==h+1?u++:(n>h?u--:u++,f.__u|=4))):e.__k[s]=null;if(l)for(s=0;s<p;s++)(i=t[s])!=null&&(2&i.__u)==0&&(i.__e==r&&(r=ye(i)),Tt(i,i));return r}function yt(e,a,t){var r,o;if(typeof e.type=="function"){for(r=e.__k,o=0;r&&o<r.length;o++)r[o]&&(r[o].__=e,a=yt(r[o],a,t));return a}e.__e!=a&&(a&&e.type&&!a.parentNode&&(a=ye(e)),a=t.insertBefore(e.__e,a||null));do a=a&&a.nextSibling;while(a!=null&&a.nodeType==8);return a}function Va(e,a){return a=a||[],e==null||typeof e=="boolean"||(We(e)?e.some(function(t){Va(t,a)}):a.push(e)),a}function bo(e,a,t,r){var o,s,f,i=e.key,h=e.type,n=a[t],p=n!=null&&(2&n.__u)==0;if(n===null&&i==null||p&&i==n.key&&h==n.type)return t;if(r>(p?1:0)){for(o=t-1,s=t+1;o>=0||s<a.length;)if((n=a[f=o>=0?o--:s++])!=null&&(2&n.__u)==0&&i==n.key&&h==n.type)return f}return-1}function ht(e,a,t){a[0]=="-"?e.setProperty(a,t??""):e[a]=t==null?"":typeof t!="number"||vo.test(a)?t:t+"px"}function La(e,a,t,r,o){var s,f;e:if(a=="style")if(typeof t=="string")e.style.cssText=t;else{if(typeof r=="string"&&(e.style.cssText=r=""),r)for(a in r)t&&a in t||ht(e.style,a,"");if(t)for(a in t)r&&t[a]==r[a]||ht(e.style,a,t[a])}else if(a[0]=="o"&&a[1]=="n")s=a!=(a=a.replace(St,"$1")),f=a.toLowerCase(),a=f in e||a=="onFocusOut"||a=="onFocusIn"?f.slice(2):a.slice(2),e.l||(e.l={}),e.l[a+s]=t,t?r?t[Ve]=r[Ve]:(t[Ve]=Na,e.addEventListener(a,s?Ha:Ua,s)):e.removeEventListener(a,s?Ha:Ua,s);else{if(o=="http://www.w3.org/2000/svg")a=a.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if(a!="width"&&a!="height"&&a!="href"&&a!="list"&&a!="form"&&a!="tabIndex"&&a!="download"&&a!="rowSpan"&&a!="colSpan"&&a!="role"&&a!="popover"&&a in e)try{e[a]=t??"";break e}catch{}typeof t=="function"||(t==null||t===!1&&a[4]!="-"?e.removeAttribute(a):e.setAttribute(a,a=="popover"&&t==1?"":t))}}function xt(e){return function(a){if(this.l){var t=this.l[a.type+e];if(a[ha]==null)a[ha]=Na++;else if(a[ha]<t[Ve])return;return t(z.event?z.event(a):a)}}}function Wa(e,a,t,r,o,s,f,i,h,n){var p,l,u,L,S,x,w,v,g,c,k,y,P,C,m,I,A=a.type;if(a.constructor!==void 0)return null;128&t.__u&&(h=!!(32&t.__u),s=[i=a.__e=t.__e]),(p=z.__b)&&p(a);e:if(typeof A=="function"){l=f.length;try{if(g=a.props,c=A.prototype&&A.prototype.render,k=(p=A.contextType)&&r[p.__c],y=p?k?k.props.value:p.__:r,t.__c?v=(u=a.__c=t.__c).__=u.__E:(c?a.__c=u=new A(g,y):(a.__c=u=new ga(g,y),u.constructor=A,u.render=Po),k&&k.sub(u),u.state||(u.state={}),u.__n=r,L=u.__d=!0,u.__h=[],u._sb=[]),c&&u.__s==null&&(u.__s=u.state),c&&A.getDerivedStateFromProps!=null&&(u.__s==u.state&&(u.__s=ce({},u.__s)),ce(u.__s,A.getDerivedStateFromProps(g,u.__s))),S=u.props,x=u.state,u.__v=a,L)c&&A.getDerivedStateFromProps==null&&u.componentWillMount!=null&&u.componentWillMount(),c&&u.componentDidMount!=null&&u.__h.push(u.componentDidMount);else{if(c&&A.getDerivedStateFromProps==null&&g!==S&&u.componentWillReceiveProps!=null&&u.componentWillReceiveProps(g,y),a.__v==t.__v||!u.__e&&u.shouldComponentUpdate!=null&&u.shouldComponentUpdate(g,u.__s,y)===!1){a.__v!=t.__v&&(u.props=g,u.state=u.__s,u.__d=!1),a.__e=t.__e,a.__k=t.__k,a.__k.some(function(M){M&&(M.__=a)}),Ca.push.apply(u.__h,u._sb),u._sb=[],u.__h.length&&f.push(u),i=ye(t);break e}u.componentWillUpdate!=null&&u.componentWillUpdate(g,u.__s,y),c&&u.componentDidUpdate!=null&&u.__h.push(function(){u.componentDidUpdate(S,x,w)})}if(u.context=y,u.props=g,u.__P=e,u.__e=!1,P=z.__r,C=0,c)u.state=u.__s,u.__d=!1,P&&P(a),p=u.render(u.props,u.state,u.context),Ca.push.apply(u.__h,u._sb),u._sb=[];else do u.__d=!1,P&&P(a),p=u.render(u.props,u.state,u.context),u.state=u.__s;while(u.__d&&++C<25);u.state=u.__s,u.getChildContext!=null&&(r=ce(ce({},r),u.getChildContext())),c&&!L&&u.getSnapshotBeforeUpdate!=null&&(w=u.getSnapshotBeforeUpdate(S,x)),m=p!=null&&p.type===X&&p.key==null?Pt(p.props.children):p,i=kt(e,We(m)?m:[m],a,t,r,o,s,f,i,h,n),u.base=a.__e,a.__u&=-161,u.__h.length&&f.push(u),v&&(u.__E=u.__=null)}catch(M){if(f.length=l,a.__v=null,h||s!=null){if(M.then){for(a.__u|=h?160:128;i&&i.nodeType==8&&i.nextSibling;)i=i.nextSibling;s!=null&&(s[s.indexOf(i)]=null),a.__e=i}else if(s!=null)for(I=s.length;I--;)Ga(s[I])}else a.__e=t.__e;a.__k==null&&(a.__k=t.__k||[]),M.then||bt(a),z.__e(M,a,t)}}else s==null&&a.__v==t.__v?(a.__k=t.__k,a.__e=t.__e):i=a.__e=Ao(t.__e,a,t,r,o,s,f,h,n);return(p=z.diffed)&&p(a),128&a.__u?void 0:i}function bt(e){e&&(e.__c&&(e.__c.__e=!0),e.__k&&e.__k.some(bt))}function At(e,a,t){for(var r=0;r<t.length;r++)Xa(t[r],t[++r],t[++r]);z.__c&&z.__c(a,e),e.some(function(o){try{e=o.__h,o.__h=[],e.some(function(s){s.call(o)})}catch(s){z.__e(s,o.__v)}})}function Pt(e){return typeof e!="object"||e==null||e.__b>0?e:We(e)?e.map(Pt):e.constructor!==void 0?null:ce({},e)}function Ao(e,a,t,r,o,s,f,i,h){var n,p,l,u,L,S,x,w=t.props||Ia,v=a.props,g=a.type;if(g=="svg"?o="http://www.w3.org/2000/svg":g=="math"?o="http://www.w3.org/1998/Math/MathML":o||(o="http://www.w3.org/1999/xhtml"),s!=null){for(n=0;n<s.length;n++)if((L=s[n])&&"setAttribute"in L==!!g&&(g?L.localName==g:L.nodeType==3)){e=L,s[n]=null;break}}if(e==null){if(g==null)return document.createTextNode(v);e=document.createElementNS(o,g,v.is&&v),i&&(z.__m&&z.__m(a,s),i=!1),s=null}if(g==null)w===v||i&&e.data==v||(e.data=v);else{if(s=g=="textarea"&&v.defaultValue!=null?null:s&&wa.call(e.childNodes),!i&&s!=null)for(w={},n=0;n<e.attributes.length;n++)w[(L=e.attributes[n]).name]=L.value;for(n in w)L=w[n],n=="dangerouslySetInnerHTML"?l=L:n=="children"||n in v||n=="value"&&"defaultValue"in v||n=="checked"&&"defaultChecked"in v||La(e,n,null,L,o);for(n in v)L=v[n],n=="children"?u=L:n=="dangerouslySetInnerHTML"?p=L:n=="value"?S=L:n=="checked"?x=L:i&&typeof L!="function"||w[n]===L||La(e,n,L,w[n],o);if(p)i||l&&(p.__html==l.__html||p.__html==e.innerHTML)||(e.innerHTML=p.__html),a.__k=[];else if(l&&(e.innerHTML=""),kt(a.type=="template"?e.content:e,We(u)?u:[u],a,t,r,g=="foreignObject"?"http://www.w3.org/1999/xhtml":o,s,f,s?s[0]:t.__k&&ye(t,0),i,h),s!=null)for(n=s.length;n--;)Ga(s[n]);i&&g!="textarea"||(n="value",g=="progress"&&S==null?e.removeAttribute("value"):S!=null&&(S!==e[n]||g=="progress"&&!S||g=="option"&&S!=w[n])&&La(e,n,S,w[n],o),n="checked",x!=null&&x!=e[n]&&La(e,n,x,w[n],o))}return e}function Xa(e,a,t){try{if(typeof e=="function"){var r=typeof e.__u=="function";r&&e.__u(),r&&a==null||(e.__u=e(a))}else e.current=a}catch(o){z.__e(o,t)}}function Tt(e,a,t){var r,o;if(z.unmount&&z.unmount(e),(r=e.ref)&&(r.current&&r.current!=e.__e||Xa(r,null,a)),(r=e.__c)!=null){if(r.componentWillUnmount)try{r.componentWillUnmount()}catch(s){z.__e(s,a)}r.base=r.__P=r.__n=null}if(r=e.__k)for(o=0;o<r.length;o++)r[o]&&Tt(r[o],a,t||typeof e.type!="function");t||Ga(e.__e),e.__c=e.__=e.__e=void 0}function Po(e,a,t){return this.constructor(e,t)}function Dt(e,a,t){var r,o,s,f;a==document&&(a=document.documentElement),z.__&&z.__(e,a),o=(r=typeof t=="function")?null:t&&t.__k||a.__k,s=[],f=[],Wa(a,e=(!r&&t||a).__k=be(X,null,[e]),o||Ia,Ia,a.namespaceURI,!r&&t?[t]:o?null:a.firstChild?wa.call(a.childNodes):null,s,!r&&t?t:o?o.__e:a.firstChild,r,f),At(s,e,f),e.props.children=null}function Mt(e){function a(t){var r,o;return this.getChildContext||(r=new Set,(o={})[a.__c]=this,this.getChildContext=function(){return o},this.componentWillUnmount=function(){r=null},this.shouldComponentUpdate=function(s){this.props.value!=s.value&&r.forEach(function(f){f.__e=!0,za(f)})},this.sub=function(s){r.add(s);var f=s.componentWillUnmount;s.componentWillUnmount=function(){r&&r.delete(s),f&&f.call(s)}}),t.children}return a.__c="__cC"+wt++,a.__=e,a.Provider=a.__l=(a.Consumer=function(t,r){return t.children(r)}).contextType=a,a}wa=Ca.slice,z={__e:function(e,a,t,r){for(var o,s,f;a=a.__;)if((o=a.__c)&&!o.__)try{if((s=o.constructor)&&s.getDerivedStateFromError!=null&&(o.setState(s.getDerivedStateFromError(e)),f=o.__d),o.componentDidCatch!=null&&(o.componentDidCatch(e,r||{}),f=o.__d),f)return o.__E=o}catch(i){e=i}throw e}},gt=0,wo=function(e){return e!=null&&e.constructor===void 0},ga.prototype.setState=function(e,a){var t;t=this.__s!=null&&this.__s!=this.state?this.__s:this.__s=ce({},this.state),typeof e=="function"&&(e=e(ce({},t),this.props)),e&&ce(t,e),e!=null&&this.__v&&(a&&this._sb.push(a),za(this))},ga.prototype.forceUpdate=function(e){this.__v&&(this.__e=!0,e&&this.__h.push(e),za(this))},ga.prototype.render=X,Ie=[],It=typeof Promise=="function"?Promise.prototype.then.bind(Promise.resolve()):setTimeout,Ct=function(e,a){return e.__v.__b-a.__v.__b},Sa.__r=0,Oa=Math.random().toString(8),ha="__d"+Oa,Ve="__a"+Oa,St=/(PointerCapture)$|Capture$/i,Na=0,Ua=xt(!1),Ha=xt(!0),wt=0;b();var Be,W,ja,Bt,ka=0,Ht=[],j=z,qt=j.__b,Rt=j.__r,Ft=j.diffed,_t=j.__c,Et=j.unmount,Ot=j.__;function ya(e,a){j.__h&&j.__h(W,e,ka||a),ka=0;var t=W.__H||(W.__H={__:[],__h:[]});return e>=t.__.length&&t.__.push({}),t.__[e]}function E(e){return ka=1,To(Gt,e)}function To(e,a,t){var r=ya(Be++,2);if(r.t=e,!r.__c&&(r.__=[t?t(a):Gt(void 0,a),function(i){var h=r.__N?r.__N[0]:r.__[0],n=r.t(h,i);h!==n&&(r.__N=[n,r.__[1]],r.__c.setState({}))}],r.__c=W,!W.__f)){var o=function(i,h,n){if(!r.__c.__H)return!0;var p=!1,l=r.__c.props!==i;if(r.__c.__H.__.some(function(L){if(L.__N){p=!0;var S=L.__[0];L.__=L.__N,L.__N=void 0,S!==L.__[0]&&(l=!0)}}),s){var u=s.call(this,i,h,n);return p?u||l:u}return!p||l};W.__f=!0;var s=W.shouldComponentUpdate,f=W.componentWillUpdate;W.componentWillUpdate=function(i,h,n){if(this.__e){var p=s;s=void 0,o(i,h,n),s=p}f&&f.call(this,i,h,n)},W.shouldComponentUpdate=o}return r.__N||r.__}function Xe(e,a){var t=ya(Be++,3);!j.__s&&Nt(t.__H,a)&&(t.__=e,t.u=a,W.__H.__h.push(t))}function Ka(e){return ka=5,je(function(){return{current:e}},[])}function je(e,a){var t=ya(Be++,7);return Nt(t.__H,a)&&(t.__=e(),t.__H=a,t.__h=e),t.__}function zt(e){var a=W.context[e.__c],t=ya(Be++,9);return t.c=e,a?(t.__==null&&(t.__=!0,a.sub(W)),a.props.value):e.__}function Do(){for(var e;e=Ht.shift();){var a=e.__H;if(e.__P&&a)try{a.__h.some(va),a.__h.some($a),a.__h=[]}catch(t){a.__h=[],j.__e(t,e.__v)}}}j.__b=function(e){W=null,qt&&qt(e)},j.__=function(e,a){e&&a.__k&&a.__k.__m&&(e.__m=a.__k.__m),Ot&&Ot(e,a)},j.__r=function(e){Rt&&Rt(e),Be=0;var a=(W=e.__c).__H;a&&(ja===W?(a.__h=[],W.__h=[],a.__.some(function(t){t.__N&&(t.__=t.__N),t.u=t.__N=void 0})):(a.__h.some(va),a.__h.some($a),a.__h=[],Be=0)),ja=W},j.diffed=function(e){Ft&&Ft(e);var a=e.__c;a&&a.__H&&(a.__H.__h.length&&(Ht.push(a)!==1&&Bt===j.requestAnimationFrame||((Bt=j.requestAnimationFrame)||Mo)(Do)),a.__H.__.some(function(t){t.u&&(t.__H=t.u,t.u=void 0)})),ja=W=null},j.__c=function(e,a){a.some(function(t){try{t.__h.some(va),t.__h=t.__h.filter(function(r){return!r.__||$a(r)})}catch(r){a.some(function(o){o.__h&&(o.__h=[])}),a=[],j.__e(r,t.__v)}}),_t&&_t(e,a)},j.unmount=function(e){Et&&Et(e);var a,t=e.__c;t&&t.__H&&(t.__H.__.some(function(r){try{va(r)}catch(o){a=o}}),t.__H=void 0,a&&j.__e(a,t.__v))};var Ut=typeof requestAnimationFrame=="function";function Mo(e){var a,t=function(){clearTimeout(r),Ut&&cancelAnimationFrame(a),setTimeout(e)},r=setTimeout(t,35);Ut&&(a=requestAnimationFrame(t))}function va(e){var a=W,t=e.__c;typeof t=="function"&&(e.__c=void 0,t()),W=a}function $a(e){var a=W;e.__c=e.__(),W=a}function Nt(e,a){return!e||e.length!==a.length||a.some(function(t,r){return t!==e[r]})}function Gt(e,a){return typeof a=="function"?a(e):a}b();b();b();b();var Vt=e=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e)?e:(e.match(/\d+[xX]\d+|[A-Z]?[a-z]+|[A-Z]|\d+/g)??[]).join("-").toLowerCase();function Wt(e,a,t=[]){if(a==null)throw new Error("[lucide]: iconNode is required when icon name is used");return{name:Vt(e),size:24,node:a,...t.length>0?{aliases:t}:{}}}b();b();var Xt=e=>{let a="",t=!1;for(let r of e){if(r==="-"||r==="_"||r<=" "){t=a.length>0;continue}a.length===0?a+=r.toLowerCase():a+=t?r.toUpperCase():r,t=!1}return a};var jt=e=>{let a=Xt(e);return a.charAt(0).toUpperCase()+a.slice(1)};b();b();b();var Ae={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"};b();var $e=(...e)=>{let a=new Set;for(let t of e)if(typeof t=="string")for(let r of t.split(/\s+/))r&&a.add(r);return[...a].join(" ")};function Za(e){return e!=null}function $t(e,a={}){let t=a.attributeNames??{},r=u=>t[u]??u,o=e.size??e.width??Ae.width,s=e.size??e.height??Ae.height,f=e.aliases?.filter(u=>typeof u=="string"&&u.trim()!=="").map(u=>`lucide-${u}`)??[],i=[...e.name?[`lucide-${e.name}`]:[],...f],h=a.className?.split(" ").filter(Boolean)??[],n=a.includeDefaultClasses===!1?$e(...h):$e("lucide",...i,...h),p=a.strokeWidth??Ae["stroke-width"];if(a.absoluteStrokeWidth){let u=Number(p)*Number(e.size??e.width??Ae.width)/Number(a.size??a.width??Ae.width);Number.isFinite(u)&&(p=u)}return["svg",{...Object.entries(Ae).reduce((u,[L,S])=>(u[r(L)]=S,u),{}),..."color"in a&&a.color&&{[r("stroke")]:a.color},..."size"in a&&Za(a.size)&&{[r("width")]:a.size,[r("height")]:a.size},..."width"in a&&Za(a.width)&&{[r("width")]:a.width},..."height"in a&&Za(a.height)&&{[r("height")]:a.height},[r("stroke-width")]:p,...n&&{[r("class")]:n},[r("viewBox")]:`0 0 ${o} ${s}`,...a.hasA11yProp===!1?{[r("aria-hidden")]:"true"}:{},..."attributes"in a&&a.attributes},e.node.map(u=>{let[L,S,x]=u,w=a.nonScalingStroke?{[r("vector-effect")]:"non-scaling-stroke",...S}:S;return x?[L,w,x]:[L,w]})]}b();var Kt=e=>{if(e==null||typeof e!="object")return!1;for(let a in e)if(Object.prototype.hasOwnProperty.call(e,a)&&(a.startsWith("aria-")||a==="role"||a==="title")&&e[a]!=null)return!0;return!1};b();var Bo=Mt({size:24,color:"currentColor",strokeWidth:2,absoluteStrokeWidth:!1,nonScalingStroke:!1,class:""});var Zt=()=>zt(Bo);var Jt=e=>typeof e=="object"?e?.value:e,Qt=({color:e,size:a,width:t,height:r,strokeWidth:o,absoluteStrokeWidth:s,nonScalingStroke:f,children:i,iconNode:h=[],icon:n={node:h,aliases:[],size:24},class:p="",className:l="",...u})=>{let{size:L=24,strokeWidth:S=2,absoluteStrokeWidth:x=!1,nonScalingStroke:w=!1,color:v="currentColor",class:g=""}=Zt()??{},[c,k,y=[]]=$t(n,{color:e??v,width:t??a??L,height:r??a??L,strokeWidth:o??S,absoluteStrokeWidth:s??x,nonScalingStroke:f??w,className:$e(g,Jt(p),Jt(l)),hasA11yProp:Kt(u),attributes:u});return be(c,{...k},[...y.map(([P,C])=>be(P,C)),...Va(i)])};function H(e,a,t=[]){let r=typeof e=="string"?Wt(e,a,t):e,o=({children:s,...f})=>be(Qt,{...f,icon:r},s);return r.name&&(o.displayName=jt(r.name)),o}b();var Yt={name:"arrow-right",size:24,node:[["path",{d:"M5 12h14",key:"1ays0h"}],["path",{d:"m12 5 7 7-7 7",key:"xquz4c"}]]};Yt.node;var Ke=H(Yt);b();var er={name:"chart-column",size:24,node:[["path",{d:"M3 3v16a2 2 0 0 0 2 2h16",key:"c24i48"}],["path",{d:"M18 17V9",key:"2bz60n"}],["path",{d:"M13 17V5",key:"1frdt8"}],["path",{d:"M8 17v-3",key:"17ska0"}]],aliases:["bar-chart-3"]};er.node;var Ce=H(er);b();var ar={name:"circle-check",size:24,node:[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"m16 9-5.5 5.5L8 12",key:"xofnsj"}]],aliases:["check-circle-2"]};ar.node;var ne=H(ar);b();var tr={name:"clipboard-check",size:24,node:[["rect",{width:"8",height:"4",x:"8",y:"2",rx:"1",ry:"1",key:"tgr4d6"}],["path",{d:"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2",key:"116196"}],["path",{d:"m9 14 2 2 4-4",key:"df797q"}]]};tr.node;var Ze=H(tr);b();var rr={name:"download",size:24,node:[["path",{d:"M12 15V3",key:"m9g1x1"}],["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",key:"ih7n3h"}],["path",{d:"m7 10 5 5 5-5",key:"brsn70"}]]};rr.node;var ue=H(rr);b();var or={name:"file-up",size:24,node:[["path",{d:"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",key:"1oefj6"}],["path",{d:"M14 2v5a1 1 0 0 0 1 1h5",key:"wfsgrz"}],["path",{d:"M12 12v6",key:"3ahymv"}],["path",{d:"m15 15-3-3-3 3",key:"15xj92"}]]};or.node;var Pe=H(or);b();var ur={name:"files",size:24,node:[["path",{d:"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8",key:"14sh0y"}],["path",{d:"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z",key:"1970lx"}],["path",{d:"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1",key:"l4dndm"}]]};ur.node;var Je=H(ur);b();var sr={name:"folder-open",size:24,node:[["path",{d:"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2",key:"usdka0"}]]};sr.node;var Qe=H(sr);b();var lr={name:"pause",size:24,node:[["rect",{x:"14",y:"3",width:"5",height:"18",rx:"1",key:"kaeet6"}],["rect",{x:"5",y:"3",width:"5",height:"18",rx:"1",key:"1wsw3u"}]]};lr.node;var Ye=H(lr);b();var dr={name:"play",size:24,node:[["path",{d:"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",key:"10ikf1"}]]};dr.node;var qe=H(dr);b();var fr={name:"plus",size:24,node:[["path",{d:"M5 12h14",key:"1ays0h"}],["path",{d:"M12 5v14",key:"s699le"}]]};fr.node;var ea=H(fr);b();var nr={name:"shield-check",size:24,node:[["path",{d:"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",key:"oel41y"}],["path",{d:"m9 12 2 2 4-4",key:"dzmm74"}]]};nr.node;var aa=H(nr);b();var ir={name:"square-arrow-up-right-exit",size:24,node:[["path",{d:"M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6",key:"y09zxi"}],["path",{d:"m21 3-9 9",key:"mpx6sq"}],["path",{d:"M15 3h6v6",key:"1q9fwt"}]],aliases:["arrow-up-right-from-square","square-arrow-out-up-right"]};ir.node;var le=H(ir);b();var cr={name:"timer",size:24,node:[["line",{x1:"10",x2:"14",y1:"2",y2:"2",key:"14vaq8"}],["line",{x1:"12",x2:"15",y1:"14",y2:"11",key:"17fdiu"}],["circle",{cx:"12",cy:"14",r:"8",key:"1e1u0o"}]]};cr.node;var Se=H(cr);b();var pr={name:"trash",size:24,node:[["path",{d:"M10 11v6",key:"nco0om"}],["path",{d:"M14 11v6",key:"outv1u"}],["path",{d:"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",key:"miytrc"}],["path",{d:"M3 6h18",key:"d0wm0j"}],["path",{d:"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",key:"e791ji"}]],aliases:["trash-2"]};pr.node;var we=H(pr);b();b();var mr=e=>"#"+String(e+1).padStart(3,"0");function Lr(e,a,t="application/json"){let r=document.createElement("a");r.href=URL.createObjectURL(new Blob([a],{type:t+";charset=utf-8"})),r.download=e,document.body.appendChild(r),r.click(),r.remove(),setTimeout(()=>URL.revokeObjectURL(r.href),3e4)}async function Re(e,a,t=!1){if(e.size>a)throw new Error(`文件过大，单个文件上限 ${a/1048576} MiB`);try{return new TextDecoder("utf-8",{fatal:!0,ignoreBOM:t}).decode(await e.arrayBuffer())}catch{throw new Error("无法读取，请确认文件使用 UTF-8 编码。")}}b();b();b();var gr=e=>typeof e.id=="string"&&typeof e.from=="number"&&typeof e.to=="number"&&typeof e.text=="string",ve=e=>!e||/^\s*$/.test(e),Z={ID:"ID",TIME_LINE:"TIME_LINE",TEXT:"TEXT",MULTI_LINE_TEXT:"MULTI_LINE_TEXT",FIN_ENTRY:"FIN_ENTRY",FINISH:"FINISH"},hr=e=>{let a=e.split(":"),t,r,o;return a.length===2?[r,o]=a:[t,r,o]=a,parseInt(o.replace(",",""),10)+parseInt(r,10)*60*1e3+(t?parseInt(t,10):0)*60*60*1e3},qo=()=>({start(e){let a=Z.ID,t={tokens:e.split(/\n/),pos:0,result:[],current:{}};for(;a!==Z.FINISH;){let r=this[a](t);t=r.params,a=r.next}return t.result},[Z.ID](e){let{tokens:a,pos:t,current:r}=e;if(a.length<=t)return{next:Z.FINISH,params:e};if(ve(a[t]))return{next:Z.ID,params:{...e,pos:t+1}};let o=a[t].includes("-->");return r.id=o?"":a[t],{next:Z.TIME_LINE,params:{...e,current:r,tokens:a,pos:o?t:t+1}}},[Z.TIME_LINE](e){let{tokens:a,pos:t,current:r}=e,o=a[t],[s,f]=o.split("-->");return r.from=hr(s),r.to=hr(f),{next:Z.TEXT,params:{...e,current:r,pos:t+1}}},[Z.TEXT](e){let{tokens:a,pos:t,current:r}=e;return a.length<=t?{next:Z.FINISH,params:e}:(r.text=a[t],{next:Z.MULTI_LINE_TEXT,params:{...e,current:r,pos:t+1}})},[Z.MULTI_LINE_TEXT](e){let{tokens:a,pos:t,current:r}=e;return a.length<=t||ve(a[t])?{next:Z.FIN_ENTRY,params:e}:(r.text=`${r.text}
+${a[t]}`,{next:Z.MULTI_LINE_TEXT,params:{...e,current:r,pos:t+1}})},[Z.FIN_ENTRY](e){let{pos:a,current:t,result:r}=e;if(gr(t))r.push(t);else throw new Error(`Parsing error current not complete ${JSON.stringify(t)}`);return{next:Z.ID,params:{...e,current:{},pos:a+1}}},[Z.FINISH](e){return{next:Z.FINISH,params:e}}}),Ro=e=>({entries:qo().start(e)}),_={HEADER:"HEADER",ID:"ID",TIME_LINE:"TIME_LINE",ID_OR_NOTE_OR_STYLE_OR_REGION:"ID_OR_NOTE_OR_STYLE_OR_REGION",STYLE:"STYLE",NOTE:"NOTE",REGION:"REGION",LEGACY_HEADER:"LEGACY_HEADER",TEXT:"TEXT",MULTI_LINE_TEXT:"MULTI_LINE_TEXT",FIN_ENTRY:"FIN_ENTRY",FINISH:"FINISH"},xr=e=>{let a=e.split(":"),t,r,o;return a.length===2?[r,o]=a:[t,r,o]=a,parseInt(o.replace(".",""),10)+parseInt(r,10)*60*1e3+(t?parseInt(t,10):0)*60*60*1e3},Fo=()=>({start(e){let a=_.HEADER,t={tokens:e.split(/\n/),pos:0,result:[],current:{}};for(;a!==_.FINISH;){let r=this[a](t);t=r.params,a=r.next}return t.result},[_.HEADER](e){return{next:_.LEGACY_HEADER,params:{...e,pos:e.pos+1}}},[_.LEGACY_HEADER](e){let{tokens:a,pos:t}=e;return a.length<=t?{next:_.FINISH,params:e}:a[t].includes(":")&&!a[t].includes("-->")?{next:_.LEGACY_HEADER,params:{...e,pos:t+1}}:{next:_.ID_OR_NOTE_OR_STYLE_OR_REGION,params:e}},[_.ID_OR_NOTE_OR_STYLE_OR_REGION](e){let{tokens:a,pos:t}=e;return a.length<=t?{next:_.FINISH,params:e}:ve(a[t])?{next:_.ID_OR_NOTE_OR_STYLE_OR_REGION,params:{...e,pos:t+1}}:a[t].toUpperCase().includes("NOTE")?{next:_.NOTE,params:e}:a[t].toUpperCase().includes("STYLE")?{next:_.STYLE,params:e}:a[t].toUpperCase().includes("REGION")?{next:_.REGION,params:e}:{next:_.ID,params:e}},[_.STYLE](e){let{tokens:a,pos:t}=e;return ve(a[t])?{next:_.ID_OR_NOTE_OR_STYLE_OR_REGION,params:{...e,pos:t+1}}:{next:_.STYLE,params:{...e,pos:t+1}}},[_.NOTE](e){let{tokens:a,pos:t}=e;return ve(a[t])?{next:_.ID_OR_NOTE_OR_STYLE_OR_REGION,params:{...e,pos:t+1}}:{next:_.STYLE,params:{...e,pos:t+1}}},[_.REGION](e){let{tokens:a,pos:t}=e;return ve(a[t])?{next:_.ID_OR_NOTE_OR_STYLE_OR_REGION,params:{...e,pos:t+1}}:{next:_.REGION,params:{...e,pos:t+1}}},[_.ID](e){let{tokens:a,pos:t,current:r}=e;if(a.length<=t)return{next:_.FINISH,params:e};if(ve(a[t]))return{next:_.ID,params:{...e,pos:t+1}};let o=a[t].includes("-->");return r.id=o?"":a[t],{next:_.TIME_LINE,params:{...e,current:r,tokens:a,pos:o?t:t+1}}},[_.TIME_LINE](e){let{tokens:a,pos:t,current:r}=e,o=a[t],[s,f]=o.split("-->");return r.from=xr(s),r.to=xr(f),{next:_.TEXT,params:{...e,current:r,pos:t+1}}},[_.TEXT](e){let{tokens:a,pos:t,current:r}=e;return a.length<=t?{next:_.FINISH,params:e}:(r.text=a[t],{next:_.MULTI_LINE_TEXT,params:{...e,current:r,pos:t+1}})},[_.MULTI_LINE_TEXT](e){let{tokens:a,pos:t,current:r}=e;return a.length<=t||ve(a[t])?{next:_.FIN_ENTRY,params:e}:(r.text=`${r.text}
+${a[t]}`,{next:_.MULTI_LINE_TEXT,params:{...e,current:r,pos:t+1}})},[_.FIN_ENTRY](e){let{pos:a,current:t,result:r}=e;if(gr(t))r.push(t);else throw new Error(`Parsing error current not complete ${JSON.stringify(t)}`);return{next:_.ID_OR_NOTE_OR_STYLE_OR_REGION,params:{...e,current:{},pos:a+1}}},[_.FINISH](e){return{next:_.FINISH,params:e}}}),_o=e=>({entries:Fo().start(e)}),Ir=e=>e.startsWith("WEBVTT")?_o(e):Ro(e);var ra=4*1024*1024,ta=12e3,ba=2e3;function ie(e,a="."){let t=r=>String(Math.floor(r)).padStart(2,"0");return t(e/36e5)+":"+t(e/6e4%60)+":"+t(e/1e3%60)+a+String(e%1e3).padStart(3,"0")}var Eo=/^(\d{2}:[0-5]\d:[0-5]\d)[,.](\d{3})[ \t]*-->[ \t]*(\d{2}:[0-5]\d:[0-5]\d)[,.](\d{3})$/,Oo=/^\s*\d+:\d+.*-->/m;function Te(e){return e.replace(/[\s\u200B-\u200F\u2060]/gu,"")?e.length>ba?`每条字幕最多 ${ba} 个字符`:/[\0\r]/.test(e)?"含无效控制字符":e.trim().split(`
+`).some(a=>!a.trim())?"请移除译文中间的空行，以免断开字幕":Oo.test(e)?"正文里出现时间码，请检查字幕之间的空行":"":"译文不能为空"}function ae(e,a="字幕"){let t=(f,i)=>{throw new Error(`${a}${f>=0?"第 "+(f+1)+" 条":""} ${i}`)};if(typeof e!="string"||!e.trim())return t(-1,"文件为空");if(new TextEncoder().encode(e).length>ra)return t(-1,"超过 4 MiB 限制");if(e.includes("\0"))return t(-1,"请先另存为 UTF-8 编码");let r=e.replace(/\r\n?/g,`
+`).trim().split(/\n(?:[ \t]*\n)+/);if(r.length>ta)return t(-1,`超过 ${ta} 条限制`);let o=r.map((f,i)=>{let h=f.split(`
+`),n=/^\d+$/.test(h[0].trim())?1:0,p=h[n]?.trim().match(Eo);if(!p)return t(i,"时间码有误，应为 00:00:01,000 --> 00:00:03,500");let l=h.slice(n+1).join(`
+`).trim();if(!l)return t(i,"缺少正文");let u=Te(l);return u?t(i,u):`${i+1}
+${p[1]},${p[2]} --> ${p[3]},${p[4]}
+${l}`}),{entries:s}=Ir(o.join(`
+
+`));return s.length!==r.length?t(-1,"解析条数异常"):s.map(({from:f,to:i,text:h},n)=>i<=f?t(n,"结束时间应晚于开始时间"):n&&s[n-1].from>f?t(n,"请按开始时间排序"):{from:f,to:i,text:h})}function Fe(e){return e.map(({from:a,to:t,text:r},o)=>{let s=Te(r);if(s)throw new Error(`第 ${o+1} 条 ${s}`);return`${o+1}
+${ie(a,",")} --> ${ie(t,",")}
+${r.trim()}
+`}).join(`
+`).replaceAll(`
+`,`\r
+`)}b();b();function Cr(e){let a=new Map;return e.forEach((t,r)=>{a.has(t)||a.set(t,[]),a.get(t).push(r)}),a}function wr(e,a){let t=g=>g.text.normalize("NFC").trim(),r=e.map(t),o=a.map(t),s=Cr(r),f=Cr(o),i=o.flatMap((g,c)=>{let k=s.get(g);return k?.length===1&&f.get(g).length===1?[{i:k[0],j:c}]:[]}),h=new Set,n=-1,p=r.length;for(let{i:g,j:c}of i)g<n&&h.add(c),n=Math.max(g,n);for(let g=i.length-1;g>=0;--g){let{i:c,j:k}=i[g];c>p&&h.add(k),p=Math.min(c,p)}let l=o.map(()=>({kind:"added",old:[]}));for(let{i:g,j:c}of i)l[c]={kind:h.has(c)?"moved":"exact",old:[g]};let u=new Set(i.map(g=>g.i)),L=i.filter(g=>!h.has(g.j));r.length===o.length&&r.every((g,c)=>g===o[c])||L.forEach(({i:g,j:c},k)=>{let y=Array.from(Ja(o[c])).length<=6?1:3;[L[k-1],L[k+1]].some(C=>C&&Math.abs(C.i-g)<=y&&Math.abs(C.j-c)<=y)||(l[c].kind="context")});let x=0,w=0,v=3e5;for(let{i:g,j:c}of[...L,{i:r.length,j:o.length}]){let k=[],y=[];for(;x<g;++x)u.has(x)||k.push(x);for(;w<c;++w)l[w].kind!=="moved"&&y.push(w);if(x=g+1,w=c+1,!k.length||!y.length)continue;let P=k.length*y.length;if(P>Math.min(1e5,v)){for(let C of y)l[C].kind="manual";continue}v-=P,Ho(k.map(C=>r[C]),y.map(C=>o[C]),(C,m,...I)=>{l[y[C]]={kind:m,old:I.map(A=>k[A])}}),k.length===1&&y.length===1&&g<r.length&&c<o.length&&k[0]===g-1&&y[0]===c-1&&l[c-1].kind==="added"&&l[c-2]?.old[0]===g-2&&l[c-2].kind==="exact"&&l[c].kind==="exact"&&Uo(r[g-1],o[c-1])&&(l[c-1]={kind:"edited",old:[g-1]})}return o.forEach((g,c)=>{s.has(g)&&l[c].kind==="added"&&(l[c].kind="repeat")}),l}var Ja=e=>e.toLowerCase().replace(/[\s\p{P}]/gu,"");function Uo(e,a){let[t,r]=[e,a].map(o=>o.toLowerCase().replace(/[\s\p{P}]+/gu," ").trim()).sort((o,s)=>o.length-s.length);return t.length>=2&&(" "+r+" ").includes(" "+t+" ")}function Sr(e){let a=Array.from(e.slice(0,240)),t=new Set;for(let r=1;r<a.length;++r)t.add(a[r-1]+a[r]);return t}function vr(e,a){if(!e.size||!a.size)return 0;if(e.size>a.size)return vr(a,e);let t=0;for(let r of e)a.has(r)&&t++;return 2*t/(e.size+a.size)}function Ho(e,a,t){let r=e.map(Ja),o=a.map(Ja),s=r.map(Sr),f=o.map(Sr),i=a.length+1,h=(e.length+1)*i,n=new Float64Array(h),p=new Uint8Array(h),l=1,u=2,L=3,S=4,x=5;for(let g=0;g<e.length;++g)for(let c=0;c<a.length;++c){let k=(g+1)*i+c+1,y=n[k-i],P=n[k-1],C=Math.max(y,P),m=y>=P?l:u,I=r[g]===o[c]&&r[g]?1:vr(s[g],f[c]),A=e[g]===a[c]?2:I>=.43?I:0;n[k-i-1]+A>C&&(C=n[k-i-1]+A,m=L),c&&o[c-1]&&o[c]&&r[g]===o[c-1]+o[c]&&n[k-i-2]+1.8>C&&(C=n[k-i-2]+1.8,m=S),g&&r[g-1]&&r[g]&&o[c]===r[g-1]+r[g]&&n[k-2*i-1]+1.8>C&&(C=n[k-2*i-1]+1.8,m=x),n[k]=C,p[k]=m}let w=e.length,v=a.length;for(;w&&v;)switch(p[w*i+v]){case l:w--;break;case u:v--;break;case L:w--,v--,t(v,e[w]===a[v]?"repeat":"edited",w);break;case S:w--,t(--v,"split",w),t(--v,"split",w);break;case x:t(--v,"merge",w-2,w-1),w-=2;break;default:throw new Error("对齐路径异常")}}b();var br=So(kr(),1);var Ya={"&AElig":"Æ","&AElig;":"Æ","&AMP":"&","&AMP;":"&","&Aacute":"Á","&Aacute;":"Á","&Abreve;":"Ă","&Acirc":"Â","&Acirc;":"Â","&Acy;":"А","&Afr;":"𝔄","&Agrave":"À","&Agrave;":"À","&Alpha;":"Α","&Amacr;":"Ā","&And;":"⩓","&Aogon;":"Ą","&Aopf;":"𝔸","&ApplyFunction;":"⁡","&Aring":"Å","&Aring;":"Å","&Ascr;":"𝒜","&Assign;":"≔","&Atilde":"Ã","&Atilde;":"Ã","&Auml":"Ä","&Auml;":"Ä","&Backslash;":"∖","&Barv;":"⫧","&Barwed;":"⌆","&Bcy;":"Б","&Because;":"∵","&Bernoullis;":"ℬ","&Beta;":"Β","&Bfr;":"𝔅","&Bopf;":"𝔹","&Breve;":"˘","&Bscr;":"ℬ","&Bumpeq;":"≎","&CHcy;":"Ч","&COPY":"©","&COPY;":"©","&Cacute;":"Ć","&Cap;":"⋒","&CapitalDifferentialD;":"ⅅ","&Cayleys;":"ℭ","&Ccaron;":"Č","&Ccedil":"Ç","&Ccedil;":"Ç","&Ccirc;":"Ĉ","&Cconint;":"∰","&Cdot;":"Ċ","&Cedilla;":"¸","&CenterDot;":"·","&Cfr;":"ℭ","&Chi;":"Χ","&CircleDot;":"⊙","&CircleMinus;":"⊖","&CirclePlus;":"⊕","&CircleTimes;":"⊗","&ClockwiseContourIntegral;":"∲","&CloseCurlyDoubleQuote;":"”","&CloseCurlyQuote;":"’","&Colon;":"∷","&Colone;":"⩴","&Congruent;":"≡","&Conint;":"∯","&ContourIntegral;":"∮","&Copf;":"ℂ","&Coproduct;":"∐","&CounterClockwiseContourIntegral;":"∳","&Cross;":"⨯","&Cscr;":"𝒞","&Cup;":"⋓","&CupCap;":"≍","&DD;":"ⅅ","&DDotrahd;":"⤑","&DJcy;":"Ђ","&DScy;":"Ѕ","&DZcy;":"Џ","&Dagger;":"‡","&Darr;":"↡","&Dashv;":"⫤","&Dcaron;":"Ď","&Dcy;":"Д","&Del;":"∇","&Delta;":"Δ","&Dfr;":"𝔇","&DiacriticalAcute;":"´","&DiacriticalDot;":"˙","&DiacriticalDoubleAcute;":"˝","&DiacriticalGrave;":"`","&DiacriticalTilde;":"˜","&Diamond;":"⋄","&DifferentialD;":"ⅆ","&Dopf;":"𝔻","&Dot;":"¨","&DotDot;":"⃜","&DotEqual;":"≐","&DoubleContourIntegral;":"∯","&DoubleDot;":"¨","&DoubleDownArrow;":"⇓","&DoubleLeftArrow;":"⇐","&DoubleLeftRightArrow;":"⇔","&DoubleLeftTee;":"⫤","&DoubleLongLeftArrow;":"⟸","&DoubleLongLeftRightArrow;":"⟺","&DoubleLongRightArrow;":"⟹","&DoubleRightArrow;":"⇒","&DoubleRightTee;":"⊨","&DoubleUpArrow;":"⇑","&DoubleUpDownArrow;":"⇕","&DoubleVerticalBar;":"∥","&DownArrow;":"↓","&DownArrowBar;":"⤓","&DownArrowUpArrow;":"⇵","&DownBreve;":"̑","&DownLeftRightVector;":"⥐","&DownLeftTeeVector;":"⥞","&DownLeftVector;":"↽","&DownLeftVectorBar;":"⥖","&DownRightTeeVector;":"⥟","&DownRightVector;":"⇁","&DownRightVectorBar;":"⥗","&DownTee;":"⊤","&DownTeeArrow;":"↧","&Downarrow;":"⇓","&Dscr;":"𝒟","&Dstrok;":"Đ","&ENG;":"Ŋ","&ETH":"Ð","&ETH;":"Ð","&Eacute":"É","&Eacute;":"É","&Ecaron;":"Ě","&Ecirc":"Ê","&Ecirc;":"Ê","&Ecy;":"Э","&Edot;":"Ė","&Efr;":"𝔈","&Egrave":"È","&Egrave;":"È","&Element;":"∈","&Emacr;":"Ē","&EmptySmallSquare;":"◻","&EmptyVerySmallSquare;":"▫","&Eogon;":"Ę","&Eopf;":"𝔼","&Epsilon;":"Ε","&Equal;":"⩵","&EqualTilde;":"≂","&Equilibrium;":"⇌","&Escr;":"ℰ","&Esim;":"⩳","&Eta;":"Η","&Euml":"Ë","&Euml;":"Ë","&Exists;":"∃","&ExponentialE;":"ⅇ","&Fcy;":"Ф","&Ffr;":"𝔉","&FilledSmallSquare;":"◼","&FilledVerySmallSquare;":"▪","&Fopf;":"𝔽","&ForAll;":"∀","&Fouriertrf;":"ℱ","&Fscr;":"ℱ","&GJcy;":"Ѓ","&GT":">","&GT;":">","&Gamma;":"Γ","&Gammad;":"Ϝ","&Gbreve;":"Ğ","&Gcedil;":"Ģ","&Gcirc;":"Ĝ","&Gcy;":"Г","&Gdot;":"Ġ","&Gfr;":"𝔊","&Gg;":"⋙","&Gopf;":"𝔾","&GreaterEqual;":"≥","&GreaterEqualLess;":"⋛","&GreaterFullEqual;":"≧","&GreaterGreater;":"⪢","&GreaterLess;":"≷","&GreaterSlantEqual;":"⩾","&GreaterTilde;":"≳","&Gscr;":"𝒢","&Gt;":"≫","&HARDcy;":"Ъ","&Hacek;":"ˇ","&Hat;":"^","&Hcirc;":"Ĥ","&Hfr;":"ℌ","&HilbertSpace;":"ℋ","&Hopf;":"ℍ","&HorizontalLine;":"─","&Hscr;":"ℋ","&Hstrok;":"Ħ","&HumpDownHump;":"≎","&HumpEqual;":"≏","&IEcy;":"Е","&IJlig;":"Ĳ","&IOcy;":"Ё","&Iacute":"Í","&Iacute;":"Í","&Icirc":"Î","&Icirc;":"Î","&Icy;":"И","&Idot;":"İ","&Ifr;":"ℑ","&Igrave":"Ì","&Igrave;":"Ì","&Im;":"ℑ","&Imacr;":"Ī","&ImaginaryI;":"ⅈ","&Implies;":"⇒","&Int;":"∬","&Integral;":"∫","&Intersection;":"⋂","&InvisibleComma;":"⁣","&InvisibleTimes;":"⁢","&Iogon;":"Į","&Iopf;":"𝕀","&Iota;":"Ι","&Iscr;":"ℐ","&Itilde;":"Ĩ","&Iukcy;":"І","&Iuml":"Ï","&Iuml;":"Ï","&Jcirc;":"Ĵ","&Jcy;":"Й","&Jfr;":"𝔍","&Jopf;":"𝕁","&Jscr;":"𝒥","&Jsercy;":"Ј","&Jukcy;":"Є","&KHcy;":"Х","&KJcy;":"Ќ","&Kappa;":"Κ","&Kcedil;":"Ķ","&Kcy;":"К","&Kfr;":"𝔎","&Kopf;":"𝕂","&Kscr;":"𝒦","&LJcy;":"Љ","&LT":"<","&LT;":"<","&Lacute;":"Ĺ","&Lambda;":"Λ","&Lang;":"⟪","&Laplacetrf;":"ℒ","&Larr;":"↞","&Lcaron;":"Ľ","&Lcedil;":"Ļ","&Lcy;":"Л","&LeftAngleBracket;":"⟨","&LeftArrow;":"←","&LeftArrowBar;":"⇤","&LeftArrowRightArrow;":"⇆","&LeftCeiling;":"⌈","&LeftDoubleBracket;":"⟦","&LeftDownTeeVector;":"⥡","&LeftDownVector;":"⇃","&LeftDownVectorBar;":"⥙","&LeftFloor;":"⌊","&LeftRightArrow;":"↔","&LeftRightVector;":"⥎","&LeftTee;":"⊣","&LeftTeeArrow;":"↤","&LeftTeeVector;":"⥚","&LeftTriangle;":"⊲","&LeftTriangleBar;":"⧏","&LeftTriangleEqual;":"⊴","&LeftUpDownVector;":"⥑","&LeftUpTeeVector;":"⥠","&LeftUpVector;":"↿","&LeftUpVectorBar;":"⥘","&LeftVector;":"↼","&LeftVectorBar;":"⥒","&Leftarrow;":"⇐","&Leftrightarrow;":"⇔","&LessEqualGreater;":"⋚","&LessFullEqual;":"≦","&LessGreater;":"≶","&LessLess;":"⪡","&LessSlantEqual;":"⩽","&LessTilde;":"≲","&Lfr;":"𝔏","&Ll;":"⋘","&Lleftarrow;":"⇚","&Lmidot;":"Ŀ","&LongLeftArrow;":"⟵","&LongLeftRightArrow;":"⟷","&LongRightArrow;":"⟶","&Longleftarrow;":"⟸","&Longleftrightarrow;":"⟺","&Longrightarrow;":"⟹","&Lopf;":"𝕃","&LowerLeftArrow;":"↙","&LowerRightArrow;":"↘","&Lscr;":"ℒ","&Lsh;":"↰","&Lstrok;":"Ł","&Lt;":"≪","&Map;":"⤅","&Mcy;":"М","&MediumSpace;":" ","&Mellintrf;":"ℳ","&Mfr;":"𝔐","&MinusPlus;":"∓","&Mopf;":"𝕄","&Mscr;":"ℳ","&Mu;":"Μ","&NJcy;":"Њ","&Nacute;":"Ń","&Ncaron;":"Ň","&Ncedil;":"Ņ","&Ncy;":"Н","&NegativeMediumSpace;":"​","&NegativeThickSpace;":"​","&NegativeThinSpace;":"​","&NegativeVeryThinSpace;":"​","&NestedGreaterGreater;":"≫","&NestedLessLess;":"≪","&NewLine;":`
+`,"&Nfr;":"𝔑","&NoBreak;":"⁠","&NonBreakingSpace;":" ","&Nopf;":"ℕ","&Not;":"⫬","&NotCongruent;":"≢","&NotCupCap;":"≭","&NotDoubleVerticalBar;":"∦","&NotElement;":"∉","&NotEqual;":"≠","&NotEqualTilde;":"≂̸","&NotExists;":"∄","&NotGreater;":"≯","&NotGreaterEqual;":"≱","&NotGreaterFullEqual;":"≧̸","&NotGreaterGreater;":"≫̸","&NotGreaterLess;":"≹","&NotGreaterSlantEqual;":"⩾̸","&NotGreaterTilde;":"≵","&NotHumpDownHump;":"≎̸","&NotHumpEqual;":"≏̸","&NotLeftTriangle;":"⋪","&NotLeftTriangleBar;":"⧏̸","&NotLeftTriangleEqual;":"⋬","&NotLess;":"≮","&NotLessEqual;":"≰","&NotLessGreater;":"≸","&NotLessLess;":"≪̸","&NotLessSlantEqual;":"⩽̸","&NotLessTilde;":"≴","&NotNestedGreaterGreater;":"⪢̸","&NotNestedLessLess;":"⪡̸","&NotPrecedes;":"⊀","&NotPrecedesEqual;":"⪯̸","&NotPrecedesSlantEqual;":"⋠","&NotReverseElement;":"∌","&NotRightTriangle;":"⋫","&NotRightTriangleBar;":"⧐̸","&NotRightTriangleEqual;":"⋭","&NotSquareSubset;":"⊏̸","&NotSquareSubsetEqual;":"⋢","&NotSquareSuperset;":"⊐̸","&NotSquareSupersetEqual;":"⋣","&NotSubset;":"⊂⃒","&NotSubsetEqual;":"⊈","&NotSucceeds;":"⊁","&NotSucceedsEqual;":"⪰̸","&NotSucceedsSlantEqual;":"⋡","&NotSucceedsTilde;":"≿̸","&NotSuperset;":"⊃⃒","&NotSupersetEqual;":"⊉","&NotTilde;":"≁","&NotTildeEqual;":"≄","&NotTildeFullEqual;":"≇","&NotTildeTilde;":"≉","&NotVerticalBar;":"∤","&Nscr;":"𝒩","&Ntilde":"Ñ","&Ntilde;":"Ñ","&Nu;":"Ν","&OElig;":"Œ","&Oacute":"Ó","&Oacute;":"Ó","&Ocirc":"Ô","&Ocirc;":"Ô","&Ocy;":"О","&Odblac;":"Ő","&Ofr;":"𝔒","&Ograve":"Ò","&Ograve;":"Ò","&Omacr;":"Ō","&Omega;":"Ω","&Omicron;":"Ο","&Oopf;":"𝕆","&OpenCurlyDoubleQuote;":"“","&OpenCurlyQuote;":"‘","&Or;":"⩔","&Oscr;":"𝒪","&Oslash":"Ø","&Oslash;":"Ø","&Otilde":"Õ","&Otilde;":"Õ","&Otimes;":"⨷","&Ouml":"Ö","&Ouml;":"Ö","&OverBar;":"‾","&OverBrace;":"⏞","&OverBracket;":"⎴","&OverParenthesis;":"⏜","&PartialD;":"∂","&Pcy;":"П","&Pfr;":"𝔓","&Phi;":"Φ","&Pi;":"Π","&PlusMinus;":"±","&Poincareplane;":"ℌ","&Popf;":"ℙ","&Pr;":"⪻","&Precedes;":"≺","&PrecedesEqual;":"⪯","&PrecedesSlantEqual;":"≼","&PrecedesTilde;":"≾","&Prime;":"″","&Product;":"∏","&Proportion;":"∷","&Proportional;":"∝","&Pscr;":"𝒫","&Psi;":"Ψ","&QUOT":'"',"&QUOT;":'"',"&Qfr;":"𝔔","&Qopf;":"ℚ","&Qscr;":"𝒬","&RBarr;":"⤐","&REG":"®","&REG;":"®","&Racute;":"Ŕ","&Rang;":"⟫","&Rarr;":"↠","&Rarrtl;":"⤖","&Rcaron;":"Ř","&Rcedil;":"Ŗ","&Rcy;":"Р","&Re;":"ℜ","&ReverseElement;":"∋","&ReverseEquilibrium;":"⇋","&ReverseUpEquilibrium;":"⥯","&Rfr;":"ℜ","&Rho;":"Ρ","&RightAngleBracket;":"⟩","&RightArrow;":"→","&RightArrowBar;":"⇥","&RightArrowLeftArrow;":"⇄","&RightCeiling;":"⌉","&RightDoubleBracket;":"⟧","&RightDownTeeVector;":"⥝","&RightDownVector;":"⇂","&RightDownVectorBar;":"⥕","&RightFloor;":"⌋","&RightTee;":"⊢","&RightTeeArrow;":"↦","&RightTeeVector;":"⥛","&RightTriangle;":"⊳","&RightTriangleBar;":"⧐","&RightTriangleEqual;":"⊵","&RightUpDownVector;":"⥏","&RightUpTeeVector;":"⥜","&RightUpVector;":"↾","&RightUpVectorBar;":"⥔","&RightVector;":"⇀","&RightVectorBar;":"⥓","&Rightarrow;":"⇒","&Ropf;":"ℝ","&RoundImplies;":"⥰","&Rrightarrow;":"⇛","&Rscr;":"ℛ","&Rsh;":"↱","&RuleDelayed;":"⧴","&SHCHcy;":"Щ","&SHcy;":"Ш","&SOFTcy;":"Ь","&Sacute;":"Ś","&Sc;":"⪼","&Scaron;":"Š","&Scedil;":"Ş","&Scirc;":"Ŝ","&Scy;":"С","&Sfr;":"𝔖","&ShortDownArrow;":"↓","&ShortLeftArrow;":"←","&ShortRightArrow;":"→","&ShortUpArrow;":"↑","&Sigma;":"Σ","&SmallCircle;":"∘","&Sopf;":"𝕊","&Sqrt;":"√","&Square;":"□","&SquareIntersection;":"⊓","&SquareSubset;":"⊏","&SquareSubsetEqual;":"⊑","&SquareSuperset;":"⊐","&SquareSupersetEqual;":"⊒","&SquareUnion;":"⊔","&Sscr;":"𝒮","&Star;":"⋆","&Sub;":"⋐","&Subset;":"⋐","&SubsetEqual;":"⊆","&Succeeds;":"≻","&SucceedsEqual;":"⪰","&SucceedsSlantEqual;":"≽","&SucceedsTilde;":"≿","&SuchThat;":"∋","&Sum;":"∑","&Sup;":"⋑","&Superset;":"⊃","&SupersetEqual;":"⊇","&Supset;":"⋑","&THORN":"Þ","&THORN;":"Þ","&TRADE;":"™","&TSHcy;":"Ћ","&TScy;":"Ц","&Tab;":"	","&Tau;":"Τ","&Tcaron;":"Ť","&Tcedil;":"Ţ","&Tcy;":"Т","&Tfr;":"𝔗","&Therefore;":"∴","&Theta;":"Θ","&ThickSpace;":"  ","&ThinSpace;":" ","&Tilde;":"∼","&TildeEqual;":"≃","&TildeFullEqual;":"≅","&TildeTilde;":"≈","&Topf;":"𝕋","&TripleDot;":"⃛","&Tscr;":"𝒯","&Tstrok;":"Ŧ","&Uacute":"Ú","&Uacute;":"Ú","&Uarr;":"↟","&Uarrocir;":"⥉","&Ubrcy;":"Ў","&Ubreve;":"Ŭ","&Ucirc":"Û","&Ucirc;":"Û","&Ucy;":"У","&Udblac;":"Ű","&Ufr;":"𝔘","&Ugrave":"Ù","&Ugrave;":"Ù","&Umacr;":"Ū","&UnderBar;":"_","&UnderBrace;":"⏟","&UnderBracket;":"⎵","&UnderParenthesis;":"⏝","&Union;":"⋃","&UnionPlus;":"⊎","&Uogon;":"Ų","&Uopf;":"𝕌","&UpArrow;":"↑","&UpArrowBar;":"⤒","&UpArrowDownArrow;":"⇅","&UpDownArrow;":"↕","&UpEquilibrium;":"⥮","&UpTee;":"⊥","&UpTeeArrow;":"↥","&Uparrow;":"⇑","&Updownarrow;":"⇕","&UpperLeftArrow;":"↖","&UpperRightArrow;":"↗","&Upsi;":"ϒ","&Upsilon;":"Υ","&Uring;":"Ů","&Uscr;":"𝒰","&Utilde;":"Ũ","&Uuml":"Ü","&Uuml;":"Ü","&VDash;":"⊫","&Vbar;":"⫫","&Vcy;":"В","&Vdash;":"⊩","&Vdashl;":"⫦","&Vee;":"⋁","&Verbar;":"‖","&Vert;":"‖","&VerticalBar;":"∣","&VerticalLine;":"|","&VerticalSeparator;":"❘","&VerticalTilde;":"≀","&VeryThinSpace;":" ","&Vfr;":"𝔙","&Vopf;":"𝕍","&Vscr;":"𝒱","&Vvdash;":"⊪","&Wcirc;":"Ŵ","&Wedge;":"⋀","&Wfr;":"𝔚","&Wopf;":"𝕎","&Wscr;":"𝒲","&Xfr;":"𝔛","&Xi;":"Ξ","&Xopf;":"𝕏","&Xscr;":"𝒳","&YAcy;":"Я","&YIcy;":"Ї","&YUcy;":"Ю","&Yacute":"Ý","&Yacute;":"Ý","&Ycirc;":"Ŷ","&Ycy;":"Ы","&Yfr;":"𝔜","&Yopf;":"𝕐","&Yscr;":"𝒴","&Yuml;":"Ÿ","&ZHcy;":"Ж","&Zacute;":"Ź","&Zcaron;":"Ž","&Zcy;":"З","&Zdot;":"Ż","&ZeroWidthSpace;":"​","&Zeta;":"Ζ","&Zfr;":"ℨ","&Zopf;":"ℤ","&Zscr;":"𝒵","&aacute":"á","&aacute;":"á","&abreve;":"ă","&ac;":"∾","&acE;":"∾̳","&acd;":"∿","&acirc":"â","&acirc;":"â","&acute":"´","&acute;":"´","&acy;":"а","&aelig":"æ","&aelig;":"æ","&af;":"⁡","&afr;":"𝔞","&agrave":"à","&agrave;":"à","&alefsym;":"ℵ","&aleph;":"ℵ","&alpha;":"α","&amacr;":"ā","&amalg;":"⨿","&amp":"&","&amp;":"&","&and;":"∧","&andand;":"⩕","&andd;":"⩜","&andslope;":"⩘","&andv;":"⩚","&ang;":"∠","&ange;":"⦤","&angle;":"∠","&angmsd;":"∡","&angmsdaa;":"⦨","&angmsdab;":"⦩","&angmsdac;":"⦪","&angmsdad;":"⦫","&angmsdae;":"⦬","&angmsdaf;":"⦭","&angmsdag;":"⦮","&angmsdah;":"⦯","&angrt;":"∟","&angrtvb;":"⊾","&angrtvbd;":"⦝","&angsph;":"∢","&angst;":"Å","&angzarr;":"⍼","&aogon;":"ą","&aopf;":"𝕒","&ap;":"≈","&apE;":"⩰","&apacir;":"⩯","&ape;":"≊","&apid;":"≋","&apos;":"'","&approx;":"≈","&approxeq;":"≊","&aring":"å","&aring;":"å","&ascr;":"𝒶","&ast;":"*","&asymp;":"≈","&asympeq;":"≍","&atilde":"ã","&atilde;":"ã","&auml":"ä","&auml;":"ä","&awconint;":"∳","&awint;":"⨑","&bNot;":"⫭","&backcong;":"≌","&backepsilon;":"϶","&backprime;":"‵","&backsim;":"∽","&backsimeq;":"⋍","&barvee;":"⊽","&barwed;":"⌅","&barwedge;":"⌅","&bbrk;":"⎵","&bbrktbrk;":"⎶","&bcong;":"≌","&bcy;":"б","&bdquo;":"„","&becaus;":"∵","&because;":"∵","&bemptyv;":"⦰","&bepsi;":"϶","&bernou;":"ℬ","&beta;":"β","&beth;":"ℶ","&between;":"≬","&bfr;":"𝔟","&bigcap;":"⋂","&bigcirc;":"◯","&bigcup;":"⋃","&bigodot;":"⨀","&bigoplus;":"⨁","&bigotimes;":"⨂","&bigsqcup;":"⨆","&bigstar;":"★","&bigtriangledown;":"▽","&bigtriangleup;":"△","&biguplus;":"⨄","&bigvee;":"⋁","&bigwedge;":"⋀","&bkarow;":"⤍","&blacklozenge;":"⧫","&blacksquare;":"▪","&blacktriangle;":"▴","&blacktriangledown;":"▾","&blacktriangleleft;":"◂","&blacktriangleright;":"▸","&blank;":"␣","&blk12;":"▒","&blk14;":"░","&blk34;":"▓","&block;":"█","&bne;":"=⃥","&bnequiv;":"≡⃥","&bnot;":"⌐","&bopf;":"𝕓","&bot;":"⊥","&bottom;":"⊥","&bowtie;":"⋈","&boxDL;":"╗","&boxDR;":"╔","&boxDl;":"╖","&boxDr;":"╓","&boxH;":"═","&boxHD;":"╦","&boxHU;":"╩","&boxHd;":"╤","&boxHu;":"╧","&boxUL;":"╝","&boxUR;":"╚","&boxUl;":"╜","&boxUr;":"╙","&boxV;":"║","&boxVH;":"╬","&boxVL;":"╣","&boxVR;":"╠","&boxVh;":"╫","&boxVl;":"╢","&boxVr;":"╟","&boxbox;":"⧉","&boxdL;":"╕","&boxdR;":"╒","&boxdl;":"┐","&boxdr;":"┌","&boxh;":"─","&boxhD;":"╥","&boxhU;":"╨","&boxhd;":"┬","&boxhu;":"┴","&boxminus;":"⊟","&boxplus;":"⊞","&boxtimes;":"⊠","&boxuL;":"╛","&boxuR;":"╘","&boxul;":"┘","&boxur;":"└","&boxv;":"│","&boxvH;":"╪","&boxvL;":"╡","&boxvR;":"╞","&boxvh;":"┼","&boxvl;":"┤","&boxvr;":"├","&bprime;":"‵","&breve;":"˘","&brvbar":"¦","&brvbar;":"¦","&bscr;":"𝒷","&bsemi;":"⁏","&bsim;":"∽","&bsime;":"⋍","&bsol;":"\\","&bsolb;":"⧅","&bsolhsub;":"⟈","&bull;":"•","&bullet;":"•","&bump;":"≎","&bumpE;":"⪮","&bumpe;":"≏","&bumpeq;":"≏","&cacute;":"ć","&cap;":"∩","&capand;":"⩄","&capbrcup;":"⩉","&capcap;":"⩋","&capcup;":"⩇","&capdot;":"⩀","&caps;":"∩︀","&caret;":"⁁","&caron;":"ˇ","&ccaps;":"⩍","&ccaron;":"č","&ccedil":"ç","&ccedil;":"ç","&ccirc;":"ĉ","&ccups;":"⩌","&ccupssm;":"⩐","&cdot;":"ċ","&cedil":"¸","&cedil;":"¸","&cemptyv;":"⦲","&cent":"¢","&cent;":"¢","&centerdot;":"·","&cfr;":"𝔠","&chcy;":"ч","&check;":"✓","&checkmark;":"✓","&chi;":"χ","&cir;":"○","&cirE;":"⧃","&circ;":"ˆ","&circeq;":"≗","&circlearrowleft;":"↺","&circlearrowright;":"↻","&circledR;":"®","&circledS;":"Ⓢ","&circledast;":"⊛","&circledcirc;":"⊚","&circleddash;":"⊝","&cire;":"≗","&cirfnint;":"⨐","&cirmid;":"⫯","&cirscir;":"⧂","&clubs;":"♣","&clubsuit;":"♣","&colon;":":","&colone;":"≔","&coloneq;":"≔","&comma;":",","&commat;":"@","&comp;":"∁","&compfn;":"∘","&complement;":"∁","&complexes;":"ℂ","&cong;":"≅","&congdot;":"⩭","&conint;":"∮","&copf;":"𝕔","&coprod;":"∐","&copy":"©","&copy;":"©","&copysr;":"℗","&crarr;":"↵","&cross;":"✗","&cscr;":"𝒸","&csub;":"⫏","&csube;":"⫑","&csup;":"⫐","&csupe;":"⫒","&ctdot;":"⋯","&cudarrl;":"⤸","&cudarrr;":"⤵","&cuepr;":"⋞","&cuesc;":"⋟","&cularr;":"↶","&cularrp;":"⤽","&cup;":"∪","&cupbrcap;":"⩈","&cupcap;":"⩆","&cupcup;":"⩊","&cupdot;":"⊍","&cupor;":"⩅","&cups;":"∪︀","&curarr;":"↷","&curarrm;":"⤼","&curlyeqprec;":"⋞","&curlyeqsucc;":"⋟","&curlyvee;":"⋎","&curlywedge;":"⋏","&curren":"¤","&curren;":"¤","&curvearrowleft;":"↶","&curvearrowright;":"↷","&cuvee;":"⋎","&cuwed;":"⋏","&cwconint;":"∲","&cwint;":"∱","&cylcty;":"⌭","&dArr;":"⇓","&dHar;":"⥥","&dagger;":"†","&daleth;":"ℸ","&darr;":"↓","&dash;":"‐","&dashv;":"⊣","&dbkarow;":"⤏","&dblac;":"˝","&dcaron;":"ď","&dcy;":"д","&dd;":"ⅆ","&ddagger;":"‡","&ddarr;":"⇊","&ddotseq;":"⩷","&deg":"°","&deg;":"°","&delta;":"δ","&demptyv;":"⦱","&dfisht;":"⥿","&dfr;":"𝔡","&dharl;":"⇃","&dharr;":"⇂","&diam;":"⋄","&diamond;":"⋄","&diamondsuit;":"♦","&diams;":"♦","&die;":"¨","&digamma;":"ϝ","&disin;":"⋲","&div;":"÷","&divide":"÷","&divide;":"÷","&divideontimes;":"⋇","&divonx;":"⋇","&djcy;":"ђ","&dlcorn;":"⌞","&dlcrop;":"⌍","&dollar;":"$","&dopf;":"𝕕","&dot;":"˙","&doteq;":"≐","&doteqdot;":"≑","&dotminus;":"∸","&dotplus;":"∔","&dotsquare;":"⊡","&doublebarwedge;":"⌆","&downarrow;":"↓","&downdownarrows;":"⇊","&downharpoonleft;":"⇃","&downharpoonright;":"⇂","&drbkarow;":"⤐","&drcorn;":"⌟","&drcrop;":"⌌","&dscr;":"𝒹","&dscy;":"ѕ","&dsol;":"⧶","&dstrok;":"đ","&dtdot;":"⋱","&dtri;":"▿","&dtrif;":"▾","&duarr;":"⇵","&duhar;":"⥯","&dwangle;":"⦦","&dzcy;":"џ","&dzigrarr;":"⟿","&eDDot;":"⩷","&eDot;":"≑","&eacute":"é","&eacute;":"é","&easter;":"⩮","&ecaron;":"ě","&ecir;":"≖","&ecirc":"ê","&ecirc;":"ê","&ecolon;":"≕","&ecy;":"э","&edot;":"ė","&ee;":"ⅇ","&efDot;":"≒","&efr;":"𝔢","&eg;":"⪚","&egrave":"è","&egrave;":"è","&egs;":"⪖","&egsdot;":"⪘","&el;":"⪙","&elinters;":"⏧","&ell;":"ℓ","&els;":"⪕","&elsdot;":"⪗","&emacr;":"ē","&empty;":"∅","&emptyset;":"∅","&emptyv;":"∅","&emsp13;":" ","&emsp14;":" ","&emsp;":" ","&eng;":"ŋ","&ensp;":" ","&eogon;":"ę","&eopf;":"𝕖","&epar;":"⋕","&eparsl;":"⧣","&eplus;":"⩱","&epsi;":"ε","&epsilon;":"ε","&epsiv;":"ϵ","&eqcirc;":"≖","&eqcolon;":"≕","&eqsim;":"≂","&eqslantgtr;":"⪖","&eqslantless;":"⪕","&equals;":"=","&equest;":"≟","&equiv;":"≡","&equivDD;":"⩸","&eqvparsl;":"⧥","&erDot;":"≓","&erarr;":"⥱","&escr;":"ℯ","&esdot;":"≐","&esim;":"≂","&eta;":"η","&eth":"ð","&eth;":"ð","&euml":"ë","&euml;":"ë","&euro;":"€","&excl;":"!","&exist;":"∃","&expectation;":"ℰ","&exponentiale;":"ⅇ","&fallingdotseq;":"≒","&fcy;":"ф","&female;":"♀","&ffilig;":"ﬃ","&fflig;":"ﬀ","&ffllig;":"ﬄ","&ffr;":"𝔣","&filig;":"ﬁ","&fjlig;":"fj","&flat;":"♭","&fllig;":"ﬂ","&fltns;":"▱","&fnof;":"ƒ","&fopf;":"𝕗","&forall;":"∀","&fork;":"⋔","&forkv;":"⫙","&fpartint;":"⨍","&frac12":"½","&frac12;":"½","&frac13;":"⅓","&frac14":"¼","&frac14;":"¼","&frac15;":"⅕","&frac16;":"⅙","&frac18;":"⅛","&frac23;":"⅔","&frac25;":"⅖","&frac34":"¾","&frac34;":"¾","&frac35;":"⅗","&frac38;":"⅜","&frac45;":"⅘","&frac56;":"⅚","&frac58;":"⅝","&frac78;":"⅞","&frasl;":"⁄","&frown;":"⌢","&fscr;":"𝒻","&gE;":"≧","&gEl;":"⪌","&gacute;":"ǵ","&gamma;":"γ","&gammad;":"ϝ","&gap;":"⪆","&gbreve;":"ğ","&gcirc;":"ĝ","&gcy;":"г","&gdot;":"ġ","&ge;":"≥","&gel;":"⋛","&geq;":"≥","&geqq;":"≧","&geqslant;":"⩾","&ges;":"⩾","&gescc;":"⪩","&gesdot;":"⪀","&gesdoto;":"⪂","&gesdotol;":"⪄","&gesl;":"⋛︀","&gesles;":"⪔","&gfr;":"𝔤","&gg;":"≫","&ggg;":"⋙","&gimel;":"ℷ","&gjcy;":"ѓ","&gl;":"≷","&glE;":"⪒","&gla;":"⪥","&glj;":"⪤","&gnE;":"≩","&gnap;":"⪊","&gnapprox;":"⪊","&gne;":"⪈","&gneq;":"⪈","&gneqq;":"≩","&gnsim;":"⋧","&gopf;":"𝕘","&grave;":"`","&gscr;":"ℊ","&gsim;":"≳","&gsime;":"⪎","&gsiml;":"⪐","&gt":">","&gt;":">","&gtcc;":"⪧","&gtcir;":"⩺","&gtdot;":"⋗","&gtlPar;":"⦕","&gtquest;":"⩼","&gtrapprox;":"⪆","&gtrarr;":"⥸","&gtrdot;":"⋗","&gtreqless;":"⋛","&gtreqqless;":"⪌","&gtrless;":"≷","&gtrsim;":"≳","&gvertneqq;":"≩︀","&gvnE;":"≩︀","&hArr;":"⇔","&hairsp;":" ","&half;":"½","&hamilt;":"ℋ","&hardcy;":"ъ","&harr;":"↔","&harrcir;":"⥈","&harrw;":"↭","&hbar;":"ℏ","&hcirc;":"ĥ","&hearts;":"♥","&heartsuit;":"♥","&hellip;":"…","&hercon;":"⊹","&hfr;":"𝔥","&hksearow;":"⤥","&hkswarow;":"⤦","&hoarr;":"⇿","&homtht;":"∻","&hookleftarrow;":"↩","&hookrightarrow;":"↪","&hopf;":"𝕙","&horbar;":"―","&hscr;":"𝒽","&hslash;":"ℏ","&hstrok;":"ħ","&hybull;":"⁃","&hyphen;":"‐","&iacute":"í","&iacute;":"í","&ic;":"⁣","&icirc":"î","&icirc;":"î","&icy;":"и","&iecy;":"е","&iexcl":"¡","&iexcl;":"¡","&iff;":"⇔","&ifr;":"𝔦","&igrave":"ì","&igrave;":"ì","&ii;":"ⅈ","&iiiint;":"⨌","&iiint;":"∭","&iinfin;":"⧜","&iiota;":"℩","&ijlig;":"ĳ","&imacr;":"ī","&image;":"ℑ","&imagline;":"ℐ","&imagpart;":"ℑ","&imath;":"ı","&imof;":"⊷","&imped;":"Ƶ","&in;":"∈","&incare;":"℅","&infin;":"∞","&infintie;":"⧝","&inodot;":"ı","&int;":"∫","&intcal;":"⊺","&integers;":"ℤ","&intercal;":"⊺","&intlarhk;":"⨗","&intprod;":"⨼","&iocy;":"ё","&iogon;":"į","&iopf;":"𝕚","&iota;":"ι","&iprod;":"⨼","&iquest":"¿","&iquest;":"¿","&iscr;":"𝒾","&isin;":"∈","&isinE;":"⋹","&isindot;":"⋵","&isins;":"⋴","&isinsv;":"⋳","&isinv;":"∈","&it;":"⁢","&itilde;":"ĩ","&iukcy;":"і","&iuml":"ï","&iuml;":"ï","&jcirc;":"ĵ","&jcy;":"й","&jfr;":"𝔧","&jmath;":"ȷ","&jopf;":"𝕛","&jscr;":"𝒿","&jsercy;":"ј","&jukcy;":"є","&kappa;":"κ","&kappav;":"ϰ","&kcedil;":"ķ","&kcy;":"к","&kfr;":"𝔨","&kgreen;":"ĸ","&khcy;":"х","&kjcy;":"ќ","&kopf;":"𝕜","&kscr;":"𝓀","&lAarr;":"⇚","&lArr;":"⇐","&lAtail;":"⤛","&lBarr;":"⤎","&lE;":"≦","&lEg;":"⪋","&lHar;":"⥢","&lacute;":"ĺ","&laemptyv;":"⦴","&lagran;":"ℒ","&lambda;":"λ","&lang;":"⟨","&langd;":"⦑","&langle;":"⟨","&lap;":"⪅","&laquo":"«","&laquo;":"«","&larr;":"←","&larrb;":"⇤","&larrbfs;":"⤟","&larrfs;":"⤝","&larrhk;":"↩","&larrlp;":"↫","&larrpl;":"⤹","&larrsim;":"⥳","&larrtl;":"↢","&lat;":"⪫","&latail;":"⤙","&late;":"⪭","&lates;":"⪭︀","&lbarr;":"⤌","&lbbrk;":"❲","&lbrace;":"{","&lbrack;":"[","&lbrke;":"⦋","&lbrksld;":"⦏","&lbrkslu;":"⦍","&lcaron;":"ľ","&lcedil;":"ļ","&lceil;":"⌈","&lcub;":"{","&lcy;":"л","&ldca;":"⤶","&ldquo;":"“","&ldquor;":"„","&ldrdhar;":"⥧","&ldrushar;":"⥋","&ldsh;":"↲","&le;":"≤","&leftarrow;":"←","&leftarrowtail;":"↢","&leftharpoondown;":"↽","&leftharpoonup;":"↼","&leftleftarrows;":"⇇","&leftrightarrow;":"↔","&leftrightarrows;":"⇆","&leftrightharpoons;":"⇋","&leftrightsquigarrow;":"↭","&leftthreetimes;":"⋋","&leg;":"⋚","&leq;":"≤","&leqq;":"≦","&leqslant;":"⩽","&les;":"⩽","&lescc;":"⪨","&lesdot;":"⩿","&lesdoto;":"⪁","&lesdotor;":"⪃","&lesg;":"⋚︀","&lesges;":"⪓","&lessapprox;":"⪅","&lessdot;":"⋖","&lesseqgtr;":"⋚","&lesseqqgtr;":"⪋","&lessgtr;":"≶","&lesssim;":"≲","&lfisht;":"⥼","&lfloor;":"⌊","&lfr;":"𝔩","&lg;":"≶","&lgE;":"⪑","&lhard;":"↽","&lharu;":"↼","&lharul;":"⥪","&lhblk;":"▄","&ljcy;":"љ","&ll;":"≪","&llarr;":"⇇","&llcorner;":"⌞","&llhard;":"⥫","&lltri;":"◺","&lmidot;":"ŀ","&lmoust;":"⎰","&lmoustache;":"⎰","&lnE;":"≨","&lnap;":"⪉","&lnapprox;":"⪉","&lne;":"⪇","&lneq;":"⪇","&lneqq;":"≨","&lnsim;":"⋦","&loang;":"⟬","&loarr;":"⇽","&lobrk;":"⟦","&longleftarrow;":"⟵","&longleftrightarrow;":"⟷","&longmapsto;":"⟼","&longrightarrow;":"⟶","&looparrowleft;":"↫","&looparrowright;":"↬","&lopar;":"⦅","&lopf;":"𝕝","&loplus;":"⨭","&lotimes;":"⨴","&lowast;":"∗","&lowbar;":"_","&loz;":"◊","&lozenge;":"◊","&lozf;":"⧫","&lpar;":"(","&lparlt;":"⦓","&lrarr;":"⇆","&lrcorner;":"⌟","&lrhar;":"⇋","&lrhard;":"⥭","&lrm;":"‎","&lrtri;":"⊿","&lsaquo;":"‹","&lscr;":"𝓁","&lsh;":"↰","&lsim;":"≲","&lsime;":"⪍","&lsimg;":"⪏","&lsqb;":"[","&lsquo;":"‘","&lsquor;":"‚","&lstrok;":"ł","&lt":"<","&lt;":"<","&ltcc;":"⪦","&ltcir;":"⩹","&ltdot;":"⋖","&lthree;":"⋋","&ltimes;":"⋉","&ltlarr;":"⥶","&ltquest;":"⩻","&ltrPar;":"⦖","&ltri;":"◃","&ltrie;":"⊴","&ltrif;":"◂","&lurdshar;":"⥊","&luruhar;":"⥦","&lvertneqq;":"≨︀","&lvnE;":"≨︀","&mDDot;":"∺","&macr":"¯","&macr;":"¯","&male;":"♂","&malt;":"✠","&maltese;":"✠","&map;":"↦","&mapsto;":"↦","&mapstodown;":"↧","&mapstoleft;":"↤","&mapstoup;":"↥","&marker;":"▮","&mcomma;":"⨩","&mcy;":"м","&mdash;":"—","&measuredangle;":"∡","&mfr;":"𝔪","&mho;":"℧","&micro":"µ","&micro;":"µ","&mid;":"∣","&midast;":"*","&midcir;":"⫰","&middot":"·","&middot;":"·","&minus;":"−","&minusb;":"⊟","&minusd;":"∸","&minusdu;":"⨪","&mlcp;":"⫛","&mldr;":"…","&mnplus;":"∓","&models;":"⊧","&mopf;":"𝕞","&mp;":"∓","&mscr;":"𝓂","&mstpos;":"∾","&mu;":"μ","&multimap;":"⊸","&mumap;":"⊸","&nGg;":"⋙̸","&nGt;":"≫⃒","&nGtv;":"≫̸","&nLeftarrow;":"⇍","&nLeftrightarrow;":"⇎","&nLl;":"⋘̸","&nLt;":"≪⃒","&nLtv;":"≪̸","&nRightarrow;":"⇏","&nVDash;":"⊯","&nVdash;":"⊮","&nabla;":"∇","&nacute;":"ń","&nang;":"∠⃒","&nap;":"≉","&napE;":"⩰̸","&napid;":"≋̸","&napos;":"ŉ","&napprox;":"≉","&natur;":"♮","&natural;":"♮","&naturals;":"ℕ","&nbsp":" ","&nbsp;":" ","&nbump;":"≎̸","&nbumpe;":"≏̸","&ncap;":"⩃","&ncaron;":"ň","&ncedil;":"ņ","&ncong;":"≇","&ncongdot;":"⩭̸","&ncup;":"⩂","&ncy;":"н","&ndash;":"–","&ne;":"≠","&neArr;":"⇗","&nearhk;":"⤤","&nearr;":"↗","&nearrow;":"↗","&nedot;":"≐̸","&nequiv;":"≢","&nesear;":"⤨","&nesim;":"≂̸","&nexist;":"∄","&nexists;":"∄","&nfr;":"𝔫","&ngE;":"≧̸","&nge;":"≱","&ngeq;":"≱","&ngeqq;":"≧̸","&ngeqslant;":"⩾̸","&nges;":"⩾̸","&ngsim;":"≵","&ngt;":"≯","&ngtr;":"≯","&nhArr;":"⇎","&nharr;":"↮","&nhpar;":"⫲","&ni;":"∋","&nis;":"⋼","&nisd;":"⋺","&niv;":"∋","&njcy;":"њ","&nlArr;":"⇍","&nlE;":"≦̸","&nlarr;":"↚","&nldr;":"‥","&nle;":"≰","&nleftarrow;":"↚","&nleftrightarrow;":"↮","&nleq;":"≰","&nleqq;":"≦̸","&nleqslant;":"⩽̸","&nles;":"⩽̸","&nless;":"≮","&nlsim;":"≴","&nlt;":"≮","&nltri;":"⋪","&nltrie;":"⋬","&nmid;":"∤","&nopf;":"𝕟","&not":"¬","&not;":"¬","&notin;":"∉","&notinE;":"⋹̸","&notindot;":"⋵̸","&notinva;":"∉","&notinvb;":"⋷","&notinvc;":"⋶","&notni;":"∌","&notniva;":"∌","&notnivb;":"⋾","&notnivc;":"⋽","&npar;":"∦","&nparallel;":"∦","&nparsl;":"⫽⃥","&npart;":"∂̸","&npolint;":"⨔","&npr;":"⊀","&nprcue;":"⋠","&npre;":"⪯̸","&nprec;":"⊀","&npreceq;":"⪯̸","&nrArr;":"⇏","&nrarr;":"↛","&nrarrc;":"⤳̸","&nrarrw;":"↝̸","&nrightarrow;":"↛","&nrtri;":"⋫","&nrtrie;":"⋭","&nsc;":"⊁","&nsccue;":"⋡","&nsce;":"⪰̸","&nscr;":"𝓃","&nshortmid;":"∤","&nshortparallel;":"∦","&nsim;":"≁","&nsime;":"≄","&nsimeq;":"≄","&nsmid;":"∤","&nspar;":"∦","&nsqsube;":"⋢","&nsqsupe;":"⋣","&nsub;":"⊄","&nsubE;":"⫅̸","&nsube;":"⊈","&nsubset;":"⊂⃒","&nsubseteq;":"⊈","&nsubseteqq;":"⫅̸","&nsucc;":"⊁","&nsucceq;":"⪰̸","&nsup;":"⊅","&nsupE;":"⫆̸","&nsupe;":"⊉","&nsupset;":"⊃⃒","&nsupseteq;":"⊉","&nsupseteqq;":"⫆̸","&ntgl;":"≹","&ntilde":"ñ","&ntilde;":"ñ","&ntlg;":"≸","&ntriangleleft;":"⋪","&ntrianglelefteq;":"⋬","&ntriangleright;":"⋫","&ntrianglerighteq;":"⋭","&nu;":"ν","&num;":"#","&numero;":"№","&numsp;":" ","&nvDash;":"⊭","&nvHarr;":"⤄","&nvap;":"≍⃒","&nvdash;":"⊬","&nvge;":"≥⃒","&nvgt;":">⃒","&nvinfin;":"⧞","&nvlArr;":"⤂","&nvle;":"≤⃒","&nvlt;":"<⃒","&nvltrie;":"⊴⃒","&nvrArr;":"⤃","&nvrtrie;":"⊵⃒","&nvsim;":"∼⃒","&nwArr;":"⇖","&nwarhk;":"⤣","&nwarr;":"↖","&nwarrow;":"↖","&nwnear;":"⤧","&oS;":"Ⓢ","&oacute":"ó","&oacute;":"ó","&oast;":"⊛","&ocir;":"⊚","&ocirc":"ô","&ocirc;":"ô","&ocy;":"о","&odash;":"⊝","&odblac;":"ő","&odiv;":"⨸","&odot;":"⊙","&odsold;":"⦼","&oelig;":"œ","&ofcir;":"⦿","&ofr;":"𝔬","&ogon;":"˛","&ograve":"ò","&ograve;":"ò","&ogt;":"⧁","&ohbar;":"⦵","&ohm;":"Ω","&oint;":"∮","&olarr;":"↺","&olcir;":"⦾","&olcross;":"⦻","&oline;":"‾","&olt;":"⧀","&omacr;":"ō","&omega;":"ω","&omicron;":"ο","&omid;":"⦶","&ominus;":"⊖","&oopf;":"𝕠","&opar;":"⦷","&operp;":"⦹","&oplus;":"⊕","&or;":"∨","&orarr;":"↻","&ord;":"⩝","&order;":"ℴ","&orderof;":"ℴ","&ordf":"ª","&ordf;":"ª","&ordm":"º","&ordm;":"º","&origof;":"⊶","&oror;":"⩖","&orslope;":"⩗","&orv;":"⩛","&oscr;":"ℴ","&oslash":"ø","&oslash;":"ø","&osol;":"⊘","&otilde":"õ","&otilde;":"õ","&otimes;":"⊗","&otimesas;":"⨶","&ouml":"ö","&ouml;":"ö","&ovbar;":"⌽","&par;":"∥","&para":"¶","&para;":"¶","&parallel;":"∥","&parsim;":"⫳","&parsl;":"⫽","&part;":"∂","&pcy;":"п","&percnt;":"%","&period;":".","&permil;":"‰","&perp;":"⊥","&pertenk;":"‱","&pfr;":"𝔭","&phi;":"φ","&phiv;":"ϕ","&phmmat;":"ℳ","&phone;":"☎","&pi;":"π","&pitchfork;":"⋔","&piv;":"ϖ","&planck;":"ℏ","&planckh;":"ℎ","&plankv;":"ℏ","&plus;":"+","&plusacir;":"⨣","&plusb;":"⊞","&pluscir;":"⨢","&plusdo;":"∔","&plusdu;":"⨥","&pluse;":"⩲","&plusmn":"±","&plusmn;":"±","&plussim;":"⨦","&plustwo;":"⨧","&pm;":"±","&pointint;":"⨕","&popf;":"𝕡","&pound":"£","&pound;":"£","&pr;":"≺","&prE;":"⪳","&prap;":"⪷","&prcue;":"≼","&pre;":"⪯","&prec;":"≺","&precapprox;":"⪷","&preccurlyeq;":"≼","&preceq;":"⪯","&precnapprox;":"⪹","&precneqq;":"⪵","&precnsim;":"⋨","&precsim;":"≾","&prime;":"′","&primes;":"ℙ","&prnE;":"⪵","&prnap;":"⪹","&prnsim;":"⋨","&prod;":"∏","&profalar;":"⌮","&profline;":"⌒","&profsurf;":"⌓","&prop;":"∝","&propto;":"∝","&prsim;":"≾","&prurel;":"⊰","&pscr;":"𝓅","&psi;":"ψ","&puncsp;":" ","&qfr;":"𝔮","&qint;":"⨌","&qopf;":"𝕢","&qprime;":"⁗","&qscr;":"𝓆","&quaternions;":"ℍ","&quatint;":"⨖","&quest;":"?","&questeq;":"≟","&quot":'"',"&quot;":'"',"&rAarr;":"⇛","&rArr;":"⇒","&rAtail;":"⤜","&rBarr;":"⤏","&rHar;":"⥤","&race;":"∽̱","&racute;":"ŕ","&radic;":"√","&raemptyv;":"⦳","&rang;":"⟩","&rangd;":"⦒","&range;":"⦥","&rangle;":"⟩","&raquo":"»","&raquo;":"»","&rarr;":"→","&rarrap;":"⥵","&rarrb;":"⇥","&rarrbfs;":"⤠","&rarrc;":"⤳","&rarrfs;":"⤞","&rarrhk;":"↪","&rarrlp;":"↬","&rarrpl;":"⥅","&rarrsim;":"⥴","&rarrtl;":"↣","&rarrw;":"↝","&ratail;":"⤚","&ratio;":"∶","&rationals;":"ℚ","&rbarr;":"⤍","&rbbrk;":"❳","&rbrace;":"}","&rbrack;":"]","&rbrke;":"⦌","&rbrksld;":"⦎","&rbrkslu;":"⦐","&rcaron;":"ř","&rcedil;":"ŗ","&rceil;":"⌉","&rcub;":"}","&rcy;":"р","&rdca;":"⤷","&rdldhar;":"⥩","&rdquo;":"”","&rdquor;":"”","&rdsh;":"↳","&real;":"ℜ","&realine;":"ℛ","&realpart;":"ℜ","&reals;":"ℝ","&rect;":"▭","&reg":"®","&reg;":"®","&rfisht;":"⥽","&rfloor;":"⌋","&rfr;":"𝔯","&rhard;":"⇁","&rharu;":"⇀","&rharul;":"⥬","&rho;":"ρ","&rhov;":"ϱ","&rightarrow;":"→","&rightarrowtail;":"↣","&rightharpoondown;":"⇁","&rightharpoonup;":"⇀","&rightleftarrows;":"⇄","&rightleftharpoons;":"⇌","&rightrightarrows;":"⇉","&rightsquigarrow;":"↝","&rightthreetimes;":"⋌","&ring;":"˚","&risingdotseq;":"≓","&rlarr;":"⇄","&rlhar;":"⇌","&rlm;":"‏","&rmoust;":"⎱","&rmoustache;":"⎱","&rnmid;":"⫮","&roang;":"⟭","&roarr;":"⇾","&robrk;":"⟧","&ropar;":"⦆","&ropf;":"𝕣","&roplus;":"⨮","&rotimes;":"⨵","&rpar;":")","&rpargt;":"⦔","&rppolint;":"⨒","&rrarr;":"⇉","&rsaquo;":"›","&rscr;":"𝓇","&rsh;":"↱","&rsqb;":"]","&rsquo;":"’","&rsquor;":"’","&rthree;":"⋌","&rtimes;":"⋊","&rtri;":"▹","&rtrie;":"⊵","&rtrif;":"▸","&rtriltri;":"⧎","&ruluhar;":"⥨","&rx;":"℞","&sacute;":"ś","&sbquo;":"‚","&sc;":"≻","&scE;":"⪴","&scap;":"⪸","&scaron;":"š","&sccue;":"≽","&sce;":"⪰","&scedil;":"ş","&scirc;":"ŝ","&scnE;":"⪶","&scnap;":"⪺","&scnsim;":"⋩","&scpolint;":"⨓","&scsim;":"≿","&scy;":"с","&sdot;":"⋅","&sdotb;":"⊡","&sdote;":"⩦","&seArr;":"⇘","&searhk;":"⤥","&searr;":"↘","&searrow;":"↘","&sect":"§","&sect;":"§","&semi;":";","&seswar;":"⤩","&setminus;":"∖","&setmn;":"∖","&sext;":"✶","&sfr;":"𝔰","&sfrown;":"⌢","&sharp;":"♯","&shchcy;":"щ","&shcy;":"ш","&shortmid;":"∣","&shortparallel;":"∥","&shy":"­","&shy;":"­","&sigma;":"σ","&sigmaf;":"ς","&sigmav;":"ς","&sim;":"∼","&simdot;":"⩪","&sime;":"≃","&simeq;":"≃","&simg;":"⪞","&simgE;":"⪠","&siml;":"⪝","&simlE;":"⪟","&simne;":"≆","&simplus;":"⨤","&simrarr;":"⥲","&slarr;":"←","&smallsetminus;":"∖","&smashp;":"⨳","&smeparsl;":"⧤","&smid;":"∣","&smile;":"⌣","&smt;":"⪪","&smte;":"⪬","&smtes;":"⪬︀","&softcy;":"ь","&sol;":"/","&solb;":"⧄","&solbar;":"⌿","&sopf;":"𝕤","&spades;":"♠","&spadesuit;":"♠","&spar;":"∥","&sqcap;":"⊓","&sqcaps;":"⊓︀","&sqcup;":"⊔","&sqcups;":"⊔︀","&sqsub;":"⊏","&sqsube;":"⊑","&sqsubset;":"⊏","&sqsubseteq;":"⊑","&sqsup;":"⊐","&sqsupe;":"⊒","&sqsupset;":"⊐","&sqsupseteq;":"⊒","&squ;":"□","&square;":"□","&squarf;":"▪","&squf;":"▪","&srarr;":"→","&sscr;":"𝓈","&ssetmn;":"∖","&ssmile;":"⌣","&sstarf;":"⋆","&star;":"☆","&starf;":"★","&straightepsilon;":"ϵ","&straightphi;":"ϕ","&strns;":"¯","&sub;":"⊂","&subE;":"⫅","&subdot;":"⪽","&sube;":"⊆","&subedot;":"⫃","&submult;":"⫁","&subnE;":"⫋","&subne;":"⊊","&subplus;":"⪿","&subrarr;":"⥹","&subset;":"⊂","&subseteq;":"⊆","&subseteqq;":"⫅","&subsetneq;":"⊊","&subsetneqq;":"⫋","&subsim;":"⫇","&subsub;":"⫕","&subsup;":"⫓","&succ;":"≻","&succapprox;":"⪸","&succcurlyeq;":"≽","&succeq;":"⪰","&succnapprox;":"⪺","&succneqq;":"⪶","&succnsim;":"⋩","&succsim;":"≿","&sum;":"∑","&sung;":"♪","&sup1":"¹","&sup1;":"¹","&sup2":"²","&sup2;":"²","&sup3":"³","&sup3;":"³","&sup;":"⊃","&supE;":"⫆","&supdot;":"⪾","&supdsub;":"⫘","&supe;":"⊇","&supedot;":"⫄","&suphsol;":"⟉","&suphsub;":"⫗","&suplarr;":"⥻","&supmult;":"⫂","&supnE;":"⫌","&supne;":"⊋","&supplus;":"⫀","&supset;":"⊃","&supseteq;":"⊇","&supseteqq;":"⫆","&supsetneq;":"⊋","&supsetneqq;":"⫌","&supsim;":"⫈","&supsub;":"⫔","&supsup;":"⫖","&swArr;":"⇙","&swarhk;":"⤦","&swarr;":"↙","&swarrow;":"↙","&swnwar;":"⤪","&szlig":"ß","&szlig;":"ß","&target;":"⌖","&tau;":"τ","&tbrk;":"⎴","&tcaron;":"ť","&tcedil;":"ţ","&tcy;":"т","&tdot;":"⃛","&telrec;":"⌕","&tfr;":"𝔱","&there4;":"∴","&therefore;":"∴","&theta;":"θ","&thetasym;":"ϑ","&thetav;":"ϑ","&thickapprox;":"≈","&thicksim;":"∼","&thinsp;":" ","&thkap;":"≈","&thksim;":"∼","&thorn":"þ","&thorn;":"þ","&tilde;":"˜","&times":"×","&times;":"×","&timesb;":"⊠","&timesbar;":"⨱","&timesd;":"⨰","&tint;":"∭","&toea;":"⤨","&top;":"⊤","&topbot;":"⌶","&topcir;":"⫱","&topf;":"𝕥","&topfork;":"⫚","&tosa;":"⤩","&tprime;":"‴","&trade;":"™","&triangle;":"▵","&triangledown;":"▿","&triangleleft;":"◃","&trianglelefteq;":"⊴","&triangleq;":"≜","&triangleright;":"▹","&trianglerighteq;":"⊵","&tridot;":"◬","&trie;":"≜","&triminus;":"⨺","&triplus;":"⨹","&trisb;":"⧍","&tritime;":"⨻","&trpezium;":"⏢","&tscr;":"𝓉","&tscy;":"ц","&tshcy;":"ћ","&tstrok;":"ŧ","&twixt;":"≬","&twoheadleftarrow;":"↞","&twoheadrightarrow;":"↠","&uArr;":"⇑","&uHar;":"⥣","&uacute":"ú","&uacute;":"ú","&uarr;":"↑","&ubrcy;":"ў","&ubreve;":"ŭ","&ucirc":"û","&ucirc;":"û","&ucy;":"у","&udarr;":"⇅","&udblac;":"ű","&udhar;":"⥮","&ufisht;":"⥾","&ufr;":"𝔲","&ugrave":"ù","&ugrave;":"ù","&uharl;":"↿","&uharr;":"↾","&uhblk;":"▀","&ulcorn;":"⌜","&ulcorner;":"⌜","&ulcrop;":"⌏","&ultri;":"◸","&umacr;":"ū","&uml":"¨","&uml;":"¨","&uogon;":"ų","&uopf;":"𝕦","&uparrow;":"↑","&updownarrow;":"↕","&upharpoonleft;":"↿","&upharpoonright;":"↾","&uplus;":"⊎","&upsi;":"υ","&upsih;":"ϒ","&upsilon;":"υ","&upuparrows;":"⇈","&urcorn;":"⌝","&urcorner;":"⌝","&urcrop;":"⌎","&uring;":"ů","&urtri;":"◹","&uscr;":"𝓊","&utdot;":"⋰","&utilde;":"ũ","&utri;":"▵","&utrif;":"▴","&uuarr;":"⇈","&uuml":"ü","&uuml;":"ü","&uwangle;":"⦧","&vArr;":"⇕","&vBar;":"⫨","&vBarv;":"⫩","&vDash;":"⊨","&vangrt;":"⦜","&varepsilon;":"ϵ","&varkappa;":"ϰ","&varnothing;":"∅","&varphi;":"ϕ","&varpi;":"ϖ","&varpropto;":"∝","&varr;":"↕","&varrho;":"ϱ","&varsigma;":"ς","&varsubsetneq;":"⊊︀","&varsubsetneqq;":"⫋︀","&varsupsetneq;":"⊋︀","&varsupsetneqq;":"⫌︀","&vartheta;":"ϑ","&vartriangleleft;":"⊲","&vartriangleright;":"⊳","&vcy;":"в","&vdash;":"⊢","&vee;":"∨","&veebar;":"⊻","&veeeq;":"≚","&vellip;":"⋮","&verbar;":"|","&vert;":"|","&vfr;":"𝔳","&vltri;":"⊲","&vnsub;":"⊂⃒","&vnsup;":"⊃⃒","&vopf;":"𝕧","&vprop;":"∝","&vrtri;":"⊳","&vscr;":"𝓋","&vsubnE;":"⫋︀","&vsubne;":"⊊︀","&vsupnE;":"⫌︀","&vsupne;":"⊋︀","&vzigzag;":"⦚","&wcirc;":"ŵ","&wedbar;":"⩟","&wedge;":"∧","&wedgeq;":"≙","&weierp;":"℘","&wfr;":"𝔴","&wopf;":"𝕨","&wp;":"℘","&wr;":"≀","&wreath;":"≀","&wscr;":"𝓌","&xcap;":"⋂","&xcirc;":"◯","&xcup;":"⋃","&xdtri;":"▽","&xfr;":"𝔵","&xhArr;":"⟺","&xharr;":"⟷","&xi;":"ξ","&xlArr;":"⟸","&xlarr;":"⟵","&xmap;":"⟼","&xnis;":"⋻","&xodot;":"⨀","&xopf;":"𝕩","&xoplus;":"⨁","&xotime;":"⨂","&xrArr;":"⟹","&xrarr;":"⟶","&xscr;":"𝓍","&xsqcup;":"⨆","&xuplus;":"⨄","&xutri;":"△","&xvee;":"⋁","&xwedge;":"⋀","&yacute":"ý","&yacute;":"ý","&yacy;":"я","&ycirc;":"ŷ","&ycy;":"ы","&yen":"¥","&yen;":"¥","&yfr;":"𝔶","&yicy;":"ї","&yopf;":"𝕪","&yscr;":"𝓎","&yucy;":"ю","&yuml":"ÿ","&yuml;":"ÿ","&zacute;":"ź","&zcaron;":"ž","&zcy;":"з","&zdot;":"ż","&zeetrf;":"ℨ","&zeta;":"ζ","&zfr;":"𝔷","&zhcy;":"ж","&zigrarr;":"⇝","&zopf;":"𝕫","&zscr;":"𝓏","&zwj;":"‍","&zwnj;":"‌"};var Ar=new br.default.WebVTTParser(Ya),Ee=/<[^<>\n]+>/g,No=/\r\n?|\n/;function Go(e){if(!e.startsWith("&#"))return Ya[e]??e;let a=e[2].toLowerCase()==="x",t=Number.parseInt(e.slice(a?3:2,-1),a?16:10);return t>0&&t<=1114111?String.fromCodePoint(t):""}var _e=e=>e.replace(Ee,"").replace(/&(?:#\d+|#x[\da-f]+|[a-z][a-z0-9]+);/gi,Go).replace(/[\p{Cf}\p{Cc}\p{White_Space}]/gu,"").trim(),et=e=>/^\d+(?:\.\d+)?%$/.test(e)&&Number.parseFloat(e)<=100,Vo=/^((?:\d{2,6}:)?[0-5]\d:[0-5]\d\.\d{3})[ \t]+-->[ \t]+((?:\d{2,6}:)?[0-5]\d:[0-5]\d\.\d{3})(?:[ \t]+(.+?))?[ \t]*$/,Y=e=>{throw new Error(e)};function Wo(e){if(!/^[a-z]{2,8}(?:-[a-z0-9]{1,8}){0,10}$/i.test(e))return!1;try{return Intl.getCanonicalLocales(e).length===1}catch{return!1}}function Xo(e,a){let t="",r=new Set;for(let o of e.join(" ").trim().split(/[ \t]+/)){let s=o.split(":")[0],f=o.slice(s.length+1);if((!s||!f||r.has(s))&&Y("REGION 缺少取值或有重复字段"),r.add(s),s==="id")t=f;else{if(s==="width"&&et(f))continue;if(s==="lines"&&/^[1-9]\d*$/.test(f))continue;if(s==="scroll"&&f==="up")continue;if(["regionanchor","viewportanchor"].includes(s)&&f.split(",").length===2&&f.split(",").every(et))continue;Y("不支持的 REGION 字段 "+o.slice(0,80))}}(!t||a.has(t))&&Y("REGION 需要唯一的 id"),a.add(t)}function yr(e){let a=e.split(":"),t=a.pop().split(".");return+a.pop()*6e4+(+a.pop()||0)*36e5+ +t[0]*1e3+ +t[1]}function jo(e,a){let t=Vo.exec(e);if(!t)return Y("WebVTT 时间码无效，应为 00:01.000 --> 00:02.000");let r=(t[3]??"").trim(),o=r?r.split(/[ \t]+/):[],s=new Set;for(let h of o){let n=h.split(":")[0],p=h.slice(n.length+1);if((s.has(n)||!p)&&Y("定位参数重复或没有取值"),s.add(n),n==="region")a.has(p)||Y("未定义的 REGION "+p.slice(0,60));else if(n==="size"||n==="position"||n==="line"){let[l,...u]=p.split(",");(u.length>1||u.length===1&&!u[0]||n==="size"&&u.length||!(et(l)||n==="line"&&/^-?\d+$/.test(l)))&&Y("定位参数无效 "+h.slice(0,60))}}let f=o.filter(h=>!h.startsWith("region:")).map(h=>h==="align:middle"?"align:center":h),i=[t[1],"-->",t[2],...f].join(" ");return{from:yr(t[1]),to:yr(t[2]),settings:r,safe:i,legacy:o.includes("align:middle")}}function $o(e,a,t,r){let o=Ar.parse(`WEBVTT
+
+`+e+`
+`+a+`
+`);o.errors.length&&Y("WebVTT 时间、定位或正文标记无效。"+o.errors[0].message);let s=o.cues[0];(o.cues.length!==1||Math.round(s.startTime*1e3)!==t||Math.round(s.endTime*1e3)!==r||s.text!==a)&&Y("WebVTT 解析器与原始时间或正文不一致")}function Ko(e){let a="",t="",r=e;for(let o=0;o<12;o++){let s=r.match(/^<(v|c|b|i|u)(?:[. \t][^<>\n]*)?>/);if(!s)break;let f="</"+s[1]+">",i=r.slice(s[0].length),h=i.endsWith(f)&&i.indexOf(f)===i.length-f.length;if(!h&&(s[1]!=="v"||i.includes("</v>")))break;let n=h?i.slice(0,-f.length):i;if(!n.trim())break;let p=n.match(/^[ \t]*/)[0],l=n.match(/[ \t]*$/)[0],u=n.slice(p.length,n.length-l.length);if(u!==u.trim())break;a+=s[0]+p,t=l+(h?f:"")+t,r=u}return{prefix:a,suffix:t,original:r,tokens:r.match(Ee)??[]}}function Zo(e,a="字幕"){if(typeof e!="string"||new TextEncoder().encode(e).length>ra)throw new Error(a+" WebVTT 文件超过 4 MiB");return Jo(e,a)}function Jo(e,a){if(e.includes("\0"))throw new Error(a+" 文件含无效字符，请另存为 UTF-8");let t=new Set,r=new Set,o=[],s=[],f=0,i=0,h=0,n=0,p;for(let l of e.matchAll(/[^\r\n]+(?:(?:\r\n?|\n)[^\r\n]+)*/g)){let u=l[0],L=u.split(No),S=L[0];if(n++,n===1){if(l.index!==0||L.length>3||!/^\uFEFF?WEBVTT(?:[ \t].*)?$/.test(S)||S.includes("-->"))throw new Error(a+" WebVTT 需以 WEBVTT 标头及空行开始，暂不支持分段流标头");let x=!1;for(let w of L.slice(1)){if(!x&&/^Kind:[ \t]+(?:captions|subtitles)[ \t]*$/.test(w)){x=!0;continue}let v=w.match(/^Language:[ \t]+([a-zA-Z0-9-]+)[ \t]*$/);if(p||!v||!Wo(v[1]))throw new Error(a+" WebVTT 标头仅支持 Kind 和 Language，暂不支持分段流标头");p={code:v[1],start:u.lastIndexOf(w)+w.lastIndexOf(v[1])}}continue}try{if(/^NOTE(?:[ \t]|$)/.test(S)){u.includes("-->")&&Y("NOTE 内含时间箭头，请检查空行"),f++;continue}if(/^(STYLE|REGION)[ \t]*$/.test(S)&&!L[1]?.includes("-->")){(o.length||u.includes("-->"))&&Y("STYLE 和 REGION 应在首条字幕之前并用空行分隔"),S.trim()==="STYLE"?i++:Xo(L.slice(1),r);continue}o.length>=ta&&Y(`超过 ${ta} 条限制`);let x=S.includes("-->")?0:1,w=x?S:"";x&&(!w.trim()||t.has(w))&&Y("WebVTT 编号为空或重复"),w&&t.add(w);let v=L[x]||"",{from:g,to:c,settings:k,safe:y,legacy:P}=jo(v,r);P&&h++,(c<=g||g<(o.at(-1)?.from??0))&&Y("时间码倒置或没有按开始时间排序");let C=L.slice(x+1).join(`
+`);(!_e(C)||C.includes("-->"))&&Y("缺少字幕正文，或字幕之间缺少空行");let m=Te(C);m&&Y(m),$o(y,C,g,c);let I=Ko(C),A=Array.from(C.matchAll(/<v(?:\.[^\s>]+)*[ \t]+([^>\n]+)>/g),O=>O[1].trim()),T=[...u.matchAll(/\r\n?|\n/g)][x],R=l.index+T.index+T[0].length;s.push({...I,id:w,settings:k,voices:A,start:R,end:l.index+u.length,eol:T[0],rawTiming:v,validationTiming:y}),o.push({from:g,to:c,text:I.original})}catch(x){throw new Error(`${a} WebVTT 第 ${o.length+1} 条附近 · ${x.message}`)}}if(!o.length)throw new Error(a+" 没有可用的 WebVTT 字幕");return{format:"vtt",cues:o,document:{rows:s,notes:f,styles:i,regions:[...r],legacyCenter:h,language:p}}}function Pr(e,a,t=""){return/^\uFEFF?WEBVTT(?:[ \t\r\n]|$)/.test(e)||/\.vtt$/i.test(t)?Zo(e,a):{format:"srt",cues:ae(e,a)}}function Tr(e,a){if(!e)return"";if(a.includes("-->"))return"WebVTT 正文不能包含时间箭头";if(/⟦译文 \d+⟧/.test(a))return"请替换每个译文占位符";let t=a.match(Ee)??[];if(t.length!==e.tokens.length||t.some((f,i)=>f!==e.tokens[i]))return"请按新版顺序保留全部行内标记";if(a.replace(Ee,"").includes("<"))return"请将正文中的小于号写为 &lt;";if(!_e(a))return"WebVTT 标记内需要可见的译文";let r=e.original.split(Ee),o=a.split(Ee);if(r.some((f,i)=>!!f.trim()&&!o[i]?.trim()))return"请补全各段标记之间的译文";let s=Qo(e,a);if(s.length>ba)return"加上外层标记后正文超过 2,000 字符";if(r.some((f,i)=>_e(f)&&!_e(o[i])))return"标记间不能只保留空白";if(e.voices.length>1&&r.some((f,i)=>!_e(f)&&_e(o[i])))return"请把每位说话人的译文放在对应的角色标记内";if(a!==e.original){let f=Ar.parse(`WEBVTT
+
+`+e.validationTiming+`
+`+s+`
+`);if(f.errors.length||f.cues.length!==1)return"WebVTT 字符实体或行内标记无效，请检查标记及转义"}return""}function Qo(e,a){if(a===e.original)return e.prefix+e.original+e.suffix;let t=e.original.slice(0,e.original.length-e.original.trimStart().length),r=e.original.slice(e.original.trimEnd().length),o=a.trim().replace(/<[^<>\n]+>|&(?!(?:#\d+|#x[\da-f]+|[a-z][a-z0-9]+);)/gi,s=>s==="&"?"&amp;":s);return e.prefix+t+o+r+e.suffix}b();function Mr(e,a){if(a==="both")return e;if(a!=="first"&&a!=="second")throw new Error("取行设置无效");return e.map((t,r)=>{let o=t.text.split(`
+`);if(o.length!==2)throw new Error(`旧译第 ${r+1} 条并非两行，请选择保留全部行`);let s=o[a==="first"?0:1].trim();if(Te(s))throw new Error(`旧译第 ${r+1} 条所选行无效`);return{...t,text:s}})}function Dr(e,a,t){if(!t||!Number.isSafeInteger(t.source)||!Number.isSafeInteger(t.translation)||!e[t.source-1]||!a[t.translation-1])throw new Error("锚点条号超出范围");return{a:e[t.source-1].from,b:a[t.translation-1].from}}function Br(e,a,t){if(!t||!["same","offset","linear"].includes(t.mode)||!Number.isInteger(t.tolerance)||t.tolerance<0||t.tolerance>100)throw new Error("请选择校准方式，容差须为 0 到 100 毫秒的整数");if(e.length<2||a.length<2)throw new Error("可用字幕不足两条，无法验证校准结果");let r=1,o=0,s=[];if(t.mode!=="same"){let x=Dr(e,a,t.start);if(s.push(t.start),t.mode==="linear"){let w=Dr(e,a,t.end);if(w.a-x.a<5e3||w.b-x.b<5e3)throw new Error("两个锚点需前后有序，并相距至少 5 秒");if(r=(w.a-x.a)/(w.b-x.b),r<.94||r>1.06)throw new Error("两处锚点推算的速度变化超过 6%，请检查选句");s.push(t.end)}o=x.a-r*x.b}let f=a.map(x=>({from:x.from*r+o,to:x.to*r+o})),i=0,h=-1,n=0,p=[],l=[],u=new Set,L=t.tolerance+1e-5;e.forEach((x,w)=>{for(;i<f.length&&f[i].from<x.from-L;)i++;let v=null;for(let c=i;c<f.length&&f[c].from<=x.from+L;c++){if(c-i>=128)throw new Error("时间区间过密，请先在原工具中拆分重叠轨道");if(!(Math.abs(x.to-f[c].to)>L)){if(v!==null||c<=h)throw new Error(`第 ${w+1} 条有多个匹配或顺序冲突，请缩小容差`);v=c}}if(p.push(v),v===null){l.push(w);return}let g=f[v];h=v,u.add(v),n=Math.max(n,Math.abs(x.from-g.from),Math.abs(x.to-g.to))});for(let x of s)if(p[x.source-1]!==x.translation-1)throw new Error("锚点的起止时间不能同时对齐，请检查条号或容差");if(u.size<2||u.size/Math.max(e.length,a.length)<.8)throw new Error(`仅 ${u.size} 对起止时间吻合。覆盖不足 80%，请重新选择锚点或先校时。`);let S=a.flatMap((x,w)=>u.has(w)?[]:[w]);return{scale:r,offset:o,residual:n,mapping:p,unmatched:l,extra:S}}b();b();var eu={overlap:"时间重叠",minMs:"时长过短",maxCps:"阅读过快",maxLines:"行数过多",maxWidth:"单行过长",numbers:"数字变化",glossary:"术语待核",unchanged:"改词沿用旧译"},qr=Object.freeze({overlap:!0,minMs:800,maxCps:15,maxLines:2,maxWidth:0,numbers:!0,unchanged:!0,glossary:""});var Vl=Object.keys(eu);var Wl=typeof Intl.Segmenter=="function"?new Intl.Segmenter("und",{granularity:"grapheme"}):void 0;function Rr(e,a=!1,t={line:"both"}){let r=e.map((y,P)=>Pr(y.raw,["旧原文","旧译文","新原文"][P],y.name)),o=r.map(y=>y.format),[s,f,i]=r.map(y=>y.cues),[h,n,p]=r.map(y=>y.document);if(!t||!["first","second","both"].includes(t.line))throw new Error("导入设置无效");if(t.line!=="both"&&n?.rows.some(y=>y.voices.length>1||y.tokens.length))throw new Error("旧译含行内标记或多位说话人，不能直接抽取单行");let l=Mr(f,t.line),u=t.calibration?Br(s,l,t.calibration):void 0,L=a||!!u||new Set(o).size>1,S=u?s.map((y,P)=>{let C=u.mapping[P];return{...y,text:C===null?"":l[C].text}}):l;if(s.length!==S.length)throw new Error(`旧原文 ${s.length} 条，旧译文 ${S.length} 条。请使用条数和时间码一致的旧版文件。`);let x=new Set;if(s.forEach(({from:y,to:P},C)=>{let m=S[C];if(m.from!==y||m.to!==P)throw new Error(`旧版第 ${C+1} 条时间码不一致。原文 ${ie(y)} – ${ie(P)}，译文 ${ie(m.from)} – ${ie(m.to)}。请先校准旧译。`);let I=y+"/"+P;if(x.has(I))throw new Error(`旧版第 ${C+1} 条时间码与前面完全重复，无法唯一对应旧译。`);x.add(I)}),s.every((y,P)=>y.text===S[P].text))throw new Error("旧原文与旧译文的正文完全相同，请核对是否选错文件。");let w=wr(s,i),v=new Set(w.flatMap(y=>y.old)),g=s.flatMap((y,P)=>v.has(P)?[]:[P]),c=w.map((y,P)=>{let C=p?.rows[P];if(C?.tokens.length)return"请核对行内标记和说话人，按原顺序保留标记";let m=y.old[0];if(m===void 0||!o.includes("vtt"))return"";let I=h?.rows[m],A=u?u.mapping[m]:m,M=A===null?void 0:n?.rows[A],T=R=>JSON.stringify(R?.voices??[]);return T(I)!==T(C)||T(I)!==T(M)?"新旧说话人标注不同，请核对角色与语气":I?.tokens.length||M?.tokens.length?"旧译或旧原文含行内标记，请核对格式":Tr(C,S[m].text)}),k=w.map((y,P)=>y.kind==="exact"?{text:S[y.old[0]].text,status:L||c[P]?"pending":"auto"}:{text:"",status:"pending"});return{files:e,old:s,translations:S,next:i,matches:w,unused:g,decisions:k,options:t,mapping:u,reviewAll:L,originalTranslations:l,quality:{...qr},formats:o,vtt:p,oldVtt:h,formatReview:c}}b();function Aa(e){let a=new Map,t=[];for(let[r,o]of e.entries())for(let s of["A","B"]){let f=`项目 ${r+1}${s}`,i=ae(o[s][2]).map(({text:n})=>{let p=n.normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{Cf}]/gu,"");return p?(a.has(p)||a.set(p,a.size+1),a.get(p)):0}),h=new Map;for(let n=0;n+2<i.length;n++){let p=i[n],l=i[n+1],u=i[n+2];if(!p||!l||!u||p===l&&l===u)continue;let L=p+"/"+l+"/"+u;h.has(L)||h.set(L,n)}for(let n of t){let p=Math.min(n.size,i.length),l=Math.max(3,Math.ceil(p/4)),u=new Set,L=new Set,S="";for(let[x,w]of h){let v=n.windows.get(x);if(v!==void 0){S||(S=`${n.label} 第 ${v+1} 条与${f} 第 ${w+1} 条起有连续重复`);for(let g=0;g<3;g++)u.add(v+g),L.add(w+g);if(Math.min(u.size,L.size)>=l)return S+`，共同片段覆盖短稿至少 ${l} 条。请更换素材，避免记忆影响计时。`}}}t.push({label:f,size:i.length,windows:h})}return""}var _r="cuepair/1",sa="0.6.0",Er=["0.5.0","0.4.0","0.3.0","0.2.0"],Oe=["课程","访谈","短片"],Fr=["usual","cuepatch"],at=["漏译","误译","术语或数字","时轴或格式"];function B(e,a){if(!e)throw new Error(a)}function $(e,a,t){return typeof e=="number"&&Number.isSafeInteger(e)&&e>=a&&e<=t}var tt=()=>crypto.randomUUID().replaceAll("-","");async function pe(e){let a=new TextEncoder().encode(JSON.stringify(e)),t=await crypto.subtle.digest("SHA-256",a);return Array.from(new Uint8Array(t),r=>r.toString(16).padStart(2,"0")).join("")}var rt=e=>e.map((a,t)=>({name:["1-old.srt","2-translation.srt","3-new.srt"][t],raw:a}));function au(e){return e.normalize("NFC").replace(/\s+/g,"").toLowerCase()}async function oa(e){B(Array.isArray(e)&&e.length===3&&e.every(r=>typeof r=="string"),"片段必须有三份 SRT");let a=Rr(rt(e));B(!a.formats.includes("vtt"),"本轮计时实验只接受 SRT");let t=a.next.map(r=>au(r.text));return{id:await pe(t),bundle:await pe(e),count:a.next.length,characters:t.reduce((r,o)=>r+Array.from(o).length,0),touched:a.matches.filter(r=>r.kind!=="exact").length,track:await pe(a.next)}}function Pa(e,a){let t=(r,o)=>Math.min(r,o)/Math.max(r,o,1);return e.id===a.id?"两个片段的新版原文相同":t(e.count,a.count)<.8?"两个片段的条数相差过大":t(e.characters,a.characters)<.75?"两个片段的正文长度相差过大":Math.abs(e.touched/e.count-a.touched/a.count)>.1+1e-9?"两段待核比例相差超过 10 个百分点":""}async function la(e,a,t=!1,r=tt()){B($(a,1,20)&&$(e.length,1,30),"项目或参与者数量无效");let o=[];for(let{A:i,B:h,genre:n}of e){B(Oe.includes(n),"项目类别无效");let[p,l]=await Promise.all([oa(i),oa(h)]),u=Pa(p,l);B(!u,u),o.push({A:p,B:l,genre:n})}let s={format:_r,version:sa,participants:a,practice:t,nonce:r,projects:o},f={...s,id:await pe(s)};if(await Ta(f),!t){let i=Aa(e);B(!i,i)}return{plan:f,pairs:e}}async function Ta(e){B(e?.format===_r&&[sa,...Er].includes(e.version),"实验版本不符");let{format:a,version:t,participants:r,practice:o,nonce:s,projects:f,id:i}=e;B($(r,1,20)&&typeof o=="boolean"&&typeof s=="string"&&/^[0-9a-f]{32}$/.test(s),"实验编号或参与者数无效"),B(Array.isArray(f)&&$(f.length,1,30),"实验项目数无效"),B(i===await pe({format:a,version:t,participants:r,practice:o,nonce:s,projects:f}),"方案内容与登记编号不一致");let h=new Set;for(let n of f){B(n&&Oe.includes(n.genre),"项目类别不符");for(let l of[n.A,n.B])B(l&&/^[0-9a-f]{64}$/.test(l.id)&&/^[0-9a-f]{64}$/.test(l.track)&&/^[0-9a-f]{64}$/.test(l.bundle)&&$(l.count,1,12e3)&&$(l.characters,1,24e6)&&$(l.touched,0,l.count),"片段指标不完整"),B(!h.has(l.id),"发现重复片段，请使用不同内容"),h.add(l.id);let p=Pa(n.A,n.B);B(!p,p)}}async function Or(e){await Ta(e.plan),B(e.plan.version===sa,"请用与登记方案相同版本的工作台和计时工具执行实验。已完成的旧版数据仍可在汇总页读取。");let a=await la(e.pairs,e.plan.participants,e.plan.practice,e.plan.nonce);return B(a.plan.id===e.plan.id,"素材与方案不一致"),a}function da(e,a,t,r){B($(a,1,e.participants)&&$(t,1,e.projects.length)&&[1,2].includes(r),"任务编号无效");let o=parseInt(e.nonce.slice(0,2),16),s=(o+a+t+r-1)%2;if(!Er.includes(e.version)){let i=((o>>1)+Math.floor((a-1)/2)+Math.floor((t-1)/2)+r-1)%2;return{person:a,project:t,round:r,method:Fr[s],clip:i===0?"A":"B"}}let f=((o>>1)+a+Math.floor((t-1)/2))%2;return{person:a,project:t,round:r,method:Fr[s],clip:s===f?"A":"B"}}function tu(e,a){let t=ae(e,"提交的译文");return B(t.length===a.length,"成品条数与新版不一致，计时继续"),B(!t.every((r,o)=>r.text===a[o].text),"成品与新版原文完全一致，请核对文件"),t.forEach((r,o)=>B(r.from===a[o].from&&r.to===a[o].to,`第 ${o+1} 条时间码不一致，请修正后再交付`)),Fe(t)}async function fa(e,a,t){B(typeof e=="string"&&/^[0-9a-f]{32}$/.test(e),"盲审编号无效");let r=ae(a);return{type:"blind",key:e,source:Fe(r),target:tu(t,r)}}async function Ur(e,a,t){B($(a,1,999),"审校编号无效");let{source:r,target:o,key:s}=await fa(e.key,e.source,e.target),f=ae(r);return ot(t,f.length),{type:"review",key:s,reviewer:a,inspected:f.length,output:await pe(o),track:await pe(f),issues:t}}function ot(e,a){B(Array.isArray(e)&&e.length<=a,"质检条数无效");let t=new Set;for(let r of e)B(r&&$(r.row,1,a)&&at.includes(r.kind)&&typeof r.critical=="boolean"&&!t.has(r.row),"质检标记重复或越界"),t.add(r.row)}var ua=class{origin=0;wall=0;pausedAt=null;excluded=0;pauses=0;running=!1;start(a=performance.now(),t=Date.now()){B(!this.running,"计时已开始"),this.origin=a,this.wall=t,this.running=!0}pause(a=performance.now()){B(this.running&&this.pausedAt===null,"无法暂停"),this.pauses++,this.pausedAt=a}resume(a=performance.now()){B(this.running&&this.pausedAt!==null,"计时没有暂停"),this.excluded+=a-this.pausedAt,this.pausedAt=null}sample(a=performance.now(),t=Date.now()){B(this.running,"尚未开始");let r=Math.round(a-this.origin),o=Math.round((this.pausedAt??a)-this.origin-this.excluded);return{elapsedMs:r,activeMs:o,pauses:this.pauses,driftMs:Math.round(Math.abs(t-this.wall-r))}}};b();b();var Q=Uint8Array,te=Uint16Array,nt=Int32Array,it=new Q([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),ct=new Q([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),Hr=new Q([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),Xr=function(e,a){for(var t=new te(31),r=0;r<31;++r)t[r]=a+=1<<e[r-1];for(var o=new nt(t[30]),r=1;r<30;++r)for(var s=t[r];s<t[r+1];++s)o[s]=s-t[r]<<5|r;return{b:t,r:o}},jr=Xr(it,2),ru=jr.b,st=jr.r;ru[28]=258,st[258]=28;var $r=Xr(ct,0),id=$r.b,zr=$r.r,lt=new te(32768);for(U=0;U<32768;++U)me=(U&43690)>>1|(U&21845)<<1,me=(me&52428)>>2|(me&13107)<<2,me=(me&61680)>>4|(me&3855)<<4,lt[U]=((me&65280)>>8|(me&255)<<8)>>1;var me,U,ca=(function(e,a,t){for(var r=e.length,o=0,s=new te(a);o<r;++o)e[o]&&++s[e[o]-1];var f=new te(a);for(o=1;o<a;++o)f[o]=f[o-1]+s[o-1]<<1;var i;if(t){i=new te(1<<a);var h=15-a;for(o=0;o<r;++o)if(e[o])for(var n=o<<4|e[o],p=a-e[o],l=f[e[o]-1]++<<p,u=l|(1<<p)-1;l<=u;++l)i[lt[l]>>h]=n}else for(i=new te(r),o=0;o<r;++o)e[o]&&(i[o]=lt[f[e[o]-1]++]>>15-e[o]);return i}),De=new Q(288);for(U=0;U<144;++U)De[U]=8;var U;for(U=144;U<256;++U)De[U]=9;var U;for(U=256;U<280;++U)De[U]=7;var U;for(U=280;U<288;++U)De[U]=8;var U,Da=new Q(32);for(U=0;U<32;++U)Da[U]=5;var U,ou=ca(De,9,0);var uu=ca(Da,5,0);var Kr=function(e){return(e+7)/8|0},Zr=function(e,a,t){return(a==null||a<0)&&(a=0),(t==null||t>e.length)&&(t=e.length),new Q(e.subarray(a,t))};var su=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],Ba=function(e,a,t){var r=new Error(a||su[e]);if(r.code=e,Error.captureStackTrace&&Error.captureStackTrace(r,Ba),!t)throw r;return r};var Le=function(e,a,t){t<<=a&7;var r=a/8|0;e[r]|=t,e[r+1]|=t>>8},na=function(e,a,t){t<<=a&7;var r=a/8|0;e[r]|=t,e[r+1]|=t>>8,e[r+2]|=t>>16},ut=function(e,a){for(var t=[],r=0;r<e.length;++r)e[r]&&t.push({s:r,f:e[r]});var o=t.length,s=t.slice();if(!o)return{t:Qr,l:0};if(o==1){var f=new Q(t[0].s+1);return f[t[0].s]=1,{t:f,l:1}}t.sort(function(y,P){return y.f-P.f}),t.push({s:-1,f:25001});var i=t[0],h=t[1],n=0,p=1,l=2;for(t[0]={s:-1,f:i.f+h.f,l:i,r:h};p!=o-1;)i=t[t[n].f<t[l].f?n++:l++],h=t[n!=p&&t[n].f<t[l].f?n++:l++],t[p++]={s:-1,f:i.f+h.f,l:i,r:h};for(var u=s[0].s,r=1;r<o;++r)s[r].s>u&&(u=s[r].s);var L=new te(u+1),S=dt(t[p-1],L,0);if(S>a){var r=0,x=0,w=S-a,v=1<<w;for(s.sort(function(P,C){return L[C.s]-L[P.s]||P.f-C.f});r<o;++r){var g=s[r].s;if(L[g]>a)x+=v-(1<<S-L[g]),L[g]=a;else break}for(x>>=w;x>0;){var c=s[r].s;L[c]<a?x-=1<<a-L[c]++-1:++r}for(;r>=0&&x;--r){var k=s[r].s;L[k]==a&&(--L[k],++x)}S=a}return{t:new Q(L),l:S}},dt=function(e,a,t){return e.s==-1?Math.max(dt(e.l,a,t+1),dt(e.r,a,t+1)):a[e.s]=t},Nr=function(e){for(var a=e.length;a&&!e[--a];);for(var t=new te(++a),r=0,o=e[0],s=1,f=function(h){t[r++]=h},i=1;i<=a;++i)if(e[i]==o&&i!=a)++s;else{if(!o&&s>2){for(;s>138;s-=138)f(32754);s>2&&(f(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(f(o),--s;s>6;s-=6)f(8304);s>2&&(f(s-3<<5|8208),s=0)}for(;s--;)f(o);s=1,o=e[i]}return{c:t.subarray(0,r),n:a}},ia=function(e,a){for(var t=0,r=0;r<a.length;++r)t+=e[r]*a[r];return t},Jr=function(e,a,t){var r=t.length,o=Kr(a+2);e[o]=r&255,e[o+1]=r>>8,e[o+2]=e[o]^255,e[o+3]=e[o+1]^255;for(var s=0;s<r;++s)e[o+s+4]=t[s];return(o+4+r)*8},Gr=function(e,a,t,r,o,s,f,i,h,n,p){Le(a,p++,t),++o[256];for(var l=ut(o,15),u=l.t,L=l.l,S=ut(s,15),x=S.t,w=S.l,v=Nr(u),g=v.c,c=v.n,k=Nr(x),y=k.c,P=k.n,C=new te(19),m=0;m<g.length;++m)++C[g[m]&31];for(var m=0;m<y.length;++m)++C[y[m]&31];for(var I=ut(C,7),A=I.t,M=I.l,T=19;T>4&&!A[Hr[T-1]];--T);var R=n+5<<3,O=ia(o,De)+ia(s,Da)+f,F=ia(o,u)+ia(s,x)+f+14+3*T+ia(C,A)+2*C[16]+3*C[17]+7*C[18];if(h>=0&&R<=O&&R<=F)return Jr(a,p,e.subarray(h,h+n));var G,V,K,de;if(Le(a,p,1+(F<O)),p+=2,F<O){G=ca(u,L,0),V=u,K=ca(x,w,0),de=x;var Ge=ca(A,M,0);Le(a,p,c-257),Le(a,p+5,P-1),Le(a,p+10,T-4),p+=14;for(var m=0;m<T;++m)Le(a,p+3*m,A[Hr[m]]);p+=3*T;for(var re=[g,y],ke=0;ke<2;++ke)for(var he=re[ke],m=0;m<he.length;++m){var oe=he[m]&31;Le(a,p,Ge[oe]),p+=A[oe],oe>15&&(Le(a,p,he[m]>>5&127),p+=he[m]>>12)}}else G=ou,V=De,K=uu,de=Da;for(var m=0;m<i;++m){var D=r[m];if(D>255){var oe=D>>18&31;na(a,p,G[oe+257]),p+=V[oe+257],oe>7&&(Le(a,p,D>>23&31),p+=it[oe]);var N=D&31;na(a,p,K[N]),p+=de[N],N>3&&(na(a,p,D>>5&8191),p+=ct[N])}else na(a,p,G[D]),p+=V[D]}return na(a,p,G[256]),p+V[256]},lu=new nt([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),Qr=new Q(0),du=function(e,a,t,r,o,s){var f=s.z||e.length,i=new Q(r+f+5*(1+Math.ceil(f/7e3))+o),h=i.subarray(r,i.length-o),n=s.l,p=(s.r||0)&7;if(a){p&&(h[0]=s.r>>3);for(var l=lu[a-1],u=l>>13,L=l&8191,S=(1<<t)-1,x=s.p||new te(32768),w=s.h||new te(S+1),v=Math.ceil(t/3),g=2*v,c=function(Ea){return(e[Ea]^e[Ea+1]<<v^e[Ea+2]<<g)&S},k=new nt(25e3),y=new te(288),P=new te(32),C=0,m=0,I=s.i||0,A=0,M=s.w||0,T=0;I+2<f;++I){var R=c(I),O=I&32767,F=w[R];if(x[O]=F,w[R]=O,M<=I){var G=f-I;if((C>7e3||A>24576)&&(G>423||!n)){p=Gr(e,h,0,k,y,P,m,A,T,I-T,p),A=C=m=0,T=I;for(var V=0;V<286;++V)y[V]=0;for(var V=0;V<30;++V)P[V]=0}var K=2,de=0,Ge=L,re=O-F&32767;if(G>2&&R==c(I-re))for(var ke=Math.min(u,G)-1,he=Math.min(32767,I),oe=Math.min(258,G);re<=he&&--Ge&&O!=F;){if(e[I+K]==e[I+K-re]){for(var D=0;D<oe&&e[I+D]==e[I+D-re];++D);if(D>K){if(K=D,de=re,D>ke)break;for(var N=Math.min(re,D-2),fe=0,V=0;V<N;++V){var xe=I-re+V&32767,se=x[xe],ge=xe-se&32767;ge>fe&&(fe=ge,F=xe)}}}O=F,F=x[O],re+=O-F&32767}if(de){k[A++]=268435456|st[K]<<18|zr[de];var ma=st[K]&31,pt=zr[de]&31;m+=it[ma]+ct[pt],++y[257+ma],++P[pt],M=I+K,++C}else k[A++]=e[I],++y[e[I]]}}for(I=Math.max(I,M);I<f;++I)k[A++]=e[I],++y[e[I]];p=Gr(e,h,n,k,y,P,m,A,T,I-T,p),n||(s.r=p&7|h[p/8|0]<<3,p-=7,s.h=w,s.p=x,s.i=I,s.w=M)}else{for(var I=s.w||0;I<f+n;I+=65535){var _a=I+65535;_a>=f&&(h[p/8|0]=n,_a=f),p=Jr(h,p+1,e.subarray(I,_a))}s.i=f}return Zr(i,0,r+Kr(p)+o)},fu=(function(){for(var e=new Int32Array(256),a=0;a<256;++a){for(var t=a,r=9;--r;)t=(t&1&&-306674912)^t>>>1;e[a]=t}return e})(),nu=function(){var e=-1;return{p:function(a){for(var t=e,r=0;r<a.length;++r)t=fu[t&255^a[r]]^t>>>8;e=t},d:function(){return~e}}};var iu=function(e,a,t,r,o){if(!o&&(o={l:1},a.dictionary)){var s=a.dictionary.subarray(-32768),f=new Q(s.length+e.length);f.set(s),f.set(e,s.length),e=f,o.w=s.length}return du(e,a.level==null?6:a.level,a.mem==null?o.l?Math.ceil(Math.max(8,Math.min(13,Math.log(e.length)))*1.5):20:12+a.mem,t,r,o)},Yr=function(e,a){var t={};for(var r in e)t[r]=e[r];for(var r in a)t[r]=a[r];return t};var J=function(e,a,t){for(;t;++a)e[a]=t,t>>>=8};function cu(e,a){return iu(e,a||{},0,0)}var eo=function(e,a,t,r){for(var o in e){var s=e[o],f=a+o,i=r;Array.isArray(s)&&(i=Yr(r,s[1]),s=s[0]),s instanceof Q?t[f]=[s,i]:(t[f+="/"]=[new Q(0),i],eo(s,f,t,r))}},Vr=typeof TextEncoder<"u"&&new TextEncoder,pu=typeof TextDecoder<"u"&&new TextDecoder,mu=0;try{pu.decode(Qr,{stream:!0}),mu=1}catch{}function Ma(e,a){if(a){for(var t=new Q(e.length),r=0;r<e.length;++r)t[r]=e.charCodeAt(r);return t}if(Vr)return Vr.encode(e);for(var o=e.length,s=new Q(e.length+(e.length>>1)),f=0,i=function(p){s[f++]=p},r=0;r<o;++r){if(f+5>s.length){var h=new Q(f+8+(o-r<<1));h.set(s),s=h}var n=e.charCodeAt(r);n<128||a?i(n):n<2048?(i(192|n>>6),i(128|n&63)):n>55295&&n<57344?(n=65536+(n&1047552)|e.charCodeAt(++r)&1023,i(240|n>>18),i(128|n>>12&63),i(128|n>>6&63),i(128|n&63)):(i(224|n>>12),i(128|n>>6&63),i(128|n&63))}return Zr(s,0,f)}var ft=function(e){var a=0;if(e)for(var t in e){var r=e[t].length;r>65535&&Ba(9),a+=r+4}return a},Wr=function(e,a,t,r,o,s,f,i){var h=r.length,n=t.extra,p=i&&i.length,l=ft(n);J(e,a,f!=null?33639248:67324752),a+=4,f!=null&&(e[a++]=20,e[a++]=t.os),e[a]=20,a+=2,e[a++]=t.flag<<1|(s<0&&8),e[a++]=o&&8,e[a++]=t.compression&255,e[a++]=t.compression>>8;var u=new Date(t.mtime==null?Date.now():t.mtime),L=u.getFullYear()-1980;if((L<0||L>119)&&Ba(10),J(e,a,L<<25|u.getMonth()+1<<21|u.getDate()<<16|u.getHours()<<11|u.getMinutes()<<5|u.getSeconds()>>1),a+=4,s!=-1&&(J(e,a,t.crc),J(e,a+4,s<0?-s-2:s),J(e,a+8,t.size)),J(e,a+12,h),J(e,a+14,l),a+=16,f!=null&&(J(e,a,p),J(e,a+6,t.attrs),J(e,a+10,f),a+=14),e.set(r,a),a+=h,l)for(var S in n){var x=n[S],w=x.length;J(e,a,+S),J(e,a+2,w),e.set(x,a+4),a+=4+w}return p&&(e.set(i,a),a+=p),a},Lu=function(e,a,t,r,o){J(e,a,101010256),J(e,a+8,t),J(e,a+10,t),J(e,a+12,r),J(e,a+16,o)};function ao(e,a){a||(a={});var t={},r=[];eo(e,"",t,a);var o=0,s=0;for(var f in t){var i=t[f],h=i[0],n=i[1],p=n.level==0?0:8,l=Ma(f),u=l.length,L=n.comment,S=L&&Ma(L),x=S&&S.length,w=ft(n.extra);u>65535&&Ba(11);var v=p?cu(h,n):h,g=v.length,c=nu();c.p(h),r.push(Yr(n,{size:h.length,crc:c.d(),c:v,f:l,m:S,u:u!=f.length||S&&L.length!=x,o,compression:p})),o+=30+u+w+g,s+=76+2*(u+w)+(x||0)+g}for(var k=new Q(s+22),y=o,P=s-o,C=0;C<r.length;++C){var l=r[C];Wr(k,l.o,l,l.f,l.u,l.c.length);var m=30+l.f.length+ft(l.extra);k.set(l.c,l.o+m),Wr(k,o,l,l.f,l.u,l.c.length,l.o,l.m),o+=16+m+(l.m?l.m.length:0)}return Lu(k,o,r.length,P,y),k}var Me=e=>e===null?"—":(e*100).toFixed(1)+"%",Ue=e=>e!==null&&Me(e)==="25.0%"&&e+Number.EPSILON<.25?"<25.0%":Me(e),ee=e=>String(e).padStart(2,"0"),He={usual:"常用工具",cuepatch:"译轨"},qa=(e,a)=>Lr(e+".json",JSON.stringify(a,null,2));async function ze(e,a=8*1024*1024){let t=await Re(e,a);try{return JSON.parse(t)}catch{throw new Error("JSON 无法读取，请选择本工具下载的原始文件")}}function pa(e,a){let t=Object.fromEntries(Object.entries(a).map(([s,f])=>[s,Ma(f)])),r=ao(t,{level:4}),o=document.createElement("a");o.href=URL.createObjectURL(new Blob([new Uint8Array(r)],{type:"application/zip"})),o.download=e+".zip",document.body.appendChild(o),o.click(),o.remove(),setTimeout(()=>URL.revokeObjectURL(o.href),3e4)}function Ra(e,a=!1){let t={};if(e.pairs.forEach((r,o)=>{for(let s of["A","B"])for(let f of rt(r[s]))t[`${ee(o+1)}/${s}/${f.name}`]=f.raw}),a){let r=JSON.stringify(e);B(new TextEncoder().encode(r).length<=64*1024*1024,"实验包超过 64 MiB，请减少单个片段长度"),t["plan.json"]=JSON.stringify(e.plan,null,2),t["tasks.cuepack.json"]=r}return t}function to(e,a){let t={};for(let r of e)t[`timing/${r.key}.time.json`]=JSON.stringify(r,null,2);for(let r of a)t[`blind/${r.key}.blind.json`]=JSON.stringify(r);return t}function Fa(e){let a=Math.max(0,Math.floor(e/1e3));return[Math.floor(a/3600),Math.floor(a/60)%60,a%60].map(ee).join(":")}b();var hu=[["Stay behind the yellow line.","请站在黄线后面。"],["The morning train is almost here.","早班火车快到了。"],["It stops here for six minutes.","它会在这里停六分钟。","It stops here for nine minutes."],["The windows are covered in mist.","车窗上满是雾气。"],["I save a seat for my brother.","我给弟弟留了个座位。"],["He prefers the window.","他喜欢靠窗坐。","He brought a map of the valley."],["We pass three stone bridges.","我们经过三座石桥。"],["The river disappears behind us.","河流消失在身后。"],["At the next bend, we slow down.","到了下个弯道，我们慢了下来。"],["The conductor checks our tickets.","列车员检查了我们的车票。"],["She smiles and says good morning.","她笑着道了声早安。"],["The hills are turning gold.","山丘正染上一层金色。"]],xu=[["Keep clear of the wooden ramp.","请远离木跳板。"],["The last ferry leaves at sunset.","末班渡轮日落时出发。"],["We carry our bags on deck.","我们把包带上甲板。"],["The crossing takes twenty minutes.","渡河需要二十分钟。","The crossing takes thirty minutes."],["I wave to my sister on the pier.","我朝码头上的姐姐挥手。"],["There is a gull on the railing.","栏杆上站着一只海鸥。"],["The air smells like salt.","空气里有股咸味。","A sailor rolls up a blue rope."],["The engine hums beneath us.","脚下的引擎嗡嗡作响。"],["A bell rings in the distance.","远处传来钟声。"],["We turn at the end of the bay.","我们在海湾尽头转向。"],["The first lights come on.","第一批灯亮了。"],["The harbor fades into the dark.","港口消失在夜色中。"]];function ro(e){let a=t=>Fe(e.map((r,o)=>{let s=4100*o+(t===2?2330:640);return{text:r[t]||r[0],from:s,to:s+3540}}));return[a(0),a(1),a(2)]}function oo(){return la([{genre:"短片",A:ro(hu),B:ro(xu)}],1,!0,"00000000000000000000000000000000")}b();var gu=0;function d(e,a,t,r,o,s){a||(a={});var f,i,h=a;if("ref"in h)for(i in h={},a)i=="ref"?f=a[i]:h[i]=a[i];var n={type:e,props:h,key:t,ref:f,__k:null,__:null,__b:0,__e:null,__c:null,constructor:void 0,__v:--gu,__i:-1,__u:0,__source:o,__self:s};if(typeof e=="function"&&(f=e.defaultProps))for(i in f)h[i]===void 0&&(h[i]=f[i]);return z.vnode&&z.vnode(n),n}function uo({lock:e}){let[a,t]=E(null),[r,o]=E(""),[s,f]=E(1),[i,h]=E(1),[n,p]=E("ready"),[l,u]=E(0),[L,S]=E(!1),[x,w]=E([]),[v,g]=E([]),[c,k]=E(""),[y,P]=E(""),[C,m]=E(!1),[I,A]=E(!1),M=Ka(0),T=Ka(new ua),R=a?.plan,O=x.length===0?1:2,F=R&&da(R,s,i,O),G=n==="active"||n==="paused";Xe(()=>{oo().then(t).catch(D=>o(D.message))},[]),Xe(()=>{if(n!=="active")return;let D=setInterval(()=>u(T.current.sample().activeMs),200);return()=>clearInterval(D)},[n]);function V(D){t(D),o(""),S(!1),h(1),f(1),p("ready"),A(!1),w([]),g([]),u(0),k(""),P(""),e(!1)}async function K(D){if(D){m(!0);try{V(await Or(await ze(D,64*1024*1024)))}catch(N){o(N.message)}finally{m(!1)}}}function de(){u(0),M.current=0,o(""),p("active"),T.current=new ua,T.current.start(),e(!0)}function Ge(){n==="paused"?(T.current.resume(),p("active")):(T.current.pause(),p("paused"),u(T.current.sample().activeMs))}async function re(D){if(!D||C||n!=="active"||!F||!a)return;M.current++;let N=T.current.sample();m(!0);try{let fe=a.pairs[i-1][F.clip][2],xe=tt(),se=await fa(xe,fe,await Re(D,4*1024*1024)),ge=await pe(se.target),ma={type:"timing",key:xe,study:a.plan.id,output:ge,...F,...N,lookups:null,corrected:null,attempts:M.current};w([...x,ma]),g([...v,se]),u(N.activeMs),p("round"),o("")}catch(fe){o(fe.message+"。修正后再次提交，计时仍在继续。")}finally{m(!1)}}function ke(){try{let D=x.length-1,N=(se,ge)=>se.trim()?(B(/^\d+$/.test(se)&&Number(se)<=ge,"次数有误，请输入范围内的整数或留空"),Number(se)):null,fe=x[D],xe={...fe,lookups:N(c,1e5),corrected:fe.method==="cuepatch"?N(y,R.projects[i-1][fe.clip].count):null};w(x.map((se,ge)=>ge===D?xe:se)),k(""),P(""),p(x.length===2?"done":"ready"),u(0),o("")}catch(D){o(D.message)}}function he(){R&&(pa((R.practice?"practice-":"")+`P${ee(s)}-${ee(i)}`,{...to(x,v),...R.practice?{"plan.json":JSON.stringify(R)}:{}}),A(!0),e(!1))}let oe=n==="done";return!a||!R||!F?d("section",{children:r||"读取本地练习中…"}):d(X,{children:[d("header",{class:"study-title",children:[d("div",{children:[d("p",{class:"eyebrow",children:"01 / PARTICIPANT"}),d("h1",{children:"两轮工作计时"})]}),d("span",{class:R.practice?"pill warn":"pill",children:R.practice?"练习模式 · 不计入正式结果":`正式实验 · ${R.id.slice(0,8)}`})]}),r&&d("p",{role:"alert",class:"error",children:r}),d("div",{class:"study-grid",children:[d("section",{class:"panel",children:[d("h2",{children:"实验素材"}),d("p",{class:"muted",children:R.practice?"两段独立的中英字幕，各 12 条。先下载并解压，计时前请勿查看正文。":"使用组织者提供的素材包。请按分配的参与者编号、项目编号完成两轮，勿提前阅读内容。"}),d("div",{class:"buttons",children:[d("label",{class:"button file",children:[d(Qe,{}),"打开正式任务包",d("input",{type:"file","aria-label":"打开正式任务包",accept:".json",disabled:C||G||x.length>0,onChange:D=>{K(D.currentTarget.files?.[0]),D.currentTarget.value=""}})]}),d("button",{disabled:G,onClick:()=>pa("CuePatch-inputs",Ra(a)),children:[d(ue,{}),"下载素材"]})]}),d("div",{class:"columns",children:[d("label",{children:["参与者",d("select",{"aria-label":"参与者",value:s,disabled:G||x.length>0,onChange:D=>f(+D.currentTarget.value),children:Array.from({length:R.participants},(D,N)=>d("option",{value:N+1,children:["P",ee(N+1)]}))})]}),d("label",{children:["项目",d("select",{"aria-label":"项目",value:i,disabled:G||x.length>0,onChange:D=>h(+D.currentTarget.value),children:R.projects.map((D,N)=>d("option",{value:N+1,children:[ee(N+1)," · ",D.genre]}))})]})]}),d("div",{class:"schedule",children:[1,2].map(D=>{let N=da(R,s,i,D);return d("div",{class:x.length>=D?"complete":D===O?"current":"",children:[d("span",{class:"num",children:x.length>=D?d(ne,{}):D}),d("div",{class:"flex1",children:[d("b",{children:He[N.method]}),d("small",{children:["文件夹 ",ee(i)," / ",N.clip," · ",R.projects[i-1][N.clip].count," ","条"]})]}),d("span",{children:x.length>=D?Fa(x[D-1].activeMs):D===O?"本轮":"下一轮"})]})})}),d("p",{class:"note",children:"开始前打开两个编辑器的空白窗口。计时包含选取素材、比对、修改、检查和导出。只在处理无关事务时暂停。切换窗口不会暂停。"}),d("a",{href:"./CuePatch.html",target:"_blank",rel:"noopener",children:[d(le,{}),"另开译轨工作台"]})]}),d("section",{class:"panel timing",children:oe?d(X,{children:[d(ne,{class:"hero-check"}),d("h2",{children:"本项目的两轮已完成"}),d("p",{class:"muted",children:"压缩包分为两个文件夹。将 timing 交给统计者，只把 blind 交给独立审校者。盲审包包含字幕全文，请按授权范围保管。"}),d("button",{class:"primary wide",onClick:he,children:[d(ue,{}),"下载本次记录"]}),d("button",{class:"wide",disabled:!I,onClick:()=>{V(a),f(s),h(Math.min(i+1,R.projects.length))},children:"进入下一项目"})]}):n==="round"?d(X,{children:[d("h2",{children:"本轮已交付"}),d("div",{class:"clock",children:Fa(x[x.length-1].activeMs)}),d("p",{class:"muted",children:"补充操作次数，无法准确回忆可留空。此时已停止计时。"}),d("label",{children:["查找旧译次数",d("input",{type:"number",min:"0",placeholder:"未知",value:c,onInput:D=>k(D.currentTarget.value)})]}),x.at(-1)?.method==="cuepatch"&&d("label",{children:["手动纠正的自动复用条数",d("input",{type:"number",min:"0",placeholder:"未知",value:y,onInput:D=>P(D.currentTarget.value)})]}),d("button",{class:"primary wide",onClick:ke,children:[x.length===1?"准备第二轮":"完成记录",d(Ke,{})]})]}):d(X,{children:[d("div",{class:"timer-label",children:[d(Se,{}),"第 ",O," 轮 · ",He[F.method]," · ",ee(i),"/",F.clip]}),d("div",{class:"clock",children:Fa(l)}),d("p",{class:"muted",children:G?n==="paused"?"暂停中，请停止编辑。":"计时中。用指定工具把旧译迁移到新版，导出单语译文，然后在这里选取 SRT 交付。":"按下开始后，使用指定工具处理当前文件夹内的三份字幕。请保留新版时间码。"}),!G&&!x.length&&d("label",{class:"strict",children:[d("input",{type:"checkbox",checked:L,onChange:D=>S(D.currentTarget.checked)}),"我自愿参加，素材已获授权，并了解本地记录用途。"]}),G?d(X,{children:[d("label",{class:"button file primary wide",children:[d(ne,{}),"交付译文 SRT",d("input",{type:"file","aria-label":"交付译文 SRT",accept:".srt",disabled:C||n==="paused",onChange:D=>{re(D.currentTarget.files?.[0]),D.currentTarget.value=""}})]}),d("button",{class:"wide",onClick:Ge,disabled:C,children:[n==="paused"?d(qe,{}):d(Ye,{}),n==="paused"?"恢复计时":"暂停计时"]})]}):d("button",{class:"primary wide",disabled:!L||C,onClick:de,children:[d(qe,{}),"开始第 ",O," 轮"]}),d("small",{children:"仅记录时长、暂停、提交及自报次数。不监听按键或其他软件。未下载的进度会随关页丢失。"})]})})]})]})}b();function so({lock:e}){let[a,t]=E(null),[r,o]=E(""),[s,f]=E(1),[i,h]=E({}),[n,p]=E(0),[l,u]=E(!1),[L,S]=E(!1),[x,w]=E(new Set),v=je(()=>a?ae(a.source):[],[a]),g=je(()=>a?ae(a.target):[],[a]),c=Math.ceil(v.length/25);async function k(C){if(C)try{let m=await ze(C,33554432);B(m?.type==="blind","请从 blind 文件夹选取一份盲审包"),t(await fa(m.key,m.source,m.target)),o(""),h({}),u(!1),p(0),w(new Set),S(!1),e(!1)}catch(m){o(m.message)}}function y(C,m){let I={...i};m?I[C]=m:delete I[C],h(I),e(!0),u(!1),S(!1)}async function P(){try{let C=await Ur(a,s,Object.values(i));qa(a.key+".qa",C),S(!0),e(!1)}catch(C){o(C.message)}}return d(X,{children:[d("header",{class:"study-title",children:[d("div",{children:[d("p",{class:"eyebrow",children:"03 / REVIEWER"}),d("h1",{children:"独立盲审"})]}),d("label",{class:"button file",children:[d(Pe,{}),"选择盲审包",d("input",{type:"file","aria-label":"选择盲审包",accept:".json",disabled:!!a&&!L&&(Object.keys(i).length>0||x.size>0),onChange:C=>{k(C.currentTarget.files?.[0]),C.currentTarget.value=""}})]})]}),r&&d("p",{class:"error",role:"alert",children:r}),a?d(X,{children:[d("section",{class:"panel",children:[d("div",{class:"line",children:[d("h2",{children:["审校单 ",a.key.slice(0,8)]}),d("b",{children:[v.length," 条 · 已标记 ",Object.keys(i).length," 条"]})]}),d("p",{class:"muted",children:"严重错误包括颠倒原意、关键数字出错、整句漏译或导致无法使用的交付问题。每条最多计错一次。"}),d("div",{class:"proof",children:v.slice(n*25,(n+1)*25).map((C,m)=>{let I=n*25+m+1,A=i[I];return d("article",{children:[d("div",{children:[d("small",{class:"mono",children:[mr(I-1),"　",ie(C.from)," – ",ie(C.to)]}),d("p",{dir:"auto",children:C.text}),d("strong",{dir:"auto",children:g[I-1].text})]}),d("div",{children:[d("select",{"aria-label":"判定"+I,value:A?.kind||"",onChange:M=>{let T=M.currentTarget.value;y(I,T?{row:I,kind:T,critical:A?.critical??!1}:void 0)},children:[d("option",{value:"",children:"无错漏"}),at.map(M=>d("option",{children:M}))]}),d("label",{class:"strict",children:[d("input",{type:"checkbox",disabled:!A,checked:!!A?.critical,onChange:M=>y(I,{...A,critical:M.currentTarget.checked})}),"严重"]})]})]})})}),d("div",{class:"buttons",children:[d("button",{disabled:!n,onClick:()=>p(n-1),children:"上一页"}),d("span",{children:[n+1," / ",c]}),d("button",{onClick:()=>{w(new Set([...x,n])),e(!0),S(!1),n+1<c&&p(n+1)},children:x.has(n)?"本页已核对":"本页核对完毕"})]})]}),d("section",{class:"panel approval",children:[d("div",{class:"line",children:[d("label",{children:["审校员编号（独立编号）",d("input",{type:"number",min:"1",max:"999",value:s,onInput:C=>f(+C.currentTarget.value)})]}),d("label",{class:"strict",children:[d("input",{type:"checkbox",disabled:x.size<c,checked:l,onChange:C=>u(C.currentTarget.checked)}),"我独立复核了全部条目，未参与制作，不知道工具分配。"]})]}),d("button",{class:"primary wide",disabled:!l||x.size!==c,onClick:P,children:[d(ue,{}),"下载盲审结果"]}),L&&d("p",{class:"note",children:"已发起下载。确认保存后可继续选择下一份盲审包。"})]})]}):d("section",{class:"panel",children:[d("h2",{children:"只需打开 blind 文件夹中的 JSON"}),d("p",{class:"muted",children:"每份包只提供新版原文与交付译文，不显示所用工具、译者或用时。请按统一的审校标准逐条核对。若同一句有多个问题，记录最严重的一类。完成后将不含正文的质检文件交给统计者。"})]})]})}b();var lo=["旧版原文","旧版译文","新版原文"];function fo(){let[e,a]=E([]),[t,r]=E(Array(6).fill(void 0)),[o,s]=E("课程"),[f,i]=E(3),[h,n]=E(""),[p,l]=E(!1),[u,L]=E(!1),[S,x]=E("");async function w(c,k){if(k){L(!0),n("");try{let y=await Re(k,ra);ae(y,lo[c%3]),r(P=>P.map((C,m)=>m===c?{raw:y,name:k.name}:C))}catch(y){r(P=>P.map((C,m)=>m===c?void 0:C)),n(y.message)}finally{L(!1)}}}async function v(){L(!0),n("");try{let c=I=>t.slice(I,I+3).map(A=>A.raw),k={genre:o,A:c(0),B:c(3)},[y,P]=await Promise.all([oa(k.A),oa(k.B)]),C=Pa(y,P);B(!C,C),B(!e.some(I=>[I.A.id,I.B.id].some(A=>A===y.id||A===P.id)),"此片段已经登记，请改用独立项目");let m=Aa([...e.map(I=>I.pair),k]);B(!m,m),a([...e,{pair:k,A:y,B:P}]),r(Array(6).fill(void 0)),x("")}catch(c){n(c.message)}finally{L(!1)}}async function g(){L(!0),n("");try{let c=await la(e.map(k=>k.pair),f,!1);pa("cuepair-"+c.plan.id.slice(0,8),Ra(c,!0)),x(c.plan.id.slice(0,8))}catch(c){n(c.message)}finally{L(!1)}}return d(X,{children:[d("header",{class:"study-title",children:[d("div",{children:[d("p",{class:"eyebrow",children:"02 / COORDINATOR"}),d("h1",{children:"登记正式实验"})]}),d("span",{class:"pill",children:["已登记 ",e.length," 个项目"]})]}),h&&d("p",{role:"alert",class:"error",children:h}),d("div",{class:"study-grid setup",children:[d("section",{class:"panel",children:[d("h2",{children:["项目 ",ee(e.length+1)," · 配对素材"]}),d("p",{class:"muted",children:"从同一真实修订项目中选两个互不重叠、难度接近的片段。旧译和旧原文应同轴。系统检查条数、字符量、待核比例和新版原文的连续重复。题材难度与片段独立性仍需人工确认。"}),d("label",{children:["项目类别",d("select",{"aria-label":"项目类别",value:o,onChange:c=>s(c.currentTarget.value),children:Oe.map(c=>d("option",{children:c}))})]}),d("div",{class:"columns",children:["A","B"].map((c,k)=>d("div",{class:"pick-block",children:[d("b",{children:["片段 ",c]}),lo.map((y,P)=>{let C=3*k+P;return d("label",{class:"button file choose",title:t[C]?.name,children:[d("b",{children:y}),d("small",{class:"clip",children:t[C]?.name||"选择 SRT"}),d("input",{type:"file","aria-label":c+y,accept:".srt",disabled:u,onChange:m=>{w(C,m.currentTarget.files?.[0]),m.currentTarget.value=""}})]})})]}))}),d("button",{class:"wide",disabled:u||!t.every(Boolean)||e.length>=30,onClick:v,children:[d(ea,{}),"核对并加入项目"]})]}),d("section",{class:"panel",children:[d("h2",{children:"试验分配"}),d("label",{children:["译者人数",d("select",{"aria-label":"译者人数",value:f,onChange:c=>{i(+c.currentTarget.value),x("")},children:Array.from({length:20},(c,k)=>d("option",{value:k+1,children:[k+1," 人"]}))})]}),!e.length&&d("p",{class:"note",children:"至少 3 位独立译者、5 个项目，包含课程、访谈和短片。可以提前试跑，但不能据此宣布达标。"}),d("div",{class:"project-list",children:e.map((c,k)=>d("div",{class:"line",children:[d("div",{class:"flex1",children:[d("b",{children:[ee(k+1)," · ",c.pair.genre]}),d("small",{children:["A ",c.A.count," 条 / 待核 ",Me(c.A.touched/c.A.count),"　B ",c.B.count," 条 / 待核"," ",Me(c.B.touched/c.B.count)]})]}),d("button",{class:"icon","aria-label":"移除项目"+(k+1),onClick:()=>{a(e.filter(y=>y!==c)),x("")},children:d(we,{})})]}))}),d("label",{class:"strict",children:[d("input",{type:"checkbox",checked:p,onChange:c=>l(c.currentTarget.checked)}),"素材已获授权，未用于调参，片段彼此独立且难度可比。"]}),d("button",{class:"wide primary",disabled:!p||u||!e.length||!!S,onClick:g,children:[d(ue,{}),"生成统一任务包"]}),S&&d("p",{role:"status",class:"note",children:["方案 ",S," 已生成。请让所有译者使用同一个包，并各自使用不同的 P 编号。"]}),d("p",{class:"muted",children:"压缩包含字幕全文。组织者保留 plan.json，译者打开 tasks.cuepack.json。每次重新生成都会更改分配和方案编号，旧记录不可混用。"})]})]})]})}b();b();function Iu(e){B(e.length,"没有足够的数据");let a=e.slice().sort((r,o)=>r-o),t=Math.floor(a.length/2);return a.length%2?a[t]:(a[t-1]+a[t])/2}var Ne=e=>e.length?Iu(e):null,Cu=e=>typeof e=="number"&&Number.isSafeInteger(e),no=()=>({runs:0,cues:0,faulty:0,critical:0,pauses:0,attempts:0,audited:0,lookupCount:0,lookupSamples:0,corrections:0,correctionSamples:0});async function io(e,a,t){await Ta(e);let r=e.participants*e.projects.length;B(a.length<=r*2&&t.length<=r*2,"记录数量超过登记任务数");let o=new Map,s=new Map,f=new Map,i=[],h={usual:no(),cuepatch:no()};e.practice&&i.push("练习永远不进入正式结论"),e.participants<3&&i.push("登记译者不足 3 人"),e.projects.length<5&&i.push("登记独立项目不足 5 个"),Oe.every(m=>e.projects.some(I=>I.genre===m))||i.push("需同时覆盖课程、访谈、短片");for(let m of a){B(m?.type==="timing"&&m.study===e.id,"出现其他方案或类型的计时文件");let I=da(e,m.person,m.project,m.round);B(I.method===m.method&&I.clip===m.clip,"工具或素材分配与方案不一致");let A=e.projects[m.project-1][m.clip];B($(m.activeMs,1,1728e5)&&$(m.elapsedMs,m.activeMs,1728e5)&&$(m.pauses,0,1e4)&&(m.pauses>0||m.elapsedMs===m.activeMs)&&Cu(m.driftMs)&&m.driftMs>=0&&$(m.attempts,1,1e4),"时间、暂停或提交次数无效"),B((m.lookups===null||$(m.lookups,0,1e5))&&(m.corrected===null||$(m.corrected,0,A.count)),"附加计数越界");let M=[m.person,m.project,m.method].join(":");B(!o.has(M)&&typeof m.key=="string"&&/^[a-f0-9]{32}$/.test(m.key)&&typeof m.output=="string"&&/^[a-f0-9]{64}$/.test(m.output)&&!s.has(m.key),"重复或无效的计时任务"),o.set(M,m),s.set(m.key,m);let T=h[m.method];T.runs++,T.pauses+=m.pauses,T.attempts+=m.attempts,m.lookups!==null&&(T.lookupCount+=m.lookups,T.lookupSamples++),m.corrected!==null&&(T.corrections+=m.corrected,T.correctionSamples++)}a.some(m=>m.driftMs>3e3)&&i.push("计时期间系统时钟发生异常，需要核查");for(let m of t){B(m?.type==="review"&&$(m.reviewer,1,999)&&!f.has(m.key),"重复或无效的盲审记录");let I=s.get(m.key);B(I&&I.output===m.output,"盲审和计时文件不对应");let A=e.projects[I.project-1][I.clip];B(m.track===A.track&&m.inspected===A.count,"盲审素材或条数不对应"),ot(m.issues,A.count),f.set(m.key,m);let M=h[I.method];M.cues+=m.inspected,M.faulty+=m.issues.length,M.critical+=m.issues.filter(T=>T.critical).length,M.audited++}let n=[],p=[],l=[];for(let m=1;m<=e.participants;m++){let I=[];for(let A=1;A<=e.projects.length;A++){let M=K=>o.get([m,A,K].join(":")),T=M("usual"),R=M("cuepatch");if(!T||!R){l.push(`P${m} · 项目 ${A} · 缺${!T&&!R?"两轮":T?"译轨轮":"常规轮"}`);continue}let O=K=>K.activeMs/10/e.projects[A-1][K.clip].count,F=O(T),G=O(R),V=1-R.activeMs*e.projects[A-1][T.clip].count/(T.activeMs*e.projects[A-1][R.clip].count);n.push({person:m,project:A,usual:F,cuepatch:G,saving:V,first:T.round===1?"usual":"cuepatch"}),I.push(V)}p.push({person:m,pairs:I.length,saving:Ne(I)})}l.length&&i.push("缺少 "+l.length+" 组完整配对"),f.size<2*r&&i.push("还缺 "+(r*2-f.size)+" 份独立盲审");let u=Ne(p.flatMap(m=>m.saving===null?[]:[m.saving])),{usual:L,cuepatch:S}=h,x=L.cues&&S.cues?S.faulty*L.cues<=L.faulty*S.cues&&S.critical<=L.critical:null,w=i.length||u===null||x===null?"证据不足":u+Number.EPSILON>=.25&&x?"样本达到描述性门槛":"样本未达到门槛",v=m=>Ne(n.filter(I=>I.first===m).map(I=>I.saving)),g={usual:v("usual"),cuepatch:v("cuepatch")},c=p.flatMap(({person:m})=>{let I=n.filter(O=>O.person===m),A=O=>Ne(I.filter(F=>F.first===O).map(F=>Math.log(F.cuepatch/F.usual))),M=A("usual"),T=A("cuepatch");if(M===null||T===null)return[];let R=-Math.expm1((M+T)/2);return[Math.abs(R)<Number.EPSILON?0:R]}),k=Ne(c),y=g.usual!==null&&g.cuepatch!==null&&g.usual*g.cuepatch<0,P=u!==null&&k!==null&&u+Number.EPSILON>=.25!=k+Number.EPSILON>=.25,C=y?"两种先后顺序下，时间差的方向相反。请检查练习和顺序影响，不能仅凭主指标认定工具提速。":P?"按两种顺序等权计算后，降幅位于 25% 门槛的另一侧。请检查结果对先后顺序的依赖。":"";return{format:"cuepair-summary/1",study:e.id,practice:e.practice,verdict:w,blockers:i,total:r,pairs:n.length,reviewed:f.size,saving:u,quality:x,measures:h,people:p,missing:l,completed:n,projects:e.projects.map((m,I)=>({project:I+1,genre:m.genre,saving:Ne(n.filter(A=>A.project===I+1).map(A=>A.saving))})),order:g,sensitivity:{balancedSaving:k,people:c.length,reversal:y,thresholdSplit:P,warning:C}}}function co(){let[e,a]=E(null),[t,r]=E(""),[o,s]=E(!1);async function f(i){if(i.length){r(""),s(!0),a(null);try{let h,n=[],p=[];B(i.length<=2401,"文件数超过上限");for(let l of i){let u=await ze(l);if(u?.format==="cuepair/1")B(!h,"请选择一个方案"),h=u;else if(u?.type==="timing")n.push(u);else if(u?.type==="review")p.push(u);else throw new Error("只能选择 plan.json、计时记录和审校结果，不要选择含正文的盲审包。")}B(h,"缺少 plan.json"),a(await io(h,n,p))}catch(h){r(h.message)}finally{s(!1)}}}return d(X,{children:[d("header",{class:"study-title",children:[d("div",{children:[d("p",{class:"eyebrow",children:"04 / RESULTS"}),d("h1",{children:"工时与错漏"})]}),e&&d("button",{onClick:()=>qa("results-"+e.study.slice(0,8),e),children:[d(ue,{}),"下载汇总"]})]}),d("section",{class:"panel",children:[d("p",{children:["将同一实验的 ",d("b",{children:"plan.json"}),"、所有 ",d("b",{children:".time.json"})," 和 ",d("b",{children:".qa.json"})," ","放进同一文件夹，一次选入。新选择会替换之前的汇总。"]}),d("label",{class:"button file primary wide",children:[d(Pe,{}),o?"核对中…":"选取方案与记录",d("input",{type:"file",multiple:!0,disabled:o,accept:".json","aria-label":"选取方案与记录",onChange:i=>{f(Array.from(i.currentTarget.files||[])),i.currentTarget.value=""}})]}),t&&d("p",{role:"alert",class:"error",children:t}),!e&&d("p",{class:"note",children:"尚无实测结果。门槛为每百条有效用时的配对降幅中位数至少 25%，且盲审错误率、严重错误数均不增加。复用率不代替节省工时。"})]}),e&&d(X,{children:d("section",{class:"panel",children:[d("div",{class:"line",children:[d("h2",{role:"status",children:e.verdict}),d("span",{class:"pill",children:[e.pairs," / ",e.total," 对 · ",e.reviewed," 份盲审"]})]}),e.blockers.length>0&&d("div",{class:"notice",children:[e.blockers.join("。"),"。现有数字仅描述已完成的部分。"]}),e.sensitivity.warning&&d("p",{class:"notice",role:"alert",children:e.sensitivity.warning}),d("div",{class:"stats",children:[d("div",{children:[d("small",{children:"每百条用时降幅"}),d("b",{children:Ue(e.saving)})]}),["usual","cuepatch"].map(i=>{let h=e.measures[i];return d("div",{children:[d("small",{children:[He[i]," · 盲审错误率"]}),d("b",{children:h.cues?Me(h.faulty/h.cues):"—"}),d("small",{children:["错 ",h.faulty," / ",h.cues," 条，严重 ",h.critical," 条"]})]})})]}),d("p",{class:"muted",children:["每位译者先取各项目降幅的中位数，再取译者之间的中位数。常规先做"," ",Ue(e.order.usual),"，译轨先做 ",Ue(e.order.cuepatch),"。负值表示译轨更慢。小样本结果不能外推。"]}),d("p",{class:"muted",children:["两种顺序等权的降幅为 ",d("b",{children:Ue(e.sensitivity.balancedSaving)}),"，纳入"," ",e.sensitivity.people," 位两种顺序都完成过的译者。 此项仅供核对顺序影响，不改变预设判定。每位译者按先后顺序分别取用时比的对数中位数，等权平均后换算降幅，再取译者间中位数。"]}),e.missing.length>0&&d("details",{children:[d("summary",{children:["缺失记录 ",e.missing.length]}),e.missing.map(i=>d("p",{children:i}))]}),d("div",{class:"table",children:d("table",{children:[d("thead",{children:d("tr",{children:[d("th",{children:"译者"}),d("th",{children:"项目"}),d("th",{children:"先做"}),d("th",{children:"常规 秒/百条"}),d("th",{children:"译轨 秒/百条"}),d("th",{children:"降幅"})]})}),d("tbody",{children:e.completed.map(i=>d("tr",{children:[d("td",{children:["P",ee(i.person)]}),d("td",{children:ee(i.project)}),d("td",{children:He[i.first]}),d("td",{children:i.usual.toFixed(1)}),d("td",{children:i.cuepatch.toFixed(1)}),d("td",{children:Ue(i.saving)})]}))})]})})]})})]})}var Su=[{label:"工作计时",icon:Se},{label:"登记素材",icon:Je},{label:"独立盲审",icon:Ze},{label:"汇总结果",icon:Ce}];function wu(){let[e,a]=E(0),[t,r]=E(!1);return Xe(()=>{if(!t)return;function o(s){s.preventDefault(),s.returnValue=!0}return window.addEventListener("beforeunload",o),()=>window.removeEventListener("beforeunload",o)},[t]),d("div",{class:"research",children:[d("header",{class:"topbar",children:[d("div",{class:"logo",children:[d(Se,{}),d("b",{children:"译轨"}),d("span",{children:"效率实验"})]}),d("div",{class:"seal",children:[d(aa,{}),"本机处理，无自动上传"]})]}),d("div",{class:"study-body",children:[d("nav",{children:Su.map(({label:o,icon:s},f)=>d("button",{"aria-current":e===f,disabled:t&&e!==f,onClick:()=>a(f),children:[d(s,{}),o]}))}),d("div",{hidden:e!==0,children:d(uo,{lock:r})}),d("div",{hidden:e!==1,children:d(fo,{})}),d("div",{hidden:e!==2,children:d(so,{lock:r})}),d("div",{hidden:e!==3,children:d(co,{})}),d("footer",{children:["译轨 ",sa," · 本地对照实验　实验参与自愿，请使用经授权的材料。",d("details",{children:[d("summary",{children:"开源许可"}),d("pre",{children:`@plussub/srt-vtt-parser 2.0.5
+MIT License
+
+Copyright (c) 2022 plussub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+diff 10.0.1
+BSD 3-Clause License
+
+Copyright (c) 2009-2015, Kevin Decker <kpdecker@gmail.com>
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+fflate 0.8.2
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+lucide-preact 1.96.0
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+preact 10.29.8
+The MIT License (MIT)
+
+Copyright (c) 2015-present Jason Miller
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+webvtt-parser 2.2.0
+## creative commons
+
+# CC0 1.0 Universal
+
+CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED HEREUNDER.
+
+### Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer exclusive Copyright and Related Rights (defined below) upon the creator and subsequent owner(s) (each and all, an "owner") of an original work of authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for the purpose of contributing to a commons of creative, cultural and scientific works ("Commons") that the public can reliably and without fear of later claims of infringement build upon, modify, incorporate in other works, reuse and redistribute as freely as possible in any form whatsoever and for any purposes, including without limitation commercial purposes. These owners may contribute to the Commons to promote the ideal of a free culture and the further production of creative, cultural and scientific works, or to gain reputation or greater distribution for their Work in part through the use and efforts of others.
+
+For these and/or other purposes and motivations, and without any expectation of additional consideration or compensation, the person associating CC0 with a Work (the "Affirmer"), to the extent that he or she is an owner of Copyright and Related Rights in the Work, voluntarily elects to apply CC0 to the Work and publicly distribute the Work under its terms, with knowledge of his or her Copyright and Related Rights in the Work and the meaning and intended legal effect of CC0 on those rights.
+
+1. __Copyright and Related Rights.__ A Work made available under CC0 may be protected by copyright and related or neighboring rights ("Copyright and Related Rights"). Copyright and Related Rights include, but are not limited to, the following:
+
+    i. the right to reproduce, adapt, distribute, perform, display, communicate, and translate a Work;
+
+    ii. moral rights retained by the original author(s) and/or performer(s);
+
+    iii. publicity and privacy rights pertaining to a person's image or likeness depicted in a Work;
+
+    iv. rights protecting against unfair competition in regards to a Work, subject to the limitations in paragraph 4(a), below;
+
+    v. rights protecting the extraction, dissemination, use and reuse of data in a Work;
+
+    vi. database rights (such as those arising under Directive 96/9/EC of the European Parliament and of the Council of 11 March 1996 on the legal protection of databases, and under any national implementation thereof, including any amended or successor version of such directive); and
+
+    vii. other similar, equivalent or corresponding rights throughout the world based on applicable law or treaty, and any national implementations thereof.
+
+2. __Waiver.__ To the greatest extent permitted by, but not in contravention of, applicable law, Affirmer hereby overtly, fully, permanently, irrevocably and unconditionally waives, abandons, and surrenders all of Affirmer's Copyright and Related Rights and associated claims and causes of action, whether now known or unknown (including existing as well as future claims and causes of action), in the Work (i) in all territories worldwide, (ii) for the maximum duration provided by applicable law or treaty (including future time extensions), (iii) in any current or future medium and for any number of copies, and (iv) for any purpose whatsoever, including without limitation commercial, advertising or promotional purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each member of the public at large and to the detriment of Affirmer's heirs and successors, fully intending that such Waiver shall not be subject to revocation, rescission, cancellation, termination, or any other legal or equitable action to disrupt the quiet enjoyment of the Work by the public as contemplated by Affirmer's express Statement of Purpose.
+
+3. __Public License Fallback.__ Should any part of the Waiver for any reason be judged legally invalid or ineffective under applicable law, then the Waiver shall be preserved to the maximum extent permitted taking into account Affirmer's express Statement of Purpose. In addition, to the extent the Waiver is so judged Affirmer hereby grants to each affected person a royalty-free, non transferable, non sublicensable, non exclusive, irrevocable and unconditional license to exercise Affirmer's Copyright and Related Rights in the Work (i) in all territories worldwide, (ii) for the maximum duration provided by applicable law or treaty (including future time extensions), (iii) in any current or future medium and for any number of copies, and (iv) for any purpose whatsoever, including without limitation commercial, advertising or promotional purposes (the "License"). The License shall be deemed effective as of the date CC0 was applied by Affirmer to the Work. Should any part of the License for any reason be judged legally invalid or ineffective under applicable law, such partial invalidity or ineffectiveness shall not invalidate the remainder of the License, and in such case Affirmer hereby affirms that he or she will not (i) exercise any of his or her remaining Copyright and Related Rights in the Work or (ii) assert any associated claims and causes of action with respect to the Work, in either case contrary to Affirmer's express Statement of Purpose.
+
+4. __Limitations and Disclaimers.__
+
+    a. No trademark or patent rights held by Affirmer are waived, abandoned, surrendered, licensed or otherwise affected by this document.
+
+    b. Affirmer offers the Work as-is and makes no representations or warranties of any kind concerning the Work, express, implied, statutory or otherwise, including without limitation warranties of title, merchantability, fitness for a particular purpose, non infringement, or the absence of latent or other defects, accuracy, or the present or absence of errors, whether or not discoverable, all to the greatest extent permissible under applicable law.
+
+    c. Affirmer disclaims responsibility for clearing rights of other persons that may apply to the Work or any use thereof, including without limitation any person's Copyright and Related Rights in the Work. Further, Affirmer disclaims responsibility for obtaining any necessary consents, permissions or other rights required for any use of the Work.
+
+    d. Affirmer understands and acknowledges that Creative Commons is not a party to this document and has no duty or obligation with respect to this CC0 or use of the Work.
+
+`})]})]})]})]})}Dt(d(wu,{}),document.getElementById("app"));})();
+/*! Bundled license information:
+
+lucide-preact/dist/esm/shared/src/utils/toKebabCase.mjs:
+lucide-preact/dist/esm/shared/src/utils/toLucideIconData.mjs:
+lucide-preact/dist/esm/shared/src/utils/toCamelCase.mjs:
+lucide-preact/dist/esm/shared/src/utils/toPascalCase.mjs:
+lucide-preact/dist/esm/shared/src/build/defaultAttributes.mjs:
+lucide-preact/dist/esm/shared/src/utils/mergeClasses.mjs:
+lucide-preact/dist/esm/shared/src/build/buildLucideIconNode.mjs:
+lucide-preact/dist/esm/shared/src/utils/hasA11yProp.mjs:
+lucide-preact/dist/esm/context.mjs:
+lucide-preact/dist/esm/Icon.mjs:
+lucide-preact/dist/esm/createLucideIcon.mjs:
+lucide-preact/dist/esm/icons/arrow-right.mjs:
+lucide-preact/dist/esm/icons/chart-column.mjs:
+lucide-preact/dist/esm/icons/circle-check.mjs:
+lucide-preact/dist/esm/icons/clipboard-check.mjs:
+lucide-preact/dist/esm/icons/download.mjs:
+lucide-preact/dist/esm/icons/file-up.mjs:
+lucide-preact/dist/esm/icons/files.mjs:
+lucide-preact/dist/esm/icons/folder-open.mjs:
+lucide-preact/dist/esm/icons/pause.mjs:
+lucide-preact/dist/esm/icons/play.mjs:
+lucide-preact/dist/esm/icons/plus.mjs:
+lucide-preact/dist/esm/icons/shield-check.mjs:
+lucide-preact/dist/esm/icons/square-arrow-up-right-exit.mjs:
+lucide-preact/dist/esm/icons/timer.mjs:
+lucide-preact/dist/esm/icons/trash.mjs:
+lucide-preact/dist/esm/lucide-preact.mjs:
+  (**
+   * @license lucide-preact v1.96.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   *)
+*/
+</script></body>
+</html>

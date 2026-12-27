@@ -1,0 +1,116 @@
+> cuepatch@0.1.0 verify
+> npm run format:check && npm run check && npm test && npm run bench && npm run e2e
+
+
+> cuepatch@0.1.0 format:check
+> prettier --check src scripts tests tsconfig.json package.json
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> cuepatch@0.1.0 check
+> tsc --noEmit
+
+
+> cuepatch@0.1.0 test
+> node --test --test-isolation=none tests/*.test.ts
+
+seed=3179  revised=5643  verifiedAuto=3357  incorrectAuto=0
+✔ optional full review pre-fills exact drafts but requires all approvals after resume (8.4069ms)
+✔ 18-cue hand-labelled example, including two different translations of Listen. (3.5415ms)
+✔ saved edits reopen exact matches, refuse mismatched and duplicate decisions (3.9252ms)
+✔ three SRTs → review → deliver on the new timeline (0.7441ms)
+✔ old track must line up exactly (0.2993ms)
+✔ isolated short phrase extension can be referenced but never automatically reused (0.3554ms)
+✔ isolated exact reply can change meaning when its context is replaced (0.4416ms)
+✔ a long ambiguous interval must not silently present the first translation everywhere (0.7934ms)
+✔ an added occurrence outside the original context is not assigned an arbitrary old cue (0.234ms)
+✔ every member of a local inversion is held, even if a longest ordered chain could include one (0.2503ms)
+✔ punctuation, negation, case and number changes remain pending (1.4118ms)
+✔ BOM, CRLF, dot separator, missing IDs, inline tags and non-Latin multiline text survive export (0.4848ms)
+✔ mistimed tracks, malformed cues and ambiguous timecodes fail loudly (0.8179ms)
+✔ reviewer cannot introduce a blank cue or fake a new entry (0.1743ms)
+✔ invalid session does not authorize exported text (0.6548ms)
+✔ mixed edits at arbitrary positions: 64 reproducible revisions, every automatic link checked (297.5777ms)
+✔ large unrelated sources do not allocate a full quadratic matrix (25.7544ms)
+✔ the pending navigator wraps once and never skips the final pending cue (0.195ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 443.9815
+
+> cuepatch@0.1.0 bench
+> node scripts/benchmark.ts
+
+{
+  "platform": "win32 x64",
+  "node": "v26.15.1",
+  "cues": 3000,
+  "labels": {
+    "exact": 1800,
+    "edited": 150,
+    "added": 150,
+    "repeat": 150,
+    "split": 300,
+    "merge": 150,
+    "moved": 300
+  },
+  "eligible": 1800,
+  "reused": 1800,
+  "incorrect": 0,
+  "correctKindAndReferences": 3000,
+  "finalMatches": 3000,
+  "openMs": {
+    "samples": [
+      83.08,
+      56.51,
+      51.11,
+      50.09,
+      49.65,
+      49.41,
+      49.17
+    ],
+    "median": 50.09,
+    "max": 83.08
+  },
+  "endToEndMs": {
+    "samples": [
+      165.68,
+      138.58,
+      130.61,
+      124.31,
+      124.13,
+      124.76,
+      124
+    ],
+    "median": 124.76,
+    "max": 165.68
+  }
+}
+
+> cuepatch@0.1.0 e2e
+> npm run build && node tests/browser.mjs
+
+
+> cuepatch@0.1.0 build
+> node scripts/build.mjs
+
+dist/CuePatch.html   103.8 KiB
+Browser 159.0.8154.113
+1280 720 { width: 941, content: 941, bottom: 673.28125, body: 1280 }
+1024 768 { width: 724, content: 724, bottom: 673.28125, body: 1024 }
+390 844 { width: 390, content: 390, bottom: 778.265625, body: 390 }
+320 640 { width: 320, content: 320, bottom: 840.640625, body: 320 }
+3000-cue full review open, click to first row (ms): 110
+PASS offline UI, mismatch rejection, undo, search, session, 18 final cues and timestamps, audit, export gate
+HTTP(S) requests: 0 browser errors: 0
+
+> cuepatch@0.1.0 field
+> node scripts/field.ts
+
+{"mode":"time-shift","old":26,"revised":26,"pending":4,"auto":22,"approved":0,"verifiedAuto":22,"wrongAuto":0,"unreferenced":[],"verifiedOutputs":26}
+{"mode":"recut","old":26,"revised":26,"pending":7,"auto":19,"approved":0,"verifiedAuto":19,"wrongAuto":0,"unreferenced":[9],"verifiedOutputs":26}

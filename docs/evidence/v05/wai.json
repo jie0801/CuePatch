@@ -1,0 +1,986 @@
+{
+  "source": "https://github.com/w3c/wai-website/tree/5832e3e36066f3113916b26747d4b63f0561eb4b/",
+  "scope": "all .vtt files on WAI website at pinned revision; round-trip only",
+  "cues": 11902,
+  "samples": 195,
+  "accepted": 185,
+  "identicalNoOp": 185,
+  "rejected": 10,
+  "results": [
+    {
+      "name": "content-images/about/wai-tools/video1.vtt",
+      "accepted": true,
+      "cues": 182
+    },
+    {
+      "name": "content-images/about/wai-tools/video2.vtt",
+      "accepted": true,
+      "cues": 771
+    },
+    {
+      "name": "content-images/about/wai-tools/video3.vtt",
+      "accepted": true,
+      "cues": 298
+    },
+    {
+      "name": "content-images/about/wai-tools/video4.vtt",
+      "accepted": true,
+      "cues": 531
+    },
+    {
+      "name": "content-images/about/wai-tools/video5.vtt",
+      "accepted": true,
+      "cues": 235
+    },
+    {
+      "name": "wai-videos/conformance-evaluation/conformance-evaluation.fr.vtt",
+      "accepted": true,
+      "cues": 31
+    },
+    {
+      "name": "wai-videos/evaluating/conformance-evaluation.en.vtt",
+      "accepted": true,
+      "cues": 31
+    },
+    {
+      "name": "wai-videos/evaluating/conformance-evaluation.fr.vtt",
+      "accepted": true,
+      "cues": 31
+    },
+    {
+      "name": "wai-videos/evaluating/easy-checks-accessibility.en.vtt",
+      "accepted": true,
+      "cues": 20
+    },
+    {
+      "name": "wai-videos/evaluating/easy-checks-accessibility.fr.vtt",
+      "accepted": true,
+      "cues": 20
+    },
+    {
+      "name": "wai-videos/evaluating/evaluating-resources-overview.en.vtt",
+      "accepted": true,
+      "cues": 24
+    },
+    {
+      "name": "wai-videos/evaluating/evaluating-resources-overview.fr.vtt",
+      "accepted": true,
+      "cues": 24
+    },
+    {
+      "name": "wai-videos/evaluating/involving-users.en.vtt",
+      "accepted": true,
+      "cues": 28
+    },
+    {
+      "name": "wai-videos/evaluating/involving-users.fr.vtt",
+      "accepted": true,
+      "cues": 28
+    },
+    {
+      "name": "wai-videos/evaluating/tools-for-evaluating.en.vtt",
+      "accepted": true,
+      "cues": 24
+    },
+    {
+      "name": "wai-videos/evaluating/tools-for-evaluating.fr.vtt",
+      "accepted": true,
+      "cues": 24
+    },
+    {
+      "name": "wai-videos/evaluating/tools-for-evaluating.pl.vtt",
+      "accepted": true,
+      "cues": 24
+    },
+    {
+      "name": "wai-videos/foundations-course/foundations-course-teaser.en.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 36 条附近 · WebVTT 时间、定位或正文标记无效。Only <v> and <lang> can have an annotation."
+    },
+    {
+      "name": "wai-videos/involving-users/involving-users-cc.vtt",
+      "accepted": true,
+      "cues": 23
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_auditory.en.vtt",
+      "accepted": true,
+      "cues": 56
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_cognitive.en.vtt",
+      "accepted": true,
+      "cues": 60
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_compilation.en.vtt",
+      "accepted": true,
+      "cues": 256
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_physical.en.vtt",
+      "accepted": true,
+      "cues": 54
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_speech.en.vtt",
+      "accepted": true,
+      "cues": 52
+    },
+    {
+      "name": "wai-videos/people-use-web/abilities-barriers_visual.en.vtt",
+      "accepted": true,
+      "cues": 50
+    },
+    {
+      "name": "wai-videos/people-use-web/tools-techniques_compilation.en.vtt",
+      "accepted": true,
+      "cues": 290
+    },
+    {
+      "name": "wai-videos/people-use-web/tools-techniques_input.en.vtt",
+      "accepted": true,
+      "cues": 60
+    },
+    {
+      "name": "wai-videos/people-use-web/tools-techniques_interaction.en.vtt",
+      "accepted": true,
+      "cues": 74
+    },
+    {
+      "name": "wai-videos/people-use-web/tools-techniques_perception.en.vtt",
+      "accepted": true,
+      "cues": 65
+    },
+    {
+      "name": "wai-videos/people-use-web/tools-techniques_presentation.en.vtt",
+      "accepted": true,
+      "cues": 102
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_1.en.vtt",
+      "accepted": true,
+      "cues": 32
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_2.en.vtt",
+      "accepted": true,
+      "cues": 55
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_4.en.vtt",
+      "accepted": true,
+      "cues": 44
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_5.en.vtt",
+      "accepted": true,
+      "cues": 55
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_6.en.vtt",
+      "accepted": true,
+      "cues": 47
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_6.es.vtt",
+      "accepted": true,
+      "cues": 48
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_7.en.vtt",
+      "accepted": true,
+      "cues": 69
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_8.en.vtt",
+      "accepted": true,
+      "cues": 50
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_9.en.vtt",
+      "accepted": true,
+      "cues": 47
+    },
+    {
+      "name": "wai-videos/people-use-web/user-stories_compilation.en.vtt",
+      "accepted": true,
+      "cues": 370
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_captions.en.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_captions_ad.en.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_captions_ad_desc.en.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_captions_desc.en.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_compilation.en.vtt",
+      "accepted": true,
+      "cues": 110
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_contrast.en.vtt",
+      "accepted": true,
+      "cues": 13
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_contrast_ad.en.vtt",
+      "accepted": true,
+      "cues": 13
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_contrast_ad_desc.en.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_contrast_desc.en.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_controls.en.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_controls_ad.en.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_controls_ad_desc.en.vtt",
+      "accepted": true,
+      "cues": 6
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_controls_desc.en.vtt",
+      "accepted": true,
+      "cues": 6
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_customizable.en.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_customizable_ad.en.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_customizable_ad_desc.en.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_customizable_desc.en.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_keyboard.en.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_keyboard_ad.en.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_keyboard_ad_desc.en.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_keyboard_desc.en.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_layout.en.vtt",
+      "accepted": true,
+      "cues": 12
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_layout_ad.en.vtt",
+      "accepted": true,
+      "cues": 12
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_layout_ad_desc.en.vtt",
+      "accepted": true,
+      "cues": 11
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_layout_desc.en.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 6 条附近 · 时间码倒置或没有按开始时间排序"
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_notifications.en.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_notifications_ad.en.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_notifications_ad_desc.en.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_notifications_desc.en.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_speech-recognition.en.vtt",
+      "accepted": true,
+      "cues": 22
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_speech-recognition_ad.en.vtt",
+      "accepted": true,
+      "cues": 20
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_speech-recognition_ad_desc.en.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_speech-recognition_desc.en.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_text-to-speech.en.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_text-to-speech_ad.en.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_text-to-speech_ad_desc.en.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_text-to-speech_desc.en.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_understandable.en.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_understandable_ad.en.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_understandable_ad_desc.en.vtt",
+      "accepted": true,
+      "cues": 4
+    },
+    {
+      "name": "wai-videos/perspectives/en/perspectives_understandable_desc.en.vtt",
+      "accepted": true,
+      "cues": 4
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_captions.fr.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_captions_ad.fr.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_captions_ad_desc.fr.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_captions_desc.fr.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_contrast.fr.vtt",
+      "accepted": true,
+      "cues": 13
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_contrast_ad.fr.vtt",
+      "accepted": true,
+      "cues": 13
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_contrast_ad_desc.fr.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_contrast_desc.fr.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_controls.fr.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_controls_ad.fr.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_controls_ad_desc.fr.vtt",
+      "accepted": true,
+      "cues": 6
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_controls_desc.fr.vtt",
+      "accepted": true,
+      "cues": 6
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_customizable.fr.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_customizable_ad.fr.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_customizable_ad_desc.fr.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_customizable_desc.fr.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_keyboard.fr.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_keyboard_ad.fr.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_keyboard_ad_desc.fr.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_keyboard_desc.fr.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_layout.fr.vtt",
+      "accepted": true,
+      "cues": 12
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_layout_ad.fr.vtt",
+      "accepted": true,
+      "cues": 12
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_layout_ad_desc.fr.vtt",
+      "accepted": true,
+      "cues": 11
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_layout_desc.fr.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 6 条附近 · 时间码倒置或没有按开始时间排序"
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_notifications.fr.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_notifications_ad.fr.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_notifications_ad_desc.fr.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_notifications_desc.fr.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_speech-recognition.fr.vtt",
+      "accepted": true,
+      "cues": 22
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_speech-recognition_ad.fr.vtt",
+      "accepted": true,
+      "cues": 20
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_speech-recognition_ad_desc.fr.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_speech-recognition_desc.fr.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_text-to-speech.fr.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_text-to-speech_ad.fr.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_text-to-speech_ad_desc.fr.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_text-to-speech_desc.fr.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_understandable.fr.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_understandable_ad.fr.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_understandable_ad_desc.fr.vtt",
+      "accepted": true,
+      "cues": 4
+    },
+    {
+      "name": "wai-videos/perspectives/fr/perspectives_understandable_desc.fr.vtt",
+      "accepted": true,
+      "cues": 4
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_captions.id.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_captions_ad.id.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_captions_ad_desc.id.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_captions_desc.id.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_compilation.id.vtt",
+      "accepted": true,
+      "cues": 110
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_contrast.id.vtt",
+      "accepted": true,
+      "cues": 13
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_contrast_ad.id.vtt",
+      "accepted": true,
+      "cues": 13
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_contrast_ad_desc.id.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_contrast_desc.id.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_controls.id.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_controls_ad.id.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_controls_ad_desc.id.vtt",
+      "accepted": true,
+      "cues": 6
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_controls_desc.id.vtt",
+      "accepted": true,
+      "cues": 6
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_customizable.id.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_customizable_ad.id.vtt",
+      "accepted": true,
+      "cues": 9
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_customizable_ad_desc.id.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_customizable_desc.id.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_keyboard.id.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_keyboard_ad.id.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_keyboard_ad_desc.id.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_keyboard_desc.id.vtt",
+      "accepted": true,
+      "cues": 7
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_layout.id.vtt",
+      "accepted": true,
+      "cues": 12
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_layout_ad.id.vtt",
+      "accepted": true,
+      "cues": 12
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_layout_ad_desc.id.vtt",
+      "accepted": true,
+      "cues": 11
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_layout_desc.id.vtt",
+      "accepted": false,
+      "reason": "字幕 WebVTT 第 6 条附近 · 时间码倒置或没有按开始时间排序"
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_notifications.id.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_notifications_ad.id.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_notifications_ad_desc.id.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_notifications_desc.id.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_speech-recognition.id.vtt",
+      "accepted": true,
+      "cues": 22
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_speech-recognition_ad.id.vtt",
+      "accepted": true,
+      "cues": 20
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_speech-recognition_ad_desc.id.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_speech-recognition_desc.id.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_text-to-speech.id.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_text-to-speech_ad.id.vtt",
+      "accepted": true,
+      "cues": 10
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_text-to-speech_ad_desc.id.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_text-to-speech_desc.id.vtt",
+      "accepted": true,
+      "cues": 8
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_understandable.id.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_understandable_ad.id.vtt",
+      "accepted": true,
+      "cues": 14
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_understandable_ad_desc.id.vtt",
+      "accepted": true,
+      "cues": 4
+    },
+    {
+      "name": "wai-videos/perspectives/id/perspectives_understandable_desc.id.vtt",
+      "accepted": true,
+      "cues": 4
+    },
+    {
+      "name": "wai-videos/symposium2/accessible_communication.vtt",
+      "accepted": true,
+      "cues": 823
+    },
+    {
+      "name": "wai-videos/symposium2/computer_vision.vtt",
+      "accepted": true,
+      "cues": 864
+    },
+    {
+      "name": "wai-videos/symposium2/do_no_harm.vtt",
+      "accepted": true,
+      "cues": 979
+    },
+    {
+      "name": "wai-videos/symposium2/machine_learning.vtt",
+      "accepted": true,
+      "cues": 859
+    },
+    {
+      "name": "wai-videos/symposium2/media_accessibility.vtt",
+      "accepted": true,
+      "cues": 738
+    },
+    {
+      "name": "wai-videos/symposium2/where_next.vtt",
+      "accepted": true,
+      "cues": 951
+    },
+    {
+      "name": "wai-videos/tools-for-evaluating/tools-for-evaluating.fr.vtt",
+      "accepted": true,
+      "cues": 24
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ar.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.cs.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.de.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.el.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.en.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.es.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.fa.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.fr.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.gu.vtt",
+      "accepted": false,
+      "reason": "字幕不是有效的 UTF-8"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.hi.vtt",
+      "accepted": false,
+      "reason": "字幕不是有效的 UTF-8"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.hu.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.id.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.it.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ja.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ko.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.kok.vtt",
+      "accepted": false,
+      "reason": "字幕不是有效的 UTF-8"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ml.vtt",
+      "accepted": false,
+      "reason": "字幕不是有效的 UTF-8"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.mr.vtt",
+      "accepted": false,
+      "reason": "字幕不是有效的 UTF-8"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.nl.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.pl.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.pt-BR.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ru.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.ta.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.te.vtt",
+      "accepted": false,
+      "reason": "字幕不是有效的 UTF-8"
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.tr.vtt",
+      "accepted": true,
+      "cues": 49
+    },
+    {
+      "name": "wai-videos/video-introduction/video-introduction.zh-hans.vtt",
+      "accepted": true,
+      "cues": 49
+    }
+  ]
+}

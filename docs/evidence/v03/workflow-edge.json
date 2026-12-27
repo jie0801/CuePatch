@@ -1,0 +1,119 @@
+{
+  "kind": "automated-keyboard-replay-only",
+  "channel": "msedge",
+  "viewport": "1280x720",
+  "runs": [
+    {
+      "app": "0.2.0",
+      "entries": 450,
+      "pending": 24,
+      "transitions": 19,
+      "initialClicks": 5,
+      "refocusClicks": 19,
+      "invisibleEditor": 0,
+      "results": [
+        {
+          "id": "00",
+          "pending": 5,
+          "initialFocusClicks": 1,
+          "refocusClicks": 4,
+          "invisibleEditor": 0,
+          "verified": 103,
+          "outputSha256": "8d832722e3ca770520199b6e94383bb88d2cd5a490d68ee724f6e25b02d58f4c"
+        },
+        {
+          "id": "33",
+          "pending": 5,
+          "initialFocusClicks": 1,
+          "refocusClicks": 4,
+          "invisibleEditor": 0,
+          "verified": 109,
+          "outputSha256": "aa80fa090d1859306ab05867281555bea84be34ef76701a0a4bf07dbcb32ca49"
+        },
+        {
+          "id": "41",
+          "pending": 6,
+          "initialFocusClicks": 1,
+          "refocusClicks": 5,
+          "invisibleEditor": 0,
+          "verified": 81,
+          "outputSha256": "7a55d8bfa248c776bbdfdcfe8d83f0fa93a5018e202b9add980276e0f5f17671"
+        },
+        {
+          "id": "59",
+          "pending": 3,
+          "initialFocusClicks": 1,
+          "refocusClicks": 2,
+          "invisibleEditor": 0,
+          "verified": 55,
+          "outputSha256": "2ef5b0c3e47b1db9c116e5a5ed07dcf6a152677130782d936ceeeb28316969d6"
+        },
+        {
+          "id": "62",
+          "pending": 5,
+          "initialFocusClicks": 1,
+          "refocusClicks": 4,
+          "invisibleEditor": 0,
+          "verified": 102,
+          "outputSha256": "0c06c456b7a3029abce10b8e82a32977418795887058fdc604c058f1fec62770"
+        }
+      ]
+    },
+    {
+      "app": "0.3.0",
+      "entries": 450,
+      "pending": 24,
+      "transitions": 19,
+      "initialClicks": 5,
+      "refocusClicks": 0,
+      "invisibleEditor": 0,
+      "results": [
+        {
+          "id": "00",
+          "pending": 5,
+          "initialFocusClicks": 1,
+          "refocusClicks": 0,
+          "invisibleEditor": 0,
+          "verified": 103,
+          "outputSha256": "8d832722e3ca770520199b6e94383bb88d2cd5a490d68ee724f6e25b02d58f4c"
+        },
+        {
+          "id": "33",
+          "pending": 5,
+          "initialFocusClicks": 1,
+          "refocusClicks": 0,
+          "invisibleEditor": 0,
+          "verified": 109,
+          "outputSha256": "aa80fa090d1859306ab05867281555bea84be34ef76701a0a4bf07dbcb32ca49"
+        },
+        {
+          "id": "41",
+          "pending": 6,
+          "initialFocusClicks": 1,
+          "refocusClicks": 0,
+          "invisibleEditor": 0,
+          "verified": 81,
+          "outputSha256": "7a55d8bfa248c776bbdfdcfe8d83f0fa93a5018e202b9add980276e0f5f17671"
+        },
+        {
+          "id": "59",
+          "pending": 3,
+          "initialFocusClicks": 1,
+          "refocusClicks": 0,
+          "invisibleEditor": 0,
+          "verified": 55,
+          "outputSha256": "2ef5b0c3e47b1db9c116e5a5ed07dcf6a152677130782d936ceeeb28316969d6"
+        },
+        {
+          "id": "62",
+          "pending": 5,
+          "initialFocusClicks": 1,
+          "refocusClicks": 0,
+          "invisibleEditor": 0,
+          "verified": 102,
+          "outputSha256": "0c06c456b7a3029abce10b8e82a32977418795887058fdc604c058f1fec62770"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+PASS chrome 159.0.8154.113 two practice arms; pause, rejection, ZIP, two independent review forms, blinded codes, insufficient-data gate, material pack, no network requests or UI errors.
+Browser automation only. No human timing or assessment results retained.
+PASS msedge 150.0.4078.48 two practice arms; pause, rejection, ZIP, two independent review forms, blinded codes, insufficient-data gate, material pack, no network requests or UI errors.
+Browser automation only. No human timing or assessment results retained.
