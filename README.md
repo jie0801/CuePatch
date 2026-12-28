@@ -1,71 +1,39 @@
-# 译轨 CuePatch 0.6
+# CuePatch · 译轨
 
-把审过的旧译放到新版时间轴上。适用于用同一份时间轴制作原文和译文的课程、访谈及短片。工具在浏览器里比对三份 SRT 或 WebVTT，留下需要人工判断的句子，所有条目就绪后导出一份新版译文。
+**Video re-edited? Keep the subtitles you already translated.**
 
-**直接双击 [dist/CuePatch.html](dist/CuePatch.html)**，用桌面 Chrome 或 Edge 打开即可。运行成品无需安装 Node、启动服务器或联网。首次打开会显示自编的《灯塔值夜人》。顶部的「导入文件」可换成自己的素材。
+[**Try the live demo**](https://jie0801.github.io/CuePatch/) · [Download the offline editor](https://github.com/jie0801/CuePatch/releases/latest/download/CuePatch.html) · [中文说明](README.zh-CN.md)
 
-新增[多人审校合并与真实分支回放](docs/v06.md)。另有 [WebVTT 和键盘操作](docs/v05.md)、[交付前质检和项目术语表](docs/v04.md)、[跨句检索](docs/v03.md)、[效率实验工具](dist/CuePatch-Study.html)、[实验说明](docs/efficiency.md)与[旧版校准和重复句分组](docs/v02.md)。公开修订回放验证了操作步骤的变化，当前没有真人配对工时数据。
+CuePatch compares two cuts of your source subtitles, carries over reviewed translations to the new timeline and flags lines that need a decision. Works with SRT and WebVTT. The editor runs in your browser and keeps subtitle files on your device. The current interface is in Chinese.
 
-**试用合并**　点击「导入文件 → 恢复项目」，打开[自己的副本](examples/review.local.cuepatch.json)。再用「导入文件 → 合并审校稿」，选择[对方副本](examples/review.peer.cuepatch.json)和[共同底稿](examples/review.base.cuepatch.json)。5 处差异中，2 处可批选。采用的内容需在本机复核，应用后可整批撤销。
+**Try it without files.** In the bundled example, 11 of 18 lines carry over and 7 need review. The lighthouse now flashes every **twelve** seconds. The old translation still says **eight**.
 
-![译轨审校工作台](docs/evidence/v03/workbench.png)
+![CuePatch highlights eight changing to twelve, reuses the old translation and skips to the next change](docs/demo.gif)
 
-## 两分钟试用
+1. [Open the example](https://jie0801.github.io/CuePatch/). Line 3 is selected.
+2. Click **带入旧译** (use old translation). Change **八** to **十二**.
+3. Press **Ctrl + Enter**. Line 4 is unchanged, so the editor jumps to line 5.
 
-1. 打开示例。18 条中 11 条已复用，7 条待复核。先点「导出」，确认成品按钮被禁用，再点「继续复核」。
-2. 第 3 条的闪光间隔从 8 秒改成了 12 秒。点「带入旧译」，把“八”改成“十二”，按 `Ctrl + Enter`。下一条应跳到第 5 条。
-3. 在第 5 条输入草稿，点「保存项目」。确认浏览器已下载 `.cuepatch.json` 再刷新页面。点「导入文件 → 恢复项目」，选择此文件，应能接着改第 5 条。也可直接用[已保存的示例进度](docs/evidence/resume.cuepatch.json)。
-4. 完成剩下的句子。第 8 和 14 条原文相同但语境不同，可点「查看同文旧译」。下表是自编示例的一种可用译法。
-5. 点「导出 → 下载译文 SRT」。可与[参考译稿](examples/expected.zh.srt)或[浏览器下载的实测结果](docs/evidence/lighthouse.translated.srt)核对。另有[复核记录](docs/evidence/lighthouse.review.json)供交接。
+## Bring your own revision
 
-| 新版条号 | 为什么需要看 | 示例译文 |
-|---|---|---|
-| 3 | 数字变化 | 灯光每十二秒闪一次。 |
-| 5 | 新增 | 我们过去常比赛爬楼梯。 |
-| 7 | 两条合为一条 | 我转动钥匙，黄铜齿轮开始转动。 |
-| 8 | 同文异译 | 仔细听。 |
-| 10 | 拆分上半句 | 在晴朗的夜里， |
-| 11 | 拆分下半句 | 我们能看见海岸。 |
-| 14 | 同文异译 | 你听。 |
+Choose **导入文件** (import) and supply three UTF-8 files. For confidential material, download the editor and open it offline in Chrome or Edge.
 
-## 处理自己的素材
+| Input | Example | What to check |
+| --- | --- | --- |
+| Original subtitles | [Old English](examples/lighthouse.v1.en.srt) | Source before the edit |
+| Reviewed translation | [Old Chinese](examples/lighthouse.v1.zh.srt) | Same start and end times as the original by default |
+| Revised subtitles | [New English](examples/lighthouse.v2.en.srt) | Same source language, new cut |
 
-| 导入顺序 | 示例 | 条件 |
-|---|---|---|
-| 1 旧版原文 | [lighthouse.v1.en.srt](examples/lighthouse.v1.en.srt) | 原片字幕，按开始时间升序 |
-| 2 旧版译文 | [lighthouse.v1.zh.srt](examples/lighthouse.v1.zh.srt) | 与旧原文逐条起止时间相同，内容已经审校 |
-| 3 新版原文 | [lighthouse.v2.en.srt](examples/lighthouse.v2.en.srt) | 与旧原文同语种，可以有增删、改词、拆并和换轴 |
+Review changes, splits, joins and ambiguous repeats. Save a project to resume later. Export follows the revised timing and file format once all lines are ready. Each input is limited to 4 MiB and 12,000 cues.
 
-- 本版接受 UTF-8 编码的常规 SRT 或 WebVTT，单份最多 4 MiB、12,000 条，每条最多 2,000 个 UTF-16 代码单元。SRT 接受 BOM、LF/CRLF、三位毫秒的逗号或点号。时间格式为 `HH:MM:SS,mmm`，不接受尾随定位参数。编号可省略。
-- WebVTT 保留新版编号、定位、角色、行内时间戳、注释、样式和区域。多人对白可先插入标记框架，再替换各段译文。带 Language 标头的字幕需在导出时填写目标语言。混用两种格式必须逐条确认，成品格式跟随新版。可用[北码头样例和边界说明](docs/v05.md)试用。
-- 默认要求旧版严格同轴。若旧译有整体偏移、线性漂移或少量缺句，先点「诊断与校准」，选择一对或两对已知对应的条号，核对预览并勾选确认。校准结果全部进入逐条复核。多解、逆序、覆盖不足或两份正文完全相同会停止。
-- 如果旧译每条均为两行，可以指定只取第一或第二行。默认保留两行，普通多行译文请保持默认。原文与译文都一致且完全同轴的重复句可以按组检查，相同文字有不同翻译时仍须逐条确认。
-- 相同文字在两份原文里各出现一次、相对顺序一致，且通过邻句检查，才可自动复用。高要求项目可勾选「逐条确认所有字幕」。任何改动都会让该条回到待复核。复核按钮检查格式，语义、说话人和阅读速度仍由译者判断。
-- 时间轴可以点击，列表可按类型、状态和文本筛选。`Alt + ↑ / ↓` 切换相邻条目，`Alt + Enter` 把当前旧译放入空白待审稿，`Ctrl + Enter` 确认并跳到下一条待审字幕。撤销和重做可跨条目使用。未引用的旧句可能已删去，也可能没能匹配。
-- 跨旧句的片段可以并排查看候选、原关联和已经选用的旧句。切换只改变预览，点击「带入旧译」才会填入草稿。对一个旧句拆成几条的情况，请按当前要表达的意思分译。校准后缺译或合并后过长须自行摘取。[用九条样例试用](docs/v03.md)
-- SRT 成品会使用新版每条的毫秒时间码并从 1 重新编号，采用 UTF-8 和 CRLF。保留译文内换行和标记文本，不还原 SRT 原文件编号、外围空白或字节布局。不会调整原有重叠时间或验证 SRT 样式标签。
-- **没有自动存盘**。页面仅在内存中工作，保存会触发下载。请确认文件实际落盘，下载取消或磁盘错误不会反馈给网页。项目文件和复核记录包含字幕明文，请按原素材的保密要求保管。复核记录不能用来恢复编辑。
+CuePatch works from existing subtitle text and timestamps. It needs a previous translation and does not listen to audio or generate translations. Automatic matches can miss context changes. Enable **逐条确认所有字幕** to check every cue.
 
-## 开发与验证
+## Help shape the next version
 
-本机环境为 Windows x64、Node.js 26.15.1、npm 11.21.3。建议 Node.js 24.12 或更新版本。首次安装依赖需要访问 npm 或相应的本地缓存。以下是 PowerShell 命令，其他终端可将 `npm.cmd` 换为 `npm`。
+Tried a real edit? [Tell us which line needed manual repair](https://github.com/jie0801/CuePatch/issues/new). Include the file format, the type of edit and what you expected. Please use invented text in public examples.
 
-```powershell
-npm.cmd ci --ignore-scripts
-npm.cmd run build
-npm.cmd test
-npm.cmd run verify
-```
+## Development
 
-`verify` 包含格式、类型、单元和生成样本测试、基准、重新打包及离线浏览器测试，默认使用已安装的 Chrome。设置 `$env:CUEPATCH_BROWSER = 'msedge'` 可用本机 Edge。浏览器测试使用独立临时配置和示例数据，会更新 `test-results/captures` 和本版本 `docs/evidence/v06` 下的截图与下载样本。可选的公开字幕测试及复现步骤见[验证记录](docs/validation.md)、[历史回放](docs/efficiency.md)、[跨句检索](docs/v03.md)、[质检](docs/v04.md)、[多语种 WebVTT](docs/v05.md)和[分支合并](docs/v06.md)。`npm.cmd run package` 会检查文档链接、压缩与逐项解压校验，产物位于 test-results，不含用户素材缓存。打包前确认发布目录仅有项目文件。
+Use Node.js 24+ and Chrome. Run `npm ci --ignore-scripts`, `npm run build` and `npm test`. Open `dist/CuePatch.html` locally. Run `npm run verify` for the full suite.
 
-| 查阅内容 | 入口 |
-|---|---|
-| 候选方向、目标用户、第一版约束与验收 | [项目说明](docs/brief.md) |
-| 复用方案、算法决策、文件格式及性能边界 | [架构与选型](docs/architecture.md) |
-| 可复现实验、局限、实际文件和截图 | [验证记录](docs/validation.md) |
-| 下一步要验证什么 | [路线图](docs/roadmap.md) |
-
-## 许可证
-
-译轨 CuePatch 采用 [MIT 许可证](LICENSE)。第三方依赖保留各自的许可和版权声明，可在离线版中查阅。
+[Architecture](docs/architecture.md) · [Validation](docs/validation.md) · [Review merging](docs/v06.md) · [Roadmap](docs/roadmap.md) · [MIT license](LICENSE)

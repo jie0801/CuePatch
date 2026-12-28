@@ -12,6 +12,7 @@ const hash = (b) => createHash('sha256').update(b).digest('hex')
 const folders = ['src', 'scripts', 'tests', 'docs', 'examples', 'dist']
 const files = [
   'README.md',
+  'README.zh-CN.md',
   'LICENSE',
   '.gitignore',
   '.prettierrc.json',
@@ -27,7 +28,10 @@ async function walk(root) {
   for (const item of await readdir(root, { withFileTypes: true })) {
     const name = root + '/' + item.name
     if (item.isDirectory()) await walk(name)
-    else if (item.isFile() && /\.(?:[cm]?js|ts|tsx|css|html|srt|vtt|md|txt|png|json|csv)$/i.test(name))
+    else if (
+      item.isFile() &&
+      /\.(?:[cm]?js|ts|tsx|css|html|srt|vtt|md|txt|gif|png|json|csv)$/i.test(name)
+    )
       files.push(name)
     else throw new Error('Unexpected item under release tree: ' + name)
   }
