@@ -41,7 +41,7 @@ export function textError(text: string): string {
 
 export function readSrt(raw: string, label = '字幕'): Cue[] {
   const fail = (i: number, reason: string): never => {
-    throw new Error(`${label}${i >= 0 ? '第 ' + (i + 1) + ' 条' : ''} ${reason}`)
+    throw new Error(i >= 0 ? label + ' · ' + `第 ${i + 1} 条 · ${reason}` : label + ' · ' + reason)
   }
   if (typeof raw !== 'string' || !raw.trim()) return fail(-1, '文件为空')
   if (new TextEncoder().encode(raw).length > maxBytes) return fail(-1, '超过 4 MiB 限制')

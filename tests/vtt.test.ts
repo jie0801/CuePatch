@@ -113,6 +113,7 @@ test('inline tags, speaker order, positions and templates remain protected', () 
   assert.equal(vttTemplate(layout), '<v Leo>⟦译文 1⟧</v>\n<v Mira>⟦译文 2⟧</v>')
   for (const text of [
     vttTemplate(layout),
+    vttTemplate(layout).replaceAll('译文', 'Translation'),
     '<v Leo>灯</v>',
     '<v Leo>灯</v>\n<v Mira></v>',
     '<v Mira>灯</v>\n<v Leo>好了</v>',

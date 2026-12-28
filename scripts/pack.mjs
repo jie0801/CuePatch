@@ -50,12 +50,16 @@ for (const file of files.sort()) {
     }
   }
   if (file.endsWith('.html')) {
-    assert.ok(file === 'dist/CuePatch.html' || file === 'dist/CuePatch-Study.html')
+    assert.ok(
+      file === 'dist/CuePatch.html' ||
+        file === 'dist/CuePatch.en.html' ||
+        file === 'dist/CuePatch-Study.html',
+    )
     assert.ok(data.toString().includes("connect-src 'none'"))
   }
   entries['CuePatch/' + file] = new Uint8Array(data)
 }
-for (const file of ['dist/CuePatch.html', 'dist/CuePatch-Study.html'])
+for (const file of ['dist/CuePatch.html', 'dist/CuePatch.en.html', 'dist/CuePatch-Study.html'])
   assert.ok(entries['CuePatch/' + file])
 const bytes = zipSync(entries, { level: 6, mtime: new Date(2020, 0, 1) })
 const decoded = unzipSync(bytes)

@@ -288,7 +288,7 @@ export function vttTemplate(meta: Markup) {
 export function vttProblem(meta: Markup | undefined, text: string): string {
   if (!meta) return ''
   if (text.includes('-->')) return 'WebVTT 正文不能包含时间箭头'
-  if (/⟦译文 \d+⟧/.test(text)) return '请替换每个译文占位符'
+  if (/⟦(?:译文|Translation) \d+⟧/.test(text)) return '请替换每个译文占位符'
   const tokens = text.match(marker) ?? []
   if (tokens.length !== meta.tokens.length || tokens.some((v, i) => v !== meta.tokens[i]))
     return '请按新版顺序保留全部行内标记'

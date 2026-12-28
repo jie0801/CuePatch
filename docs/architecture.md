@@ -43,3 +43,14 @@
 - `.cuepatch.json` 的格式标记为 `cuepatch/1`。保存原始文件名、正文、当前行及人工改动，内部行号从 0 起。恢复时重新计算匹配，逐项核对已编辑行号、原文和起止时间。人工状态只能是 `approved` 或 `pending`，明确选择过的旧句以 `picked` 记录，使用界面上的 1 起始编号。版本、越界、重复或矛盾的记录会报错。此校验防止常见的文件混用，不提供防篡改保证。最大 48 MiB。撤销记录及筛选条件不保存。
 - `.review.json` 标记为 `cuepatch-review/1`，用于阅读和核查，条号从 1 开始。`references` 为算法给出的候选，`manualReference` 为从旧译库中手选的来源。后续编辑可能已改变译文，手选字段只表明曾带入。`unreferenced` 列出两类参考都未涉及的旧句。记录可包含未完成字幕。
 - 单文件没有后端、外部字体、遥测或远程资源。CSP 禁止网络连接，所有导入正文作为文本展示。页面不会用浏览器存储留底。导入文件后，保存的项目与审计 JSON 都是可直接阅读的本地文件。打开其他项目或离开时会对未保存修改发出提示，浏览器和操作系统仍可能强制关闭页面。
+
+## 0.6.1 · 两种界面，共用项目文件
+
+中文和英文入口分别为 [在线中文版](https://jie0801.github.io/CuePatch/) 和 [在线英文版](https://jie0801.github.io/CuePatch/en/)。离线版分别是 `dist/CuePatch.html` 和 `dist/CuePatch.en.html`。两版共用编辑逻辑和存档格式。在线语言链接打开独立标签页，避免刷新当前页面丢失草稿。要换界面继续当前任务，先保存项目，再在另一版恢复。独立效率实验工具仍为中文。
+
+选型时比较了 [i18next](https://github.com/i18next/i18next) 和 [Lingui](https://github.com/lingui/js-lingui)。前者适合运行时语言切换，后者有成熟的消息提取和编译工具。当前交付两个单文件，复用已有的 [TypeScript](https://github.com/microsoft/TypeScript) 和 [esbuild](https://github.com/evanw/esbuild) 在构建时替换静态文案，单个成品只包含一种界面语言。浏览器不会扫描或翻译导入的字幕。
+
+- `scripts/english.mjs` 只处理编辑器依赖图中 src 下的源码，识别 JSX 文本、字符串和模板字面量。带汉字的字面量都要人工审查，内部协议字段请用稳定的机器标识。
+- 修改中文文案时同步更新 `src/en.json`。模板变量用 `{0}`、`{1}` 依次标记。缺失翻译、变量次序错误或失效键会使构建失败。若更多语种需要不同词序和复数规则，应重新评估消息框架。
+- `npm run build` 后执行 `npm run test:en`。测试校验英译西示例的时间与译文、双语 WebVTT 占位符、跨界面恢复，以及包含界面文案的用户输入能否原样保存。
+- GitHub Pages 发布时，中文 HTML 和 `docs/preview.png` 位于站点根目录，英文 HTML 和 `docs/preview-en.png` 位于 `en/`。每个目录将对应文件命名为 `index.html` 和 `preview.png`。发布后下载线上文件并与本机构建逐一比对。

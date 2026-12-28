@@ -2,13 +2,15 @@
 
 **视频重新剪了，已经审过的字幕还能用多少？**
 
-[**在线试用**](https://jie0801.github.io/CuePatch/) · [下载离线版](https://github.com/jie0801/CuePatch/releases/latest/download/CuePatch.html) · [English](README.md)
+[**在线试用**](https://jie0801.github.io/CuePatch/) · [下载离线版](https://github.com/jie0801/CuePatch/releases/latest/download/CuePatch.html) · [英文版体验](https://jie0801.github.io/CuePatch/en/) · [English](README.md)
 
 把旧原文、旧译文和新版原文交给译轨。它把可复用的译文放到新时间轴上，标出改词、增删、拆并和有歧义的重复句。支持 SRT 和 WebVTT，字幕文件留在本机。
 
 内置示例共有 **18 条，11 条沿用，7 条待复核**。第 3 条里，灯光从每八秒闪一次改成了每十二秒闪一次。点击「带入旧译」，把“八”改成“十二”，按 Ctrl + Enter，直接跳到下一条需要你判断的字幕。
 
 ![译轨标记数字变化并跳到下一条待复核字幕](docs/demo.gif)
+
+中英文编辑器可以互相打开保存的项目。在线切换语言会在新标签页打开示例，已有进度请先保存为项目，再到另一版恢复。
 
 下载后双击 CuePatch.html，用桌面 Chrome 或 Edge 打开。离线版无需安装、启动服务器或联网。
 

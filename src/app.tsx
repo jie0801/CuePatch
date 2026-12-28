@@ -418,6 +418,16 @@ function App() {
     <div class="shell">
       <header class="topbar">
         <Logo />
+        {location.protocol === 'https:' && (
+          <a
+            class="locale-link"
+            href={document.documentElement.lang === 'en' ? '../' : './en/'}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {document.documentElement.lang === 'en' ? <span lang="zh-CN">中文</span> : 'English'}
+          </a>
+        )}
         <div class="project">
           <span title={p.files[2].name} class="clip">
             {name}
@@ -464,6 +474,9 @@ function App() {
           <div class="privacy">
             <ShieldCheck />
             本地处理 · 字幕不会上传
+            <a href="https://github.com/jie0801/CuePatch" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
           </div>
         </aside>
         <main ref={main}>
@@ -581,7 +594,10 @@ function App() {
                     reference.reason
                   ) : changed ? (
                     <>
-                      <span class="tip-sign">±</span>请核对原文中标出的改动
+                      <span class="tip-sign">±</span>
+                      {demo && cursor === 2 && pending
+                        ? '点「带入旧译」，把“八”改成“十二”，再确认。'
+                        : '请核对原文中标出的改动'}
                     </>
                   ) : (
                     hints[match.kind]

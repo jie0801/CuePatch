@@ -1,6 +1,6 @@
 {
   "name": "cuepatch",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -19,6 +19,7 @@
     "history": "node scripts/history.ts",
     "recut": "node scripts/recut.ts",
     "bench:find": "node scripts/find-benchmark.ts",
+    "test:en": "node tests/english-browser.mjs",
     "test:find": "node tests/suggestions-browser.mjs",
     "quality": "node scripts/quality-replay.ts",
     "bench:quality": "node scripts/quality-benchmark.ts",
@@ -37,7 +38,7 @@
     "format": "prettier --write src scripts tests tsconfig.json package.json",
     "format:check": "prettier --check src scripts tests tsconfig.json package.json",
     "e2e": "npm run build && node tests/browser.mjs",
-    "verify": "npm run format:check && npm run check && npm test && npm run bench && npm run bench:find && npm run bench:merge && npm run e2e && npm run test:repair && npm run test:find && npm run test:quality && npm run test:vtt && npm run test:merge && npm run study"
+    "verify": "npm run format:check && npm run check && npm test && npm run bench && npm run bench:find && npm run bench:merge && npm run e2e && npm run test:en && npm run test:repair && npm run test:find && npm run test:quality && npm run test:vtt && npm run test:merge && npm run study"
   },
   "dependencies": {
     "@plussub/srt-vtt-parser": "2.0.5",

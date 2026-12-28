@@ -1,0 +1,90 @@
+.locale-link {
+  padding: 2px 6px;
+  border: 1px solid #475678;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c7d6ff;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.privacy a {
+  color: var(--brand);
+  text-underline-offset: 3px;
+}
+:lang(en).logo span {
+  display: none;
+}
+:lang(en).logo b {
+  letter-spacing: -0.02em;
+}
+:lang(en).dialog-foot {
+  flex-wrap: wrap;
+}
+:lang(en).import-options .button,
+:lang(en).import-options button {
+  padding: 0 6px;
+}
+:lang(en).timeline .line,
+:lang(en).translation .line,
+:lang(en).source-title {
+  flex-wrap: wrap;
+}
+@media (max-width: 780px) {
+  .actions button span,
+  .logo span {
+    display: none;
+  }
+  .actions button {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 480px) {
+  .locale-link {
+    font-size: 12px;
+    padding: 2px 4px;
+  }
+  .topbar {
+    gap: 8px;
+  }
+  :lang(en).reference .ghost kbd {
+    display: none;
+  }
+  :lang(en).legend {
+    gap: 6px;
+  }
+  :lang(en).bottom {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  :lang(en).logo b {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .logo:has(+ .locale-link) b {
+    display: none;
+  }
+  .topbar {
+    padding: 0 8px;
+  }
+  .actions {
+    gap: 4px;
+  }
+  .actions button,
+  .actions .primary {
+    padding: 0 7px;
+  }
+}
+
+@media (max-width: 380px) {
+  .reference p {
+    flex-basis: 75%;
+  }
+  .reference .ghost {
+    margin-left: auto;
+  }
+}
