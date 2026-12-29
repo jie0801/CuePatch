@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { openProject, approve, deliver } from '../src/project.ts'
+import { compareTracks, payload } from '../src/compare.ts'
 import { readVtt, vttProblem } from '../src/vtt.ts'
 import { save, restore, tally } from '../src/session.ts'
 
@@ -34,6 +35,37 @@ function sameClock(a: Awaited<ReturnType<typeof read>>, b: Awaited<ReturnType<ty
     a.cues.length === b.cues.length &&
     a.cues.every((c, i) => c.from === b.cues[i].from && c.to === b.cues[i].to)
   )
+}
+// Inspect each distinct source pair once, independent of translation language.
+// These checks cover inventory, payload and timing. There is no human gold
+// alignment for changes or cuts in the audio-described edition.
+const comparison = { pairs: 0, old: 0, next: 0, check: 0, same: 0, timing: 0, unused: 0 }
+for (const episode of episodes) {
+  const left = readVtt((await read(episode, 'en', false)).file.raw)
+  const right = readVtt((await read(episode, 'en', true)).file.raw)
+  const diff = compareTracks(left, right)
+  const rows = [...diff.check, ...diff.same, ...diff.timing]
+  assert.deepEqual(
+    rows.map((row) => row.next!).sort((a, b) => a - b),
+    right.cues.map((_, i) => i),
+  )
+  const used = new Set(rows.flatMap((row) => row.old))
+  assert.deepEqual(
+    diff.unused.flatMap((row) => row.old),
+    left.cues.flatMap((_, i) => (used.has(i) ? [] : [i])),
+  )
+  for (const row of [...diff.same, ...diff.timing]) {
+    const i = row.old[0],
+      j = row.next!
+    assert.equal(payload(left, i), payload(right, j))
+    assert.equal(left.document!.rows[i].settings, right.document!.rows[j].settings)
+    const same = left.cues[i].from === right.cues[j].from && left.cues[i].to === right.cues[j].to
+    assert.equal(same, diff.same.includes(row))
+  }
+  comparison.pairs++
+  comparison.old += left.cues.length
+  comparison.next += right.cues.length
+  for (const g of ['check', 'same', 'timing', 'unused'] as const) comparison[g] += diff[g].length
 }
 const trials = []
 const pendingDetails: Record<
@@ -176,6 +208,7 @@ console.log(
   JSON.stringify(
     {
       source: `https://github.com/w3c/wai-website/tree/${manifest.revision}/${base}`,
+      comparison,
       pendingDetails,
       spacingOnly,
       scope:

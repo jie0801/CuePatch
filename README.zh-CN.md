@@ -1,20 +1,32 @@
 # 译轨 CuePatch
 
-**视频重新剪了，已经审过的字幕还能用多少？**
+**对比两版字幕，找出改了哪几句。有旧译，就接着复核。**
 
-[**在线试用**](https://jie0801.github.io/CuePatch/) · [下载离线版](https://github.com/jie0801/CuePatch/releases/latest/download/CuePatch.html) · [英文版体验](https://jie0801.github.io/CuePatch/en/) · [English](README.md)
+[**对比 SRT 或 WebVTT**](https://jie0801.github.io/CuePatch/compare/) · [试用旧译复核](https://jie0801.github.io/CuePatch/) · [下载离线版](https://github.com/jie0801/CuePatch/releases/latest/download/CuePatch.html) · [English](README.md)
 
-把旧原文、旧译文和新版原文交给译轨。它把可复用的译文放到新时间轴上，标出改词、增删、拆并和有歧义的重复句。支持 SRT 和 WebVTT，字幕文件留在本机。
+剪掉一句，后面几十句的编号都变了。译轨按对白寻找对应关系，把改词、拆并和只改时间的句子分开。打开浏览器就能用，字幕留在本机。
 
-内置示例共有 **18 条，11 条沿用，7 条待复核**。第 3 条里，灯光从每八秒闪一次改成了每十二秒闪一次。点击「带入旧译」，把“八”改成“十二”，按 Ctrl + Enter，直接跳到下一条需要你判断的字幕。
+[![点开示例，查看闪光间隔从八秒改为十二秒](docs/compare.png)](https://jie0801.github.io/CuePatch/compare/)
+
+## 手头只有两份字幕
+
+把**同一语言**的旧版和新版字幕放入[对比页](https://jie0801.github.io/CuePatch/compare/)，就能分别查看需要核对的句子、只改时间的句子和未变化的句子。旧版未配对的内容会单列，它们也可能被大幅改写。可以下载文本报告交给剪辑师，报告含字幕正文，请妥善保管。
+
+没有文件也能试。示例的新版共有 18 条，11 条只改了时间，7 条需查看，另有 1 条旧句未配对。第 3 条里，灯光从每八秒闪一次改成了每十二秒闪一次。
+
+## 还有旧译
+
+在示例中点「试用旧译复核」。用自己的字幕时点「添加旧译复核」，两份原文会自动带入。示例第 3 条点「带入旧译」，把“八”改成“十二”，按 Ctrl + Enter，直接跳到第 5 条。
 
 ![译轨标记数字变化并跳到下一条待复核字幕](docs/demo.gif)
 
 中英文编辑器可以互相打开保存的项目。在线切换语言会在新标签页打开示例，已有进度请先保存为项目，再到另一版恢复。
 
-下载后双击 CuePatch.html，用桌面 Chrome 或 Edge 打开。离线版无需安装、启动服务器或联网。
+下载后双击 CuePatch.html，用桌面 Chrome 或 Edge 打开。离线版无需安装、启动服务器或联网。在「导入文件」里点「两份字幕对比」即可单独打开对比页。
 
-新增[多人审校合并与真实分支回放](docs/v06.md)。另有 [WebVTT 和键盘操作](docs/v05.md)、[交付前质检和项目术语表](docs/v04.md)、[跨句检索](docs/v03.md)、[效率实验工具](dist/CuePatch-Study.html)、[实验说明](docs/efficiency.md)与[旧版校准和重复句分组](docs/v02.md)。公开修订回放验证了操作步骤的变化，当前没有真人配对工时数据。
+[五组公开课程字幕回放](docs/compare.md)中，450 条里实际改动的 11 条全部被对比页标出。另做模拟删句，每份删掉一条后，按序号比对会多报 425 条。对比页找出了这 5 条未配对字幕，没有额外标错后文。
+
+另有[多人审校合并与真实分支回放](docs/v06.md)、[WebVTT 和键盘操作](docs/v05.md)、[交付前质检和项目术语表](docs/v04.md)、[跨句检索](docs/v03.md)、[效率实验工具](dist/CuePatch-Study.html)、[实验说明](docs/efficiency.md)与[旧版校准和重复句分组](docs/v02.md)。公开修订回放验证了操作步骤的变化，当前没有真人配对工时数据。
 
 **试用合并**　点击「导入文件 → 恢复项目」，打开[自己的副本](examples/review.local.cuepatch.json)。再用「导入文件 → 合并审校稿」，选择[对方副本](examples/review.peer.cuepatch.json)和[共同底稿](examples/review.base.cuepatch.json)。5 处差异中，2 处可批选。采用的内容需在本机复核，应用后可整批撤销。
 

@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact'
-import { useEffect, useRef, useState } from 'preact/hooks'
+import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 import {
   X,
   FileUp,
@@ -25,8 +25,9 @@ import { restore, sessionLimit, tally, report } from './session.ts'
 import { download, indexText, readFile } from './presentation.ts'
 import { CalibrationPanel } from './calibration.tsx'
 import { sameClock } from './repair.ts'
+import { CompareLink } from './shared.tsx'
 import type { Calibration, Extract } from './repair.ts'
-import type { Cue } from './srt.ts'
+import type { Track } from './vtt.ts'
 import { QualitySummary } from './quality-panel.tsx'
 import type { Issue } from './quality.ts'
 
@@ -42,7 +43,7 @@ export function Dialog({
   close: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current!
     el.showModal()
     return () => {
@@ -74,20 +75,27 @@ export function Dialog({
   )
 }
 
-type Load = (p: Project, current?: number, demo?: boolean) => void
-type Slot = { file: Source; count: number; first: string; cues: Cue[]; format: 'srt' | 'vtt' }
+export type Load = (p: Project, current?: number, demo?: boolean) => void
+export type Slot = Track & { file: Source; count: number; first: string }
+export function subtitleSlot(file: Source, label: string): Slot {
+  const track = readTrack(file.raw, label, file.name)
+  return { file, ...track, count: track.cues.length, first: track.cues[0].text }
+}
 export function ImportPanel({
   load,
   demo,
   dirty,
   merge,
+  prefill,
 }: {
   load: Load
   demo: Files
   dirty: boolean
-  merge: () => void
+  merge?: () => void
+  prefill?: [Slot, Slot]
 }) {
-  const [slots, setSlots] = useState<(Slot | undefined)[]>([undefined, undefined, undefined])
+  const captions = ['旧版原文', '旧版译文', '新版原文']
+  const [slots, setSlots] = useState<(Slot | undefined)[]>([prefill?.[0], undefined, prefill?.[1]])
   const form = useRef<HTMLDivElement>(null)
   const [problem, setProblem] = useState('')
   const [busy, setBusy] = useState(false)
@@ -97,7 +105,6 @@ export function ImportPanel({
   const [calibration, setCalibration] = useState<Calibration>()
   const split = slots[1]?.cues.every((c) => c.text.split('\n').length === 2)
   const mixed = new Set(slots.flatMap((s) => (s ? [s.format] : []))).size > 1
-  const captions = ['旧版原文', '旧版译文', '新版原文']
   async function choose(file: File | undefined, i: number) {
     if (busy || !file) return
     setBusy(true)
@@ -114,14 +121,7 @@ export function ImportPanel({
       } else {
         const raw = await readFile(file, maxBytes, true)
         if (!form.current?.isConnected) return
-        const { cues, format } = readTrack(raw, captions[i], file.name)
-        const slot = {
-          file: { raw, name: file.name },
-          count: cues.length,
-          first: cues[0].text,
-          cues,
-          format,
-        }
+        const slot = subtitleSlot({ raw, name: file.name }, captions[i])
         setSlots((s) => s.map((f, k) => (k === i ? slot : f)))
       }
     } catch (error) {
@@ -143,7 +143,13 @@ export function ImportPanel({
   }
   return (
     <div class="dialog-body" ref={form}>
-      <p class="subtle">选取或拖入 3 份 UTF-8 字幕，支持 SRT 和 WebVTT。新旧原文需使用同一语种。</p>
+      {prefill ? (
+        <p class="subtle">已带入两版原文。选择与旧版原文对应的译文即可继续。</p>
+      ) : (
+        <p class="subtle">
+          选取或拖入 3 份 UTF-8 字幕，支持 SRT 和 WebVTT。新旧原文需使用同一语种。 <CompareLink />
+        </p>
+      )}
       {dirty && <p class="notice">当前有未保存的修改。打开其他项目之前，请先保存项目。</p>}
       <div class="slots">
         {slots.map((slot, i) => (
@@ -263,10 +269,12 @@ export function ImportPanel({
             }}
           />
         </label>
-        <button class="ghost" disabled={busy} onClick={merge}>
-          <GitMerge />
-          合并审校稿
-        </button>
+        {merge && (
+          <button class="ghost" disabled={busy} onClick={merge}>
+            <GitMerge />
+            合并审校稿
+          </button>
+        )}
         <button class="ghost" disabled={busy} onClick={() => load(openProject(demo), undefined, true)}>
           <RotateCcw />
           重开示例

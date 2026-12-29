@@ -147,6 +147,7 @@ try {
     assert.equal(await page.locator('.cue-head h2').innerText(), '#' + String(i + 1).padStart(3, '0'))
     if (i === 7) {
       await click('查看同文旧译')
+      await dialog.waitFor()
       assert.equal(await dialog.locator('.library>div').count(), 2)
       await dialog.getByRole('button', { name: '带入旧译' }).first().click()
       assert.equal(await editor.inputValue(), expected[i].text)

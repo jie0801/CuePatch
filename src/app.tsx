@@ -1,6 +1,7 @@
 import { render } from 'preact'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
-import { diffChars, diffWordsWithSpace } from 'diff'
+import { Logo, highlight, CompareLink, Language, repository } from './shared.tsx'
+import { Compare } from './compare-page.tsx'
 import {
   FolderOpen,
   Save,
@@ -76,56 +77,11 @@ const first = (p: Project) =>
     p.decisions.findIndex((d) => d.status === 'pending'),
   )
 
-function Logo() {
-  return (
-    <div class="logo" aria-label="译轨 CuePatch">
-      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <path d="M5 6H31Q34 6 34 9V26Q34 29 31 29H17L10 34V29H5Q2 29 2 26V9Q2 6 5 6Z" fill="#6880ff" />
-        <path d="M9 14H14M19 14H27M9 21H21" stroke="#fff" stroke-width="3" stroke-linecap="round" />
-        <path d="M26 21H27" stroke="#83ffe0" stroke-width="3" stroke-linecap="round" />
-      </svg>
-      <b>译轨</b>
-      <span>CuePatch</span>
-    </div>
-  )
-}
-
-function highlight(before: string, after: string) {
-  // Keep a continuous excerpt intact across line breaks. Otherwise the diff
-  // can pair a repeated word with its earlier occurrence in deleted context.
-  const at = before.replaceAll('\n', ' ').indexOf(after.replaceAll('\n', ' '))
-  if (at >= 0 && after.length && after.length < before.length) {
-    const end = at + after.length
-    return {
-      old: (
-        <>
-          {at > 0 && <del>{before.slice(0, at)}</del>}
-          {before.slice(at, end)}
-          {end < before.length && <del>{before.slice(end)}</del>}
-        </>
-      ),
-      next: after,
-    }
-  }
-  const compare = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(before + after)
-    ? diffChars
-    : diffWordsWithSpace
-  const parts = compare(before, after, { maxEditLength: 160 })
-  if (!before || !parts) return { old: before, next: after }
-  return {
-    old: parts
-      .filter((p) => !p.added)
-      .map((p, i) => (p.removed ? <del key={i}>{p.value}</del> : p.value)),
-    next: parts
-      .filter((p) => !p.removed)
-      .map((p, i) => (p.added ? <ins key={i}>{p.value}</ins> : p.value)),
-  }
-}
-
-function App() {
-  const [p, setP] = useState(() => openProject(DEMO_FILES))
-  const [demo, setDemo] = useState(true)
-  const [cursor, setCursor] = useState(() => first(p))
+type Seed = { project?: Project; current?: number; sample?: boolean }
+function App({ project, current, sample }: Seed) {
+  const [p, setP] = useState(() => project ?? openProject(DEMO_FILES))
+  const [demo, setDemo] = useState(sample ?? !project)
+  const [cursor, setCursor] = useState(() => current ?? first(p))
   const [modal, setModal] = useState<Modal | null>(null)
   const [mergeDirty, markMerge] = useState(false)
   function closeModal() {
@@ -359,6 +315,8 @@ function App() {
       input.current?.blur()
     } else {
       jump(next)
+      if (demo && cursor === 2 && next === 4 && p.decisions[3].status === 'auto')
+        setMessage('第 4 条原文没变，已沿用旧译。下一条是第 5 条。')
       focusEditor()
     }
   }
@@ -418,21 +376,13 @@ function App() {
     <div class="shell">
       <header class="topbar">
         <Logo />
-        {location.protocol === 'https:' && (
-          <a
-            class="locale-link"
-            href={document.documentElement.lang === 'en' ? '../' : './en/'}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {document.documentElement.lang === 'en' ? <span lang="zh-CN">中文</span> : 'English'}
-          </a>
-        )}
+        <Language />
         <div class="project">
           <span title={p.files[2].name} class="clip">
             {name}
           </span>
           {demo && <b>示例项目</b>}
+          {demo && <CompareLink />}
           {dirty && <i class="dirty" title="有未保存的改动" aria-label="有未保存的改动" />}
         </div>
         <div class="actions">
@@ -474,7 +424,7 @@ function App() {
           <div class="privacy">
             <ShieldCheck />
             本地处理 · 字幕不会上传
-            <a href="https://github.com/jie0801/CuePatch" target="_blank" rel="noopener noreferrer">
+            <a href={repository} target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
           </div>
@@ -490,6 +440,11 @@ function App() {
                 {name}
                 {demo ? ' · 示例项目' : ''}
               </span>
+              {demo && (
+                <a class="cp-link" href={repository} target="_blank" rel="noopener noreferrer">
+                  GitHub ↗
+                </a>
+              )}
             </div>
             <Timeline p={p} cursor={cursor} jump={jump} />
             {groups.length > 0 && (
@@ -909,4 +864,10 @@ function App() {
   )
 }
 
-render(<App />, document.getElementById('app')!)
+const root = document.getElementById('app')!
+function start(project?: Project, current?: number, sample?: boolean) {
+  render(<App project={project} current={current} sample={sample} />, root)
+}
+if (root.hasAttribute('data-compare') || location.hash === '#compare') {
+  render(<Compare demo={DEMO_FILES} open={start} />, root)
+} else start()

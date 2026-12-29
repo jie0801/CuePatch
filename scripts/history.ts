@@ -3,6 +3,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { strict as assert } from 'node:assert'
 import { openProject } from '../src/project.ts'
+import { compareTracks } from '../src/compare.ts'
 import { repeatGroups } from '../src/repeats.ts'
 import { readSrt, writeSrt } from '../src/srt.ts'
 import type { Cue } from '../src/srt.ts'
@@ -35,6 +36,13 @@ const pairs = [
   ],
 ]
 const cache = 'test-results/hf'
+const compareStats = {
+  realChanges: 0,
+  flagged: 0,
+  simulatedRemovals: 0,
+  spuriousAfterRemoval: 0,
+  naiveAfterRemoval: 0,
+}
 const grouped: { id: string; groups: number[][]; single: number[]; steps: number }[] = []
 await mkdir(cache, { recursive: true })
 const timeKey = (cue: Cue) => cue.from + '-' + cue.to
@@ -107,6 +115,30 @@ for (const [name, before, after] of pairs) {
       wrong.push(i + 1)
     if (updatedText[i]?.text !== bilingual[o].text) targetChanged.push(i + 1)
   })
+  // This corpus shares a timeline, so exact changes can be checked independently
+  // by timecode. Test a controlled deletion on the newer file separately.
+  const left = { format: 'srt' as const, cues: p.old },
+    right = { format: 'srt' as const, cues: p.next }
+  const diff = compareTracks(left, right)
+  compareStats.realChanges += changed.length
+  compareStats.flagged += diff.check.length
+  assert.deepEqual(
+    diff.check.map((row) => row.next! + 1),
+    changed,
+  )
+  assert.equal(diff.timing.length + diff.unused.length, 0)
+  const shortened = { ...right, cues: right.cues.filter((_, i) => i !== 4) }
+  const removed = compareTracks(right, shortened)
+  assert.deepEqual(
+    removed.unused.flatMap((row) => row.old),
+    [4],
+  )
+  assert.equal(removed.same.length, shortened.cues.length)
+  compareStats.simulatedRemovals++
+  compareStats.spuriousAfterRemoval += removed.check.length
+  compareStats.naiveAfterRemoval += shortened.cues.filter(
+    (cue, i) => cue.text !== right.cues[i].text,
+  ).length
   const groups = repeatGroups(extracted).map((g) => g.rows.map((i) => i + 1))
   const covered = groups.flat()
   assert.ok(covered.every((row) => unchangedReview.includes(row)))
@@ -139,7 +171,7 @@ const summary = {
 }
 console.log(
   JSON.stringify(
-    { summary, results, grouped, steps: grouped.reduce((n, g) => n + g.steps, 0) },
+    { summary, compareStats, results, grouped, steps: grouped.reduce((n, g) => n + g.steps, 0) },
     null,
     2,
   ),

@@ -1,0 +1,89 @@
+{
+  "version": "0.6.2",
+  "dayUTC": "2026-12-29",
+  "runtime": "v26.15.1",
+  "course": {
+    "workflow": "npm run history -- --fetch",
+    "realRevisions": 450,
+    "realChanges": 11,
+    "flagged": 11,
+    "simulatedRemovals": 5,
+    "spuriousAfterRemoval": 0,
+    "naiveAfterRemoval": 425,
+    "byVideo": [
+      {
+        "id": "00",
+        "source": "https://github.com/huggingface/course/commit/af0c221e078e8af7002dd16998b9cb5a3b412fd3",
+        "before": "78a357611b2af5bd52030f1aa0af37669236caa2",
+        "entries": 103,
+        "changed": [
+          1
+        ]
+      },
+      {
+        "id": "33",
+        "source": "https://github.com/huggingface/course/commit/38425021662f68d6aa8ade516c5252100e16d474",
+        "before": "146bdea331b3f4dc06260cd250ca14caa60a96c9",
+        "entries": 109,
+        "changed": [
+          10,
+          103
+        ]
+      },
+      {
+        "id": "41",
+        "source": "https://github.com/huggingface/course/commit/ac8a0ab64c5f6f347def5180cad9366c13d0135f",
+        "before": "d229ff7e1714ebe4c631226dbf010a636f67a1aa",
+        "entries": 81,
+        "changed": [
+          44,
+          45,
+          47,
+          70
+        ]
+      },
+      {
+        "id": "59",
+        "source": "https://github.com/huggingface/course/commit/f0e56ea47226487cd5f139506f04f2d2d4ca66fd",
+        "before": "4c247e7e8c22471fc904fda4534faf29669a5bda",
+        "entries": 55,
+        "changed": [
+          54
+        ]
+      },
+      {
+        "id": "62",
+        "source": "https://github.com/huggingface/course/commit/b771e83170bcd6f00e3db9a84233bd72d7961c75",
+        "before": "e42c6e29abcdf7f6e894f082c317bf60095f9b65",
+        "entries": 102,
+        "changed": [
+          8,
+          68,
+          84
+        ]
+      }
+    ]
+  },
+  "wai": {
+    "workflow": [
+      "npm run wai -- --fetch",
+      "npm run wai:replay"
+    ],
+    "source": "https://github.com/w3c/wai-website/tree/5832e3e36066f3113916b26747d4b63f0561eb4b/wai-videos/perspectives/",
+    "twoEditions": {
+      "pairs": 10,
+      "old": 121,
+      "next": 119,
+      "check": 29,
+      "same": 0,
+      "timing": 90,
+      "unused": 2
+    },
+    "roundTrip": {
+      "samples": 195,
+      "accepted": 185,
+      "identicalNoOp": 185,
+      "rejected": 10
+    }
+  }
+}
